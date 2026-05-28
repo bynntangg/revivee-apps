@@ -1,0 +1,1311 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, user-scalable=no">
+    <title>Revivee. · Ekonomi Sirkular Digital | Live Tracking</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;400;500;600;700;800;900&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * {
+            font-family: 'Inter', sans-serif;
+        }
+
+        body {
+            background: radial-gradient(circle at 10% 30%, #E8F3E3, #CDE0C0);
+            overflow-x: hidden;
+        }
+
+        .app-wrapper {
+            max-width: 1400px;
+            margin: 0 auto;
+            background: #FCFAF5;
+            min-height: 100vh;
+            position: relative;
+            box-shadow: 0 0 0 1px rgba(46, 125, 50, 0.08);
+            overflow-x: hidden;
+        }
+
+        .navbar-fixed {
+            position: fixed;
+            bottom: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: calc(100% - 32px);
+            max-width: 500px;
+            background: rgba(255, 255, 255, 0.94);
+            backdrop-filter: blur(20px);
+            border-radius: 48px;
+            box-shadow: 0 12px 30px rgba(0, 0, 0, 0.2);
+            z-index: 1000;
+        }
+
+        .navbar-item {
+            transition: all 0.25s;
+            border-radius: 40px;
+            padding: 8px 12px;
+            cursor: pointer;
+        }
+
+        .navbar-item.active {
+            background: #15803D;
+            color: white;
+            transform: translateY(-3px);
+            box-shadow: 0 6px 12px rgba(21, 128, 61, 0.3);
+        }
+
+        .navbar-item span {
+            font-size: 10px;
+            font-weight: 600;
+            margin-top: 2px;
+        }
+
+        .scroll-area {
+            height: 100vh;
+            overflow-y: auto;
+            overflow-x: hidden;
+            scroll-behavior: smooth;
+        }
+
+        .scroll-area::-webkit-scrollbar {
+            width: 5px;
+        }
+
+        .scroll-area::-webkit-scrollbar-track {
+            background: #E9F0E3;
+            border-radius: 10px;
+        }
+
+        .scroll-area::-webkit-scrollbar-thumb {
+            background: #2b7e3a;
+            border-radius: 10px;
+        }
+
+        .product-card {
+            transition: all 0.35s;
+            background: white;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.04);
+            cursor: pointer;
+        }
+
+        .product-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 12px 24px -8px rgba(0, 0, 0, 0.12);
+        }
+
+        .waste-card {
+            transition: all 0.35s;
+            background: white;
+            border-radius: 28px;
+            overflow: hidden;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.05);
+            cursor: pointer;
+        }
+
+        .waste-card:hover {
+            transform: translateY(-8px) scale(1.01);
+            box-shadow: 0 24px 36px -12px rgba(0, 0, 0, 0.2);
+        }
+
+        .category-chip {
+            transition: all 0.2s;
+            cursor: pointer;
+            border: 1px solid #e2e8f0;
+            background: white;
+            border-radius: 40px;
+            padding: 6px 16px;
+            font-weight: 500;
+            font-size: 0.75rem;
+        }
+
+        .category-chip.active {
+            background: #15803D !important;
+            color: white !important;
+            border-color: #15803D;
+            box-shadow: 0 4px 10px rgba(21, 128, 61, 0.2);
+        }
+
+        .gradient-bg-header {
+            background: linear-gradient(135deg, #0F4C2A 0%, #1E6B3B 100%);
+        }
+
+        .toast-slide {
+            animation: slideUp 0.4s cubic-bezier(0.2, 0.9, 0.4, 1.1) forwards;
+        }
+
+        @keyframes slideUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .logo-icon-box {
+            background: rgba(255, 255, 255, 0.2);
+            backdrop-filter: blur(4px);
+            border-radius: 16px;
+            width: 40px;
+            height: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .logo-text {
+            font-size: 1.6rem;
+            font-weight: 800;
+            background: linear-gradient(135deg, #FFFFFF, #D9F99D);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+
+        .badge-level {
+            background: linear-gradient(125deg, #F9E45B, #FFB347);
+        }
+
+        .floating {
+            animation: floatAnim 3s ease-in-out infinite;
+        }
+
+        @keyframes floatAnim {
+            0% {
+                transform: translateY(0px);
+            }
+
+            50% {
+                transform: translateY(-5px);
+            }
+
+            100% {
+                transform: translateY(0px);
+            }
+        }
+
+        .modal-overlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.7);
+            backdrop-filter: blur(8px);
+            z-index: 2000;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            visibility: hidden;
+            opacity: 0;
+            transition: 0.2s;
+        }
+
+        .modal-overlay.active {
+            visibility: visible;
+            opacity: 1;
+        }
+
+        .modal-container {
+            width: 90%;
+            max-width: 500px;
+            background: white;
+            border-radius: 32px;
+            overflow: hidden;
+            animation: slideUpModal 0.3s ease;
+            max-height: 90vh;
+            overflow-y: auto;
+        }
+
+        @keyframes slideUpModal {
+            from {
+                transform: translateY(50px);
+                opacity: 0;
+            }
+
+            to {
+                transform: translateY(0);
+                opacity: 1;
+            }
+        }
+
+        .quantity-btn {
+            width: 40px;
+            height: 40px;
+            background: #F3F4F6;
+            border-radius: 60px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 800;
+            cursor: pointer;
+            transition: all 0.1s;
+        }
+
+        .quantity-btn:active {
+            transform: scale(0.95);
+        }
+
+        .checkout-page {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: #f0fdf4;
+            z-index: 1500;
+            overflow-y: auto;
+            transform: translateX(100%);
+            transition: transform 0.3s cubic-bezier(0.2, 0.9, 0.4, 1.1);
+        }
+
+        .checkout-page.active {
+            transform: translateX(0);
+        }
+
+        .payment-card {
+            border: 2px solid #e5e7eb;
+            transition: all 0.2s;
+            cursor: pointer;
+            border-radius: 20px;
+        }
+
+        .payment-card.active {
+            border-color: #15803D;
+            background: #f0fdf4;
+            box-shadow: 0 4px 12px rgba(21, 128, 61, 0.15);
+        }
+
+        .payment-radio {
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            border: 2px solid #9ca3af;
+            position: relative;
+            transition: all 0.2s;
+        }
+
+        .payment-card.active .payment-radio {
+            border-color: #15803D;
+            background: #15803D;
+            box-shadow: inset 0 0 0 3px white;
+        }
+
+        .map-preview {
+            background: linear-gradient(135deg, #a8e6cf, #d4edda);
+            border-radius: 24px;
+            position: relative;
+            overflow: hidden;
+            min-height: 112px;
+        }
+
+        .moving-dot {
+            position: absolute;
+            width: 14px;
+            height: 14px;
+            background: #15803D;
+            border-radius: 50%;
+            box-shadow: 0 0 0 3px rgba(21, 128, 61, 0.3);
+            transition: all 0.5s ease;
+        }
+
+        .pulse-ring {
+            position: absolute;
+            width: 30px;
+            height: 30px;
+            background: rgba(21, 128, 61, 0.3);
+            border-radius: 50%;
+            animation: pulse 1.5s infinite;
+        }
+
+        @keyframes pulse {
+            0% {
+                transform: scale(0.8);
+                opacity: 0.8;
+            }
+
+            100% {
+                transform: scale(1.5);
+                opacity: 0;
+            }
+        }
+
+        .location-marker {
+            animation: bounce 2s infinite;
+        }
+
+        @keyframes bounce {
+
+            0%,
+            100% {
+                transform: translateY(0);
+            }
+
+            50% {
+                transform: translateY(-5px);
+            }
+        }
+
+        .notification-popup {
+            position: fixed;
+            top: 20px;
+            left: 50%;
+            transform: translateX(-50%) translateY(-100px);
+            background: linear-gradient(135deg, #15803D, #1e6b3b);
+            color: white;
+            padding: 14px 24px;
+            border-radius: 60px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+            z-index: 3000;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-weight: 600;
+            transition: all 0.4s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .notification-popup.show {
+            transform: translateX(-50%) translateY(0);
+        }
+
+        .confetti-burst {
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            pointer-events: none;
+            z-index: 3500;
+            font-size: 3rem;
+            animation: confettiFloat 1s ease-out forwards;
+        }
+
+        @keyframes confettiFloat {
+            0% {
+                opacity: 1;
+                transform: translate(-50%, -50%) scale(1);
+            }
+
+            100% {
+                opacity: 0;
+                transform: translate(-50%, -80%) scale(1.5);
+            }
+        }
+
+        .rating-stars {
+            display: flex;
+            gap: 8px;
+            justify-content: center;
+            margin: 10px 0;
+        }
+
+        .rating-star {
+            font-size: 32px;
+            cursor: pointer;
+            transition: all 0.2s;
+            color: #d1d5db;
+        }
+
+        .rating-star:hover,
+        .rating-star.active {
+            color: #fbbf24;
+            transform: scale(1.1);
+        }
+
+        /* Progress Tracker Styles */
+        .progress-tracker {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin: 20px 0;
+            position: relative;
+        }
+
+        .progress-step {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            flex: 1;
+            position: relative;
+            z-index: 2;
+        }
+
+        .progress-step .step-icon {
+            width: 40px;
+            height: 40px;
+            background: #e5e7eb;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #6b7280;
+            transition: all 0.3s;
+        }
+
+        .progress-step.active .step-icon {
+            background: #15803D;
+            color: white;
+            box-shadow: 0 0 0 4px rgba(21, 128, 61, 0.2);
+        }
+
+        .progress-step.completed .step-icon {
+            background: #10B981;
+            color: white;
+        }
+
+        .progress-step .step-label {
+            font-size: 10px;
+            margin-top: 6px;
+            font-weight: 600;
+            color: #6b7280;
+        }
+
+        .progress-step.active .step-label {
+            color: #15803D;
+        }
+
+        .progress-line {
+            position: absolute;
+            top: 20px;
+            left: 0;
+            right: 0;
+            height: 2px;
+            background: #e5e7eb;
+            z-index: 1;
+        }
+
+        .progress-line-fill {
+            position: absolute;
+            top: 0;
+            left: 0;
+            height: 100%;
+            background: #15803D;
+            transition: width 0.3s ease;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="app-wrapper relative">
+        <div class="sticky top-0 z-40 gradient-bg-header text-white px-5 pt-5 pb-3 shadow-lg rounded-b-3xl">
+            <div class="flex justify-between items-center">
+                <div class="flex items-center gap-2">
+                    <div class="logo-icon-box floating"><i class="fas fa-recycle"></i></div>
+                    <div><span class="logo-text">Revivee</span><span class="logo-dot">.</span>
+                        <p class="text-[9px] text-white/80"><i class="fas fa-globe-asia"></i> circular economy hub</p>
+                    </div>
+                </div>
+                <div class="flex gap-5">
+                    <div class="relative cursor-pointer" id="cartIcon"><i
+                            class="fas fa-shopping-bag text-white text-xl"></i><span id="cartCount"
+                            class="absolute -top-1.5 -right-1.5 w-5 h-5 bg-lime-400 rounded-full text-[9px] text-gray-900 flex items-center justify-center font-bold">0</span>
+                    </div>
+                </div>
+            </div>
+            <div class="relative mt-4 mb-1"><i class="fas fa-search absolute left-4 top-3.5 text-gray-500"></i><input
+                    type="text" id="searchInput" placeholder="Cari limbah bernilai atau produk daur ulang..."
+                    class="w-full bg-white/95 rounded-2xl py-3.5 pl-10 pr-12 text-sm focus:outline-none focus:ring-2 focus:ring-lime-400 text-gray-800 shadow-md">
+            </div>
+        </div>
+
+        <div class="scroll-area" id="scrollArea">
+            <div id="mainContent" class="px-5 py-6 pb-32">
+                <div id="tabWaste" class="tab-content fade-in">
+                    <div class="flex justify-between items-center mb-4">
+                        <h2 class="font-extrabold text-gray-800 text-xl flex items-center gap-2"><i
+                                class="fas fa-recycle text-emerald-600 text-2xl"></i> ♻️ Limbah Bernilai</h2>
+                        <span
+                            class="text-[10px] bg-emerald-100 px-3 py-1.5 rounded-full font-bold text-emerald-800 shadow-sm"><i
+                                class="fas fa-chart-line mr-1"></i> harga real-time</span>
+                    </div>
+                    <div class="flex gap-2 overflow-x-auto pb-4 mb-4 no-scrollbar" id="wasteCategories">
+                        <span class="category-chip active bg-emerald-600 text-white">🌿 Semua</span>
+                        <span class="category-chip">🥤 Plastik</span>
+                        <span class="category-chip">📦 Kardus</span>
+                        <span class="category-chip">⚙️ Logam</span>
+                        <span class="category-chip">🛢️ Minyak Jelantah</span>
+                        <span class="category-chip">🧵 Kain Bekas</span>
+                    </div>
+                    <div id="wasteList" class="grid grid-cols-1 gap-4"></div>
+                </div>
+
+                <div id="tabProduct" class="tab-content hidden fade-in">
+                    <div class="flex justify-between items-center mb-4">
+                        <h2 class="font-extrabold text-gray-800 text-xl flex items-center gap-2"><i
+                                class="fas fa-store text-emerald-600 text-2xl"></i> 🌱 Eco-Products</h2>
+                        <span
+                            class="text-[10px] bg-amber-50 px-3 py-1.5 rounded-full text-amber-700 flex items-center gap-1 shadow-sm"><i
+                                class="fas fa-star text-yellow-500"></i> 4.9+ rating</span>
+                    </div>
+                    <div class="flex gap-2 overflow-x-auto pb-4 mb-4" id="productCategories">
+                        <span class="category-chip active bg-emerald-600 text-white">✨ Semua</span>
+                        <span class="category-chip">👗 Fashion</span>
+                        <span class="category-chip">🪑 Furniture</span>
+                        <span class="category-chip">🧱 Paving Block</span>
+                        <span class="category-chip">🌱 Kompos</span>
+                    </div>
+                    <div id="productList" class="grid grid-cols-2 gap-3"></div>
+                </div>
+
+                <div id="tabCart" class="tab-content hidden fade-in">
+                    <div class="flex justify-between items-center mb-5">
+                        <h2 class="font-extrabold text-gray-800 text-xl"><i
+                                class="fas fa-shopping-cart text-emerald-600 mr-2"></i> Keranjang Hijau</h2><button
+                            id="clearCartBtn"
+                            class="text-xs text-red-600 bg-red-50 px-3 py-1.5 rounded-full font-semibold">Kosongkan</button>
+                    </div>
+                    <div id="cartItemsList" class="space-y-3 max-h-[460px] overflow-y-auto"></div>
+                    <div
+                        class="mt-5 p-4 bg-gradient-to-r from-emerald-50 to-white rounded-2xl flex justify-between items-center font-bold shadow-md">
+                        <span>Total Belanja</span><span id="totalPrice" class="text-emerald-700 text-2xl">Rp 0</span>
+                    </div>
+                    <button id="checkoutFromCartBtn"
+                        class="w-full gradient-bg-header mt-5 py-4 rounded-2xl text-white font-extrabold shadow-xl flex items-center justify-center gap-2">♻️
+                        Checkout</button>
+                </div>
+
+                <div id="tabTracking" class="tab-content hidden fade-in">
+                    <h2 class="font-extrabold text-gray-800 text-xl mb-4 flex items-center gap-2"><i
+                            class="fas fa-truck-fast text-emerald-600 text-2xl"></i> Lacak Pesanan</h2>
+                    <div id="orderList" class="space-y-5"></div>
+                </div>
+
+                <div id="tabProfile" class="tab-content hidden fade-in">
+                    <div class="text-center mb-6">
+                        <div
+                            class="w-28 h-28 bg-gradient-to-br from-emerald-400 to-emerald-700 rounded-full mx-auto flex items-center justify-center text-5xl shadow-2xl border-4 border-white floating">
+                            <i class="fas fa-recycle text-white text-3xl"></i></div>
+                        <h3 class="font-black text-2xl mt-3">Eco Warrior</h3>
+                        <div
+                            class="inline-flex mt-2 items-center gap-2 badge-level px-3 py-1 rounded-full text-[11px] font-bold shadow">
+                            <i class="fas fa-crown text-amber-700"></i> Level: <span id="userLevel">Earth Saver
+                                Lv.2</span></div>
+                    </div>
+                    <div class="grid grid-cols-2 gap-4 mb-5">
+                        <div class="bg-white rounded-2xl p-3 text-center shadow-md border"><i
+                                class="fas fa-shopping-bag text-emerald-600 text-xl"></i>
+                            <p class="text-[10px] text-gray-500 mt-1">Total Belanja</p>
+                            <p class="font-extrabold text-emerald-800" id="totalSpent">Rp 0</p>
+                        </div>
+                        <div class="bg-white rounded-2xl p-3 text-center shadow-md border"><i
+                                class="fas fa-trash-alt text-emerald-600 text-xl"></i>
+                            <p class="text-[10px] text-gray-500 mt-1">Limbah Terselamatkan</p>
+                            <p class="font-extrabold text-emerald-800" id="wasteSaved">0 kg</p>
+                        </div>
+                        <div class="bg-white rounded-2xl p-3 text-center shadow-md border"><i
+                                class="fas fa-cloud-sun text-emerald-600 text-xl"></i>
+                            <p class="text-[10px] text-gray-500 mt-1">CO₂e Dikurangi</p>
+                            <p class="font-extrabold text-emerald-800" id="carbonSaved">0 kg</p>
+                        </div>
+                        <div class="bg-white rounded-2xl p-3 text-center shadow-md border"><i
+                                class="fas fa-award text-emerald-600 text-xl"></i>
+                            <p class="text-[10px] text-gray-500 mt-1">Badge</p>
+                            <p class="font-bold text-emerald-800">🌿 #GreenHero</p>
+                        </div>
+                    </div>
+                    <button id="logoutBtn"
+                        class="w-full mt-7 bg-red-50 text-red-600 py-3 rounded-xl text-sm font-bold border border-red-200">🚪
+                        Keluar</button>
+                </div>
+            </div>
+            <div class="h-24"></div>
+        </div>
+
+        <div class="navbar-fixed flex justify-between items-center px-3 py-2">
+            <div class="navbar-item flex flex-col items-center" data-tab="waste"><i
+                    class="fas fa-dumpster-fire text-lg"></i><span>Limbah</span></div>
+            <div class="navbar-item flex flex-col items-center" data-tab="product"><i
+                    class="fas fa-hand-holding-heart text-lg"></i><span>Produk</span></div>
+            <div class="navbar-item flex flex-col items-center relative" data-tab="cart"><i
+                    class="fas fa-bag-shopping text-lg"></i><span id="navCartBadge"
+                    class="absolute -top-1 -right-0 w-4 h-4 bg-emerald-600 rounded-full text-[8px] text-white flex items-center justify-center">0</span><span>Keranjang</span>
+            </div>
+            <div class="navbar-item flex flex-col items-center" data-tab="tracking"><i
+                    class="fas fa-map-marked-alt text-lg"></i><span>Tracking</span></div>
+            <div class="navbar-item flex flex-col items-center" data-tab="profile"><i
+                    class="fas fa-user-astronaut text-lg"></i><span>Profil</span></div>
+        </div>
+    </div>
+
+    <div id="productModal" class="modal-overlay">
+        <div class="modal-container">
+            <div class="relative"><img id="modalImage" src="" class="w-full h-56 object-cover"><button
+                    id="closeModalBtn" class="absolute top-3 right-3 bg-white/80 rounded-full w-8 h-8"><i
+                        class="fas fa-times"></i></button></div>
+            <div class="p-5">
+                <h3 id="modalName" class="font-extrabold text-xl">Nama Produk</h3>
+                <p id="modalSeller" class="text-xs text-gray-500"><i class="fas fa-store"></i> Seller</p>
+                <div class="flex justify-between items-center mt-2">
+                    <p id="modalPrice" class="text-emerald-700 font-black text-2xl">Rp 0</p>
+                    <div class="flex items-center gap-3 bg-gray-100 rounded-full px-2 py-1">
+                        <div id="modalQtyMinus" class="quantity-btn w-8 h-8 text-lg">-</div><span id="modalQuantity"
+                            class="font-bold w-8 text-center">1</span>
+                        <div id="modalQtyPlus" class="quantity-btn w-8 h-8 text-lg">+</div>
+                    </div>
+                </div>
+                <div id="modalCarbonInfo" class="text-[10px] bg-emerald-50 p-2 rounded-xl mt-3 text-emerald-800"><i
+                        class="fas fa-leaf"></i> info lingkungan</div>
+                <div class="grid grid-cols-2 gap-3 mt-5"><button id="modalAddToCart"
+                        class="bg-emerald-100 text-emerald-800 py-3 rounded-xl font-bold"><i
+                            class="fas fa-cart-plus"></i> + Keranjang</button><button id="modalBuyNow"
+                        class="gradient-bg-header text-white py-3 rounded-xl font-bold shadow">Pesan Sekarang</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="checkoutPage" class="checkout-page">
+        <div class="sticky top-0 bg-white z-20 px-5 py-4 border-b flex items-center gap-4 shadow-sm">
+            <div class="back-button cursor-pointer bg-white w-10 h-10 rounded-full flex items-center justify-center shadow-md"
+                id="closeCheckoutBtn"><i class="fas fa-arrow-left text-gray-700"></i></div>
+            <h2 class="font-extrabold text-lg flex-1 text-center">Checkout</h2>
+            <div class="w-10"></div>
+        </div>
+        <div class="p-5 pb-24">
+            <div class="bg-white rounded-2xl p-4 shadow-sm mb-4 flex justify-between items-center">
+                <div><i class="fas fa-map-marker-alt text-emerald-600 mr-2"></i><span class="font-semibold">Eco
+                        Warrior</span>
+                    <p class="text-xs text-gray-500 ml-6">Jl. Hijau Lestari No.8, Jakarta Selatan</p>
+                </div>
+            </div>
+            <div class="bg-white rounded-2xl p-4 shadow-sm mb-4" id="checkoutItemsList"></div>
+            <div class="bg-white rounded-2xl p-4 shadow-sm mb-4">
+                <h3 class="font-bold text-sm mb-3 flex items-center gap-2"><i
+                        class="fas fa-credit-card text-emerald-600"></i> Metode Pembayaran</h3>
+                <div id="paymentMethodsList" class="space-y-3"></div>
+            </div>
+            <div class="bg-white rounded-2xl p-4 shadow-sm mb-4">
+                <div class="flex justify-between py-2"><span class="text-gray-500 text-sm">Total Harga</span><span
+                        id="checkoutSubtotal" class="font-semibold">Rp 0</span></div>
+                <div class="flex justify-between py-2"><span class="text-gray-500 text-sm">Biaya Pengiriman</span><span
+                        class="font-semibold text-emerald-700">Rp 12.000</span></div>
+                <div class="flex justify-between py-2 border-t mt-2 pt-3"><span class="font-bold">Total
+                        Tagihan</span><span id="checkoutTotalAmount" class="font-black text-emerald-700 text-xl">Rp
+                        0</span></div>
+            </div>
+            <button id="confirmPaymentBtn"
+                class="w-full gradient-bg-header py-4 rounded-2xl text-white font-extrabold text-base shadow-xl flex items-center justify-center gap-2 transition-all active:scale-95"><i
+                    class="fas fa-bolt"></i><span>Bayar Sekarang</span></button>
+        </div>
+    </div>
+
+    <!-- MODAL DETAIL PESANAN YANG DIPERBAIKI & INTERAKTIF -->
+    <div id="orderDetailModal" class="modal-overlay">
+        <div class="modal-container">
+            <div class="sticky top-0 bg-white z-10 px-5 pt-5 pb-2 border-b flex justify-between items-center">
+                <h3 class="font-extrabold text-lg text-gray-800"><i class="fas fa-clipboard-list text-emerald-600 mr-2"></i>Detail Pesanan</h3>
+                <button id="closeDetailBtn" class="text-gray-400 hover:text-gray-600 transition"><i class="fas fa-times text-xl"></i></button>
+            </div>
+            <div id="orderDetailContent" class="p-5 space-y-5"></div>
+        </div>
+    </div>
+
+    <div id="ratingModal" class="modal-overlay">
+        <div class="modal-container max-w-sm">
+            <div class="p-6">
+                <div class="text-center mb-4"><i class="fas fa-star text-yellow-400 text-4xl mb-2"></i>
+                    <h3 class="font-extrabold text-xl">Rating Pesanan</h3>
+                    <p class="text-xs text-gray-500 mt-1">Bagikan pengalamanmu dengan produk ramah lingkungan ini</p>
+                </div>
+                <div class="rating-stars" id="ratingStarsContainer">
+                    <i class="fas fa-star rating-star" data-rating="1"></i>
+                    <i class="fas fa-star rating-star" data-rating="2"></i>
+                    <i class="fas fa-star rating-star" data-rating="3"></i>
+                    <i class="fas fa-star rating-star" data-rating="4"></i>
+                    <i class="fas fa-star rating-star" data-rating="5"></i>
+                </div>
+                <textarea id="ratingComment" rows="3"
+                    class="w-full mt-4 p-3 border rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500"
+                    placeholder="Tulis ulasanmu..."></textarea>
+                <div class="grid grid-cols-2 gap-3 mt-5">
+                    <button id="cancelRatingBtn"
+                        class="bg-gray-100 text-gray-600 py-2 rounded-xl font-semibold">Batal</button>
+                    <button id="submitRatingBtn"
+                        class="gradient-bg-header text-white py-2 rounded-xl font-semibold shadow">Kirim Rating</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="toast"
+        class="fixed bottom-28 left-1/2 transform -translate-x-1/2 bg-gray-900 text-white px-5 py-2.5 rounded-full text-xs z-[1000] opacity-0 transition-all pointer-events-none shadow-xl">
+    </div>
+
+    <script>
+        // DATA PRODUK & LIMBAH
+          const wasteData = [
+            { id: 1, name: "Plastik PET Bening", category: "Plastik", price: 4500, unit: "kg", seller: "Bank Sampah Mulya", imageUrl: "images/limbah/plastik.jpg", stock: 200, carbonOffset: 0.8 },
+            { id: 2, name: "Kardus Double Wall", category: "Kardus", price: 2100, unit: "kg", seller: "Paper Cycle", imageUrl: "images/limbah/kardus.jpg", stock: 550, carbonOffset: 0.5 },
+            { id: 3, name: "Alumunium Bersih", category: "Logam", price: 18500, unit: "kg", seller: "Metal Hijau", imageUrl: "images/limbah/alumunium.jpg", stock: 78, carbonOffset: 2.5 },
+            { id: 4, name: "Minyak Jelantah", category: "Minyak Jelantah", price: 6200, unit: "liter", seller: "EcoFuel", imageUrl: "images/limbah/minyak.jpg", stock: 120, carbonOffset: 1.1 },
+            { id: 5, name: "Kain Katun Premium", category: "Kain Bekas", price: 3800, unit: "kg", seller: "Fiber Indah", imageUrl: "images/limbah/kain.jpg", stock: 320, carbonOffset: 1.2 }
+        ];
+        const productData = [
+            { id: 101, name: "Tas Lipat Ecobrick", category: "Fashion", price: 89000, seller: "Ecobumi", imageUrl: "images/produk/tas.jpg", rating: 4.9, sold: 234, wasteSaved: 0.9, carbonSave: 1.2 },
+            { id: 102, name: "Kursi Palet Industrial", category: "Furniture", price: 455000, seller: "ReWood", imageUrl: "images/produk/kursi.jpg", rating: 4.8, sold: 56, wasteSaved: 6.2, carbonSave: 5.1 },
+            { id: 103, name: "Paving Block Plastik", category: "Paving Block", price: 129000, seller: "EcoBuild", imageUrl: "images/produk/paving.jpg", rating: 4.7, sold: 189, wasteSaved: 2.8, carbonSave: 3.4 },
+            { id: 104, name: "Pupuk Kompos +", category: "Kompos", price: 28000, seller: "Hijau Organik", imageUrl: "images/produk/kompos.jpg", rating: 4.9, sold: 420, wasteSaved: 1.5, carbonSave: 0.9 },
+            { id: 105, name: "Jaket Denim Upcycle", category: "Fashion", price: 315000, seller: "EcoMode", imageUrl: "images/produk/denim.jpg", rating: 5.0, sold: 92, wasteSaved: 2.3, carbonSave: 3.1 },
+            { id: 106, name: "Meja Kopi Minimalis", category: "Furniture", price: 379000, seller: "ReWood", imageUrl: "images/produk/meja.jpg", rating: 4.8, sold: 48, wasteSaved: 7.5, carbonSave: 6.2 }
+        ];
+        const paymentMethods = [
+            { id: 'qris', name: 'QRIS', icon: 'fa-qrcode', color: 'text-emerald-600', description: 'Scan QRIS menggunakan aplikasi bank', bgIcon: 'bg-emerald-50' },
+            { id: 'cod', name: 'COD (Bayar di Tempat)', icon: 'fa-hand-holding-usd', color: 'text-blue-600', description: 'Bayar tunai saat pesanan tiba', bgIcon: 'bg-blue-50' },
+            { id: 'mbanking', name: 'M-Banking', icon: 'fa-mobile-alt', color: 'text-purple-600', description: 'Transfer via BCA, Mandiri, BNI, BRI', bgIcon: 'bg-purple-50' }
+        ];
+        const ONGKIR = 12000;
+        let cart = [], orders = [], currentTab = 'waste';
+        let selectedItemGlobal = null, selectedItemType = null, modalQuantity = 1;
+        let pendingCheckoutItems = null;
+        let selectedPaymentId = 'qris';
+        let locationIntervals = {};
+        let pendingRatingOrder = null;
+
+        function showNotification(title, message, type = 'success') {
+            const notif = document.createElement('div');
+            notif.className = 'notification-popup';
+            notif.innerHTML = `<i class="fas ${type === 'success' ? 'fa-check-circle' : 'fa-truck'}"></i><div><div style="font-weight:800; font-size:14px;">${title}</div><div style="font-size:11px; opacity:0.9;">${message}</div></div><i class="fas fa-times-circle" style="cursor:pointer; margin-left:8px;" onclick="this.parentElement.remove()"></i>`;
+            document.body.appendChild(notif);
+            setTimeout(() => notif.classList.add('show'), 10);
+            setTimeout(() => { notif.classList.remove('show'); setTimeout(() => notif.remove(), 400); }, 4000);
+        }
+
+        function showConfetti() {
+            const confetti = document.createElement('div');
+            confetti.className = 'confetti-burst';
+            confetti.innerHTML = '🎉✨🎊';
+            document.body.appendChild(confetti);
+            setTimeout(() => confetti.remove(), 1000);
+        }
+
+        function showToast(msg) {
+            let t = document.getElementById('toast');
+            t.innerHTML = `<i class="fas fa-seedling mr-1 text-emerald-300"></i> ${msg}`;
+            t.classList.remove('opacity-0');
+            t.classList.add('opacity-100', 'toast-slide');
+            setTimeout(() => { t.classList.remove('opacity-100', 'toast-slide'); t.classList.add('opacity-0'); }, 2500);
+        }
+
+        function saveData() {
+            localStorage.setItem('revivee_cart', JSON.stringify(cart));
+            localStorage.setItem('revivee_orders', JSON.stringify(orders));
+        }
+
+        function loadData() {
+            let savedCart = localStorage.getItem('revivee_cart');
+            if (savedCart) cart = JSON.parse(savedCart);
+
+            let savedOrders = localStorage.getItem('revivee_orders');
+            if (savedOrders) {
+                orders = JSON.parse(savedOrders);
+            } else {
+                orders = [];
+            }
+            updateCartUI();
+        }
+
+        function addToCart(item, type, qty) {
+            let existing = cart.find(i => i.id === item.id && i.type === type);
+            if (existing) existing.quantity += qty;
+            else cart.push({ ...item, type, quantity: qty, imageUrl: item.imageUrl, price: item.price, seller: item.seller, name: item.name, wasteSaved: item.wasteSaved || item.carbonOffset || 0.5, carbonSave: item.carbonSave || item.carbonOffset || 0.6 });
+            saveData(); updateCartUI(); showNotification('Berhasil!', `${item.name} (${qty}) ditambahkan ke keranjang`, 'success');
+            renderCurrentTab();
+        }
+
+        function updateCartUI() {
+            let totalItems = cart.reduce((s, i) => s + i.quantity, 0);
+            document.getElementById('cartCount').innerText = totalItems;
+            document.getElementById('navCartBadge').innerText = totalItems;
+            let cartContainer = document.getElementById('cartItemsList');
+            if (!cartContainer) return;
+            if (cart.length === 0) {
+                cartContainer.innerHTML = '<div class="text-center text-gray-400 py-12"><i class="fas fa-leaf text-4xl mb-2"></i><br/>Keranjang kosong</div>';
+                document.getElementById('totalPrice').innerText = 'Rp 0';
+                return;
+            }
+            let total = 0, html = '';
+            cart.forEach((item, idx) => {
+                let subtotal = item.price * item.quantity; total += subtotal;
+                html += `<div class="bg-white rounded-2xl p-3 shadow-md flex justify-between items-center"><div class="flex gap-3"><div class="w-14 h-14 rounded-xl overflow-hidden bg-gray-100"><img src="${item.imageUrl}" class="w-full h-full object-cover" onerror="this.src='https://placehold.co/200x200/22c55e/white?text=Eco'"></div><div><p class="font-bold text-sm">${item.name}</p><p class="text-[10px] text-gray-400">${item.seller}</p><p class="text-emerald-700 font-bold">Rp ${item.price.toLocaleString()}</p></div></div><div class="flex items-center gap-2"><button class="cart-minus bg-gray-100 w-7 h-7 rounded-full" data-idx="${idx}">-</button><span class="w-6 text-center">${item.quantity}</span><button class="cart-plus bg-gray-100 w-7 h-7 rounded-full" data-idx="${idx}">+</button><button class="cart-remove text-red-400" data-idx="${idx}"><i class="fas fa-trash-alt"></i></button></div></div>`;
+            });
+            cartContainer.innerHTML = html;
+            document.getElementById('totalPrice').innerText = `Rp ${total.toLocaleString()}`;
+
+            document.querySelectorAll('.cart-minus').forEach(btn => btn.addEventListener('click', () => { let idx = parseInt(btn.dataset.idx); if (cart[idx].quantity > 1) cart[idx].quantity--; else cart.splice(idx, 1); saveData(); renderCurrentTab(); showToast("Keranjang diperbarui"); }));
+            document.querySelectorAll('.cart-plus').forEach(btn => btn.addEventListener('click', () => { let idx = parseInt(btn.dataset.idx); cart[idx].quantity++; saveData(); renderCurrentTab(); showToast("Jumlah ditambah"); }));
+            document.querySelectorAll('.cart-remove').forEach(btn => btn.addEventListener('click', () => { let idx = parseInt(btn.dataset.idx); cart.splice(idx, 1); saveData(); renderCurrentTab(); showToast("Item dihapus"); }));
+        }
+
+        function renderPaymentMethods() {
+            let container = document.getElementById('paymentMethodsList');
+            container.innerHTML = paymentMethods.map(m => `<div class="payment-card ${selectedPaymentId === m.id ? 'active' : ''} p-3 flex items-center gap-3" data-payment-id="${m.id}"><div class="payment-radio"></div><div class="w-12 h-12 rounded-full ${m.bgIcon} flex items-center justify-center"><i class="fas ${m.icon} ${m.color} text-xl"></i></div><div class="flex-1"><p class="font-bold text-sm">${m.name}</p><p class="text-[10px] text-gray-400">${m.description}</p></div></div>`).join('');
+            document.querySelectorAll('.payment-card').forEach(card => { card.addEventListener('click', () => { selectedPaymentId = card.dataset.paymentId; renderPaymentMethods(); }); });
+        }
+
+        function openCheckoutPage(itemsArray) {
+            pendingCheckoutItems = itemsArray.map(item => ({ ...item }));
+            selectedPaymentId = 'qris';
+            renderPaymentMethods();
+            let container = document.getElementById('checkoutItemsList');
+            let total = 0;
+            let itemsHtml = `<div class="font-bold text-sm mb-2">📦 Pesanan Anda</div>`;
+            itemsArray.forEach(item => {
+                let subtotal = item.price * item.quantity;
+                total += subtotal;
+                itemsHtml += `<div class="flex gap-3 py-2 border-b"><div class="w-12 h-12 rounded-lg overflow-hidden bg-gray-100"><img src="${item.imageUrl}" class="w-full h-full object-cover" onerror="this.src='https://placehold.co/100x100/22c55e/white?text=Eco'"></div><div class="flex-1"><p class="font-semibold text-sm">${item.name}</p><p class="text-[10px] text-gray-400">${item.seller} x ${item.quantity}</p><p class="text-emerald-700 font-bold text-sm">Rp ${subtotal.toLocaleString()}</p></div></div>`;
+            });
+            container.innerHTML = itemsHtml;
+            document.getElementById('checkoutSubtotal').innerText = `Rp ${total.toLocaleString()}`;
+            document.getElementById('checkoutTotalAmount').innerText = `Rp ${(total + ONGKIR).toLocaleString()}`;
+            document.getElementById('checkoutPage').classList.add('active');
+        }
+
+        function closeCheckoutPage() { document.getElementById('checkoutPage').classList.remove('active'); pendingCheckoutItems = null; }
+
+        function startLiveTracking(orderId) {
+            if (locationIntervals[orderId]) clearInterval(locationIntervals[orderId]);
+            let positions = [[20, 35], [35, 45], [50, 55], [65, 65], [80, 75], [90, 85]];
+            let order = orders.find(o => o.id == orderId);
+            let startIdx = 0;
+            if (order && order.progress >= 30) startIdx = Math.floor((order.progress - 25) / 12.5);
+            startIdx = Math.min(positions.length - 1, Math.max(0, startIdx));
+            let idx = startIdx;
+
+            locationIntervals[orderId] = setInterval(() => {
+                let currentOrder = orders.find(o => o.id == orderId);
+                if (!currentOrder || currentOrder.progress >= 100) {
+                    if (currentOrder && currentOrder.progress >= 100) clearInterval(locationIntervals[orderId]);
+                    return;
+                }
+                if (idx < positions.length && currentOrder.status !== '✅ Selesai') {
+                    let dot = document.querySelector(`#map-${orderId} .moving-dot`);
+                    if (dot) { dot.style.left = positions[idx][0] + '%'; dot.style.top = positions[idx][1] + '%'; }
+                    let detailDot = document.querySelector(`#map-detailed-${orderId} .moving-dot`);
+                    if (detailDot) { detailDot.style.left = positions[idx][0] + '%'; detailDot.style.top = positions[idx][1] + '%'; }
+                    idx++;
+                }
+            }, 2000);
+        }
+
+        // FUNGSI MODAL DETAIL YANG DIPERBAIKI DAN INTERAKTIF
+        function showOrderDetail(order) {
+            let content = document.getElementById('orderDetailContent');
+            
+            // Hitung progress untuk tracker (0-100)
+            let progressPercent = order.progress || 25;
+            let step = 1; // 1: Diproses, 2: Dikirim, 3: Selesai
+            if (progressPercent >= 100) step = 3;
+            else if (progressPercent >= 45) step = 2;
+            else step = 1;
+
+            // Daftar produk dalam bentuk grid
+            let productsHtml = `<div class="space-y-3 max-h-60 overflow-y-auto">`;
+            order.itemsList.forEach(item => {
+                productsHtml += `
+                    <div class="flex gap-3 items-center border-b pb-3">
+                        <div class="w-12 h-12 rounded-xl overflow-hidden bg-gray-100 flex-shrink-0">
+                            <img src="${item.imageUrl}" class="w-full h-full object-cover" onerror="this.src='https://placehold.co/100x100/22c55e/white?text=Product'">
+                        </div>
+                        <div class="flex-1">
+                            <p class="font-semibold text-sm text-gray-800">${item.name}</p>
+                            <p class="text-[10px] text-gray-500">${item.seller || 'Revivee'}</p>
+                        </div>
+                        <div class="text-right">
+                            <p class="font-bold text-emerald-700 text-sm">Rp ${(item.price * item.quantity).toLocaleString()}</p>
+                            <p class="text-[10px] text-gray-400">x${item.quantity}</p>
+                        </div>
+                    </div>`;
+            });
+            productsHtml += `</div>`;
+
+            // Tampilan rating jika sudah ada
+            const ratingHtml = order.rated ? `
+                <div class="bg-purple-50 p-3 rounded-xl flex items-center gap-3">
+                    <i class="fas fa-star text-yellow-500 text-lg"></i>
+                    <div>
+                        <p class="font-bold text-sm">Rating Anda: ${order.ratingValue} ⭐</p>
+                        <p class="text-xs text-gray-600">"${order.ratingComment || 'Produk ramah lingkungan!'}"</p>
+                    </div>
+                </div>
+            ` : (progressPercent >= 100 ? `
+                <button class="rate-from-modal-btn w-full bg-yellow-100 text-yellow-800 py-3 rounded-xl font-bold text-sm flex items-center justify-center gap-2">
+                    <i class="fas fa-star"></i> Beri Rating untuk Pesanan Ini
+                </button>
+            ` : '');
+
+            // Live Map
+            let mapLeft = progressPercent >= 100 ? 90 : Math.min(20 + (progressPercent / 100) * 70, 90);
+            const mapHtml = `
+                <div class="bg-gray-50 rounded-xl p-3">
+                    <p class="font-bold text-sm mb-2 flex items-center gap-2"><i class="fas fa-map-marker-alt text-emerald-600"></i> Live Tracking Kurir</p>
+                    <div class="map-preview h-44 relative overflow-hidden">
+                        <div id="map-detailed-${order.id}" class="relative w-full h-full bg-gradient-to-br from-emerald-100 to-green-100 rounded-xl overflow-hidden" style="min-height:160px">
+                            <div class="moving-dot absolute transition-all duration-500" style="left: ${mapLeft}%; top: 35%;">
+                                <div class="pulse-ring absolute"></div>
+                                <i class="fas fa-truck location-marker text-emerald-700 text-base absolute -top-4 -left-3"></i>
+                            </div>
+                        </div>
+                        <div class="absolute bottom-2 left-2 text-[10px] bg-white/80 px-2 py-0.5 rounded-full shadow">📍 Gudang Revivee</div>
+                        <div class="absolute bottom-2 right-2 text-[10px] bg-white/80 px-2 py-0.5 rounded-full shadow">🏠 Alamat Anda</div>
+                    </div>
+                    <p class="text-[10px] text-emerald-600 mt-2 text-center"><i class="fas fa-sync-alt"></i> Posisi kurir diperbarui secara real-time</p>
+                </div>
+            `;
+
+            content.innerHTML = `
+                <!-- Header Info Grid -->
+                <div class="grid grid-cols-2 gap-3 text-sm bg-emerald-50 p-4 rounded-xl">
+                    <div><p class="text-[10px] text-gray-500">ORDER ID</p><p class="font-bold text-gray-800">#${order.id}</p></div>
+                    <div><p class="text-[10px] text-gray-500">TANGGAL</p><p class="font-bold text-gray-800">${new Date(order.date).toLocaleDateString('id-ID')}</p></div>
+                    <div><p class="text-[10px] text-gray-500">STATUS</p><span class="inline-block px-2 py-0.5 rounded-full text-xs ${order.status.includes('Selesai') ? 'bg-green-100 text-green-700' : 'bg-amber-100 text-amber-700'}">${order.status}</span></div>
+                    <div><p class="text-[10px] text-gray-500">METODE BAYAR</p><p class="font-semibold text-gray-700 text-xs">${order.paymentMethod}</p></div>
+                </div>
+
+                <!-- Progress Tracker Interaktif -->
+                <div class="bg-white p-4 rounded-xl border">
+                    <p class="font-bold text-sm mb-4">📋 Status Pengiriman</p>
+                    <div class="progress-tracker relative">
+                        <div class="progress-line"></div>
+                        <div class="progress-line-fill" style="width: ${step === 3 ? '100' : step === 2 ? '50' : '0'}%"></div>
+                        
+                        <div class="progress-step ${step >= 1 ? 'completed' : ''}">
+                            <div class="step-icon"><i class="fas fa-receipt text-sm"></i></div>
+                            <span class="step-label">Diproses</span>
+                        </div>
+                        <div class="progress-step ${step >= 2 ? 'completed' : ''} ${step === 2 ? 'active' : ''}">
+                            <div class="step-icon"><i class="fas fa-truck text-sm"></i></div>
+                            <span class="step-label">Dikirim</span>
+                        </div>
+                        <div class="progress-step ${step >= 3 ? 'completed active' : ''}">
+                            <div class="step-icon"><i class="fas fa-check-circle text-sm"></i></div>
+                            <span class="step-label">Selesai</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Daftar Produk -->
+                <div class="bg-white p-4 rounded-xl border">
+                    <p class="font-bold text-sm mb-3 flex items-center gap-2"><i class="fas fa-boxes text-emerald-600"></i> Produk Dipesan (${order.itemsList.length})</p>
+                    ${productsHtml}
+                </div>
+
+                <!-- Ringkasan Biaya & Dampak Lingkungan -->
+                <div class="grid grid-cols-2 gap-3">
+                    <div class="bg-white p-4 rounded-xl border">
+                        <p class="font-bold text-sm mb-2">💰 Ringkasan Biaya</p>
+                        <div class="space-y-1 text-xs">
+                            <div class="flex justify-between"><span class="text-gray-500">Subtotal</span><span>Rp ${order.subtotal.toLocaleString()}</span></div>
+                            <div class="flex justify-between"><span class="text-gray-500">Ongkir</span><span>Rp ${(order.shipping || 12000).toLocaleString()}</span></div>
+                            <div class="flex justify-between font-bold border-t pt-1 mt-1"><span>Total</span><span class="text-emerald-700">Rp ${order.total.toLocaleString()}</span></div>
+                        </div>
+                    </div>
+                    <div class="bg-emerald-50 p-4 rounded-xl">
+                        <p class="font-bold text-sm mb-2">🌱 Dampak Lingkungan</p>
+                        <div class="space-y-1 text-xs">
+                            <div class="flex items-center gap-2"><i class="fas fa-trash-alt text-emerald-600 w-4"></i><span>Hemat ${order.wasteSaved.toFixed(1)} kg sampah</span></div>
+                            <div class="flex items-center gap-2"><i class="fas fa-cloud-sun text-emerald-600 w-4"></i><span>Kurangi ${order.carbonSaved.toFixed(1)} kg CO₂e</span></div>
+                        </div>
+                    </div>
+                </div>
+
+                ${mapHtml}
+                ${ratingHtml}
+            `;
+
+            document.getElementById('orderDetailModal').classList.add('active');
+
+            // Event listener untuk tombol rating dari modal
+            const rateBtn = document.querySelector('.rate-from-modal-btn');
+            if (rateBtn) {
+                rateBtn.addEventListener('click', () => {
+                    document.getElementById('orderDetailModal').classList.remove('active');
+                    openRatingModal(order);
+                });
+            }
+        }
+
+        function openRatingModal(order) {
+            pendingRatingOrder = order;
+            document.getElementById('ratingModal').classList.add('active');
+            document.querySelectorAll('.rating-star').forEach(star => {
+                star.classList.remove('active');
+                star.style.color = '#d1d5db';
+            });
+            document.getElementById('ratingComment').value = '';
+        }
+
+        function submitRating() {
+            if (!pendingRatingOrder) return;
+            let selectedRating = 0;
+            document.querySelectorAll('.rating-star').forEach(star => {
+                if (star.classList.contains('active')) selectedRating = parseInt(star.dataset.rating);
+            });
+            if (selectedRating === 0) {
+                showToast('Pilih rating terlebih dahulu!');
+                return;
+            }
+            let comment = document.getElementById('ratingComment').value.trim() || 'Produk ramah lingkungan, pengiriman cepat!';
+            pendingRatingOrder.rated = true;
+            pendingRatingOrder.ratingValue = selectedRating;
+            pendingRatingOrder.ratingComment = comment;
+            saveData();
+            renderTracking();
+            updateProfileStats();
+            document.getElementById('ratingModal').classList.remove('active');
+            showNotification('⭐ Terima Kasih!', `Rating ${selectedRating} bintang berhasil diberikan`, 'success');
+            showConfetti();
+            pendingRatingOrder = null;
+        }
+
+        function processTransaction() {
+            if (!pendingCheckoutItems || pendingCheckoutItems.length === 0) {
+                showToast('Tidak ada item yang dipesan!');
+                return;
+            }
+
+            let total = pendingCheckoutItems.reduce((s, i) => s + (i.price * i.quantity), 0);
+            let totalWithShipping = total + ONGKIR;
+            let wasteSavedTotal = pendingCheckoutItems.reduce((s, i) => s + ((i.wasteSaved || 0.7) * i.quantity), 0);
+            let carbonTotal = pendingCheckoutItems.reduce((s, i) => s + ((i.carbonSave || 0.9) * i.quantity), 0);
+            let selectedMethod = paymentMethods.find(m => m.id === selectedPaymentId);
+
+            const orderItems = pendingCheckoutItems.map(i => ({
+                id: i.id,
+                name: i.name,
+                quantity: i.quantity,
+                price: i.price,
+                imageUrl: i.imageUrl,
+                seller: i.seller,
+                type: i.type || 'product'
+            }));
+
+            let newOrder = {
+                id: Date.now(),
+                date: new Date().toISOString(),
+                itemsList: orderItems,
+                total: totalWithShipping,
+                subtotal: total,
+                shipping: ONGKIR,
+                wasteSaved: wasteSavedTotal,
+                carbonSaved: carbonTotal,
+                status: '🔄 Diproses',
+                progress: 25,
+                rated: false,
+                paymentMethod: selectedMethod?.name || 'QRIS'
+            };
+
+            orders.unshift(newOrder);
+            
+            pendingCheckoutItems.forEach(pItem => {
+                let idx = cart.findIndex(c => c.id === pItem.id && c.type === pItem.type);
+                if (idx !== -1) cart.splice(idx, 1);
+            });
+
+            saveData();
+            updateCartUI();
+            updateProfileStats();
+            closeCheckoutPage();
+            
+            showNotification('🎉 Pesanan Berhasil!', `Pesanan #${newOrder.id} telah diproses. Lihat tracking untuk detail pengiriman.`, 'success');
+            showConfetti();
+            
+            renderTracking();
+            setActiveTab('tracking');
+            startLiveTracking(newOrder.id);
+        }
+
+        function renderTracking() {
+            let needsSave = false;
+            orders.forEach(order => {
+                if (order.status === '🔄 Diproses' && order.progress < 100) {
+                    if (order.progress < 45) {
+                        order.progress = 45;
+                        order.status = '🚚 Dalam Perjalanan';
+                        startLiveTracking(order.id);
+                        needsSave = true;
+                    }
+                }
+                else if (order.status === '🚚 Dalam Perjalanan' && order.progress < 100) {
+                    let oldProgress = order.progress;
+                    order.progress = Math.min(100, order.progress + 2);
+                    if (order.progress >= 100 && oldProgress < 100) {
+                        order.status = '✅ Selesai';
+                        if (!order.rated) {
+                            showNotification('📦 Pesanan Selesai!', 'Pesananmu telah tiba. Beri rating sekarang!', 'success');
+                        }
+                    }
+                    needsSave = true;
+                }
+            });
+            if (needsSave) saveData();
+
+            let container = document.getElementById('orderList');
+            if (!orders.length) {
+                container.innerHTML = '<div class="text-center text-gray-400 py-12"><i class="fas fa-truck fa-3x mb-2"></i><br/>Belum ada pesanan. Yuk pesan sekarang!</div>';
+                return;
+            }
+
+            container.innerHTML = orders.map(o => {
+                let itemNames = o.itemsList.map(i => i.name).slice(0, 2).join(', ');
+                if (o.itemsList.length > 2) itemNames += ` +${o.itemsList.length - 2} lainnya`;
+                let progressPercent = o.progress || 25;
+                let mapLeft = progressPercent >= 100 ? 90 : Math.min(20 + (progressPercent / 100) * 70, 90);
+                const ratingHtml = o.rated ? `<div class="mt-2 text-xs bg-purple-50 p-2 rounded-lg"><i class="fas fa-star text-yellow-500"></i> ${o.ratingValue} ⭐ "${o.ratingComment || 'Produk ramah lingkungan!'}"</div>` : '';
+
+                return `<div class="bg-white rounded-2xl p-4 shadow-lg border-l-8 ${o.rated ? 'border-purple-400' : (progressPercent >= 100 ? 'border-emerald-500' : 'border-amber-400')}">
+                    <div class="flex justify-between"><span class="font-bold text-sm">#${o.id}</span><span class="text-[11px] bg-gray-100 px-3 py-1 rounded-full">${o.status}</span></div>
+                    <p class="text-xs text-gray-600 mt-1">${new Date(o.date).toLocaleDateString('id-ID')} • ${o.itemsList.length} item: ${itemNames}</p>
+                    <p class="text-xs text-emerald-700"><i class="fas fa-leaf"></i> Hemat ${o.wasteSaved.toFixed(1)}kg sampah & kurangi ${o.carbonSaved.toFixed(1)}kg CO₂e</p>
+                    <div class="mt-3 h-2 bg-gray-100 rounded-full"><div class="h-full bg-emerald-500 rounded-full transition-all duration-500" style="width: ${progressPercent}%"></div></div>
+                    <div class="map-preview mt-3 h-28 relative overflow-hidden">
+                        <div id="map-${o.id}" class="relative w-full h-full bg-gradient-to-br from-emerald-100 to-green-100 rounded-xl overflow-hidden" style="min-height:112px">
+                            <div class="moving-dot absolute transition-all duration-500" style="left: ${mapLeft}%; top: 35%;">
+                                <div class="pulse-ring absolute"></div>
+                                <i class="fas fa-truck location-marker text-emerald-700 text-xs absolute -top-3 -left-2"></i>
+                            </div>
+                        </div>
+                        <div class="absolute bottom-1 left-1 text-[8px] bg-white/70 px-1 rounded">📍 Gudang</div>
+                        <div class="absolute bottom-1 right-1 text-[8px] bg-white/70 px-1 rounded">🏠 Anda</div>
+                    </div>
+                    <button class="view-detail-btn mt-3 w-full bg-emerald-50 text-emerald-700 py-2 rounded-full text-xs font-bold" data-id="${o.id}"><i class="fas fa-search"></i> Cek Detail & Live Map</button>
+                    ${progressPercent >= 100 && !o.rated ? `<button class="rate-order-btn mt-2 w-full bg-yellow-100 text-yellow-800 py-2 rounded-full text-xs font-bold" data-id="${o.id}"><i class="fas fa-star"></i> Beri Rating</button>` : ''}
+                    ${ratingHtml}
+                </div>`;
+            }).join('');
+
+            document.querySelectorAll('.view-detail-btn').forEach(btn => btn.addEventListener('click', () => {
+                let id = parseInt(btn.dataset.id);
+                let order = orders.find(o => o.id === id);
+                if (order) showOrderDetail(order);
+            }));
+
+            document.querySelectorAll('.rate-order-btn').forEach(btn => btn.addEventListener('click', () => {
+                let id = parseInt(btn.dataset.id);
+                let order = orders.find(o => o.id === id);
+                if (order && !order.rated) openRatingModal(order);
+            }));
+        }
+
+        function updateProfileStats() {
+            let totalSpent = orders.reduce((s, o) => s + o.total, 0);
+            let wasteSavedTotal = orders.reduce((s, o) => s + (o.wasteSaved || 0), 0);
+            let carbonTotal = orders.reduce((s, o) => s + (o.carbonSaved || 0), 0);
+            document.getElementById('totalSpent').innerText = `Rp ${totalSpent.toLocaleString()}`;
+            document.getElementById('wasteSaved').innerText = `${wasteSavedTotal.toFixed(1)} kg`;
+            document.getElementById('carbonSaved').innerText = `${carbonTotal.toFixed(1)} kg`;
+            let level = wasteSavedTotal > 15 ? '🌍 Eco Legend Lv.3' : (wasteSavedTotal > 5 ? '🌿 Earth Saver Lv.2' : '🍃 Green Starter Lv.1');
+            document.getElementById('userLevel').innerText = level;
+        }
+
+        function renderWaste() {
+            let search = document.getElementById('searchInput').value.toLowerCase();
+            let activeCat = document.querySelector('#tabWaste .category-chip.active')?.innerText.replace(/[🌿🥤📦⚙️🛢️🧵]/g, '').trim() || 'Semua';
+            let filtered = wasteData.filter(w => (activeCat === 'Semua' || w.category === activeCat) && w.name.toLowerCase().includes(search));
+            let container = document.getElementById('wasteList');
+            if (!filtered.length) { container.innerHTML = '<div class="text-center text-gray-400 py-10 col-span-2">♻️ Limbah tidak ditemukan</div>'; return; }
+            container.innerHTML = filtered.map(w => `<div class="waste-card bg-white rounded-2xl p-3 shadow-sm flex items-center gap-4 cursor-pointer" data-id="${w.id}" data-type="waste"><div class="w-16 h-16 rounded-2xl overflow-hidden bg-emerald-50 flex-shrink-0"><img src="${w.imageUrl}" class="w-full h-full object-cover" onerror="this.src='https://placehold.co/200x200/22c55e/white?text=Limbah'"></div><div class="flex-1"><p class="font-extrabold text-gray-800">${w.name}</p><p class="text-[10px] text-gray-400"><i class="fas fa-store"></i> ${w.seller}</p><p class="font-bold text-emerald-700">Rp ${w.price.toLocaleString()}/${w.unit}</p></div><button class="bg-emerald-600 text-white px-4 py-2 rounded-full text-xs font-bold shadow-md">Pesan Sekarang</button></div>`).join('');
+            attachEvents('waste');
+        }
+
+        function renderProducts() {
+            let search = document.getElementById('searchInput').value.toLowerCase();
+            let activeCat = document.querySelector('#tabProduct .category-chip.active')?.innerText.replace(/[✨👗🪑🧱🌱]/g, '').trim() || 'Semua';
+            let filtered = productData.filter(p => (activeCat === 'Semua' || p.category === activeCat) && p.name.toLowerCase().includes(search));
+            let container = document.getElementById('productList');
+            if (!filtered.length) { container.innerHTML = '<div class="col-span-2 text-center text-gray-400 py-10">🌱 Produk tidak ditemukan</div>'; return; }
+            container.innerHTML = filtered.map(p => `<div class="product-card bg-white rounded-xl overflow-hidden shadow-sm" data-id="${p.id}" data-type="product"><div class="h-28 overflow-hidden"><img src="${p.imageUrl}" class="w-full h-full object-cover" onerror="this.src='https://placehold.co/200x200/22c55e/white?text=Produk'"></div><div class="p-2"><p class="font-semibold text-xs truncate">${p.name}</p><p class="text-emerald-700 font-bold text-sm">Rp ${p.price.toLocaleString()}</p><button class="mt-1 w-full bg-emerald-700 text-white py-1 rounded-lg text-[10px] font-bold shadow-sm">Pesan Sekarang</button></div></div>`).join('');
+            attachEvents('product');
+        }
+
+        function attachEvents(type) {
+            document.querySelectorAll(`.${type === 'waste' ? 'waste-card' : 'product-card'}`).forEach(card => {
+                card.addEventListener('click', (e) => { if (!e.target.closest('button')) { let id = parseInt(card.dataset.id); let data = type === 'waste' ? wasteData.find(i => i.id === id) : productData.find(i => i.id === id); openModal(data, type); } });
+                card.querySelector('button')?.addEventListener('click', (e) => { e.stopPropagation(); let id = parseInt(card.dataset.id); let data = type === 'waste' ? wasteData.find(i => i.id === id) : productData.find(i => i.id === id); openModal(data, type); });
+            });
+        }
+
+        function openModal(item, type) { selectedItemGlobal = item; selectedItemType = type; modalQuantity = 1; document.getElementById('modalImage').src = item.imageUrl; document.getElementById('modalName').innerText = item.name; document.getElementById('modalSeller').innerHTML = `<i class="fas fa-store"></i> ${item.seller}`; document.getElementById('modalPrice').innerText = `Rp ${item.price.toLocaleString()}`; document.getElementById('modalQuantity').innerText = modalQuantity; let carbonText = (type === 'waste') ? `🌱 Mengurangi ${item.carbonOffset}kg CO₂e per unit` : `♻️ Menyelamatkan ${item.wasteSaved}kg sampah & ${item.carbonSave}kg CO₂e`; document.getElementById('modalCarbonInfo').innerHTML = `<i class="fas fa-leaf"></i> ${carbonText}`; document.getElementById('productModal').classList.add('active'); }
+
+        function closeModal() { document.getElementById('productModal').classList.remove('active'); }
+
+        function setActiveTab(tab) {
+            currentTab = tab;
+            document.querySelectorAll('.tab-content').forEach(el => el.classList.add('hidden'));
+            document.getElementById(`tab${tab.charAt(0).toUpperCase() + tab.slice(1)}`).classList.remove('hidden');
+            document.querySelectorAll('.navbar-item').forEach(el => { el.classList.remove('active'); if (el.dataset.tab === tab) el.classList.add('active'); });
+            if (tab === 'waste') renderWaste();
+            if (tab === 'product') renderProducts();
+            if (tab === 'cart') updateCartUI();
+            if (tab === 'tracking') renderTracking();
+            if (tab === 'profile') updateProfileStats();
+        }
+
+        function renderCurrentTab() {
+            if (currentTab === 'waste') renderWaste();
+            if (currentTab === 'product') renderProducts();
+            if (currentTab === 'cart') updateCartUI();
+            if (currentTab === 'tracking') renderTracking();
+            if (currentTab === 'profile') updateProfileStats();
+        }
+
+        function initCategoryListeners() {
+            document.querySelectorAll('#wasteCategories .category-chip, #productCategories .category-chip').forEach(chip => {
+                chip.addEventListener('click', function () {
+                    let parent = this.closest('.tab-content');
+                    if (parent) parent.querySelectorAll('.category-chip').forEach(c => { c.classList.remove('active', 'bg-emerald-600', 'text-white'); c.classList.add('bg-white', 'text-gray-700'); });
+                    this.classList.add('active', 'bg-emerald-600', 'text-white');
+                    renderCurrentTab();
+                });
+            });
+        }
+
+        // EVENT LISTENERS
+        document.getElementById('modalAddToCart').addEventListener('click', () => { if (selectedItemGlobal) { addToCart(selectedItemGlobal, selectedItemType, modalQuantity); closeModal(); } });
+        document.getElementById('modalBuyNow').addEventListener('click', () => { if (selectedItemGlobal) { let directItem = { ...selectedItemGlobal, quantity: modalQuantity, type: selectedItemType, wasteSaved: selectedItemGlobal.wasteSaved || selectedItemGlobal.carbonOffset, carbonSave: selectedItemGlobal.carbonSave || selectedItemGlobal.carbonOffset }; closeModal(); openCheckoutPage([directItem]); } });
+        document.getElementById('closeModalBtn').addEventListener('click', closeModal);
+        document.getElementById('modalQtyMinus').addEventListener('click', () => { if (modalQuantity > 1) { modalQuantity--; document.getElementById('modalQuantity').innerText = modalQuantity; } });
+        document.getElementById('modalQtyPlus').addEventListener('click', () => { if (modalQuantity < 99) { modalQuantity++; document.getElementById('modalQuantity').innerText = modalQuantity; } });
+        document.getElementById('clearCartBtn')?.addEventListener('click', () => { if (confirm('Kosongkan keranjang?')) { cart = []; saveData(); renderCurrentTab(); showToast('Keranjang dikosongkan'); } });
+        document.getElementById('checkoutFromCartBtn')?.addEventListener('click', () => { if (cart.length === 0) showToast('Keranjang kosong!'); else openCheckoutPage([...cart]); });
+        document.getElementById('confirmPaymentBtn')?.addEventListener('click', processTransaction);
+        document.getElementById('closeCheckoutBtn')?.addEventListener('click', closeCheckoutPage);
+        document.getElementById('logoutBtn')?.addEventListener('click', () => { localStorage.clear(); location.reload(); });
+        document.getElementById('searchInput')?.addEventListener('input', () => renderCurrentTab());
+        document.getElementById('cartIcon')?.addEventListener('click', () => setActiveTab('cart'));
+        document.querySelectorAll('.navbar-item').forEach(el => { el.addEventListener('click', () => { setActiveTab(el.dataset.tab); }); });
+        document.getElementById('productModal')?.addEventListener('click', (e) => { if (e.target === document.getElementById('productModal')) closeModal(); });
+        document.getElementById('closeDetailBtn')?.addEventListener('click', () => document.getElementById('orderDetailModal').classList.remove('active'));
+
+        document.querySelectorAll('.rating-star').forEach(star => {
+            star.addEventListener('click', function () {
+                let rating = parseInt(this.dataset.rating);
+                document.querySelectorAll('.rating-star').forEach(s => {
+                    if (parseInt(s.dataset.rating) <= rating) { s.classList.add('active'); s.style.color = '#fbbf24'; }
+                    else { s.classList.remove('active'); s.style.color = '#d1d5db'; }
+                });
+            });
+        });
+        document.getElementById('cancelRatingBtn')?.addEventListener('click', () => { document.getElementById('ratingModal').classList.remove('active'); pendingRatingOrder = null; });
+        document.getElementById('submitRatingBtn')?.addEventListener('click', submitRating);
+
+        loadData();
+        setActiveTab('waste');
+        initCategoryListeners();
+        
+        orders.forEach(order => {
+            if (order.status !== '✅ Selesai') {
+                startLiveTracking(order.id);
+            }
+        });
+    </script>
+</body>
+
+</html>

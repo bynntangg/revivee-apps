@@ -1,0 +1,744 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, user-scalable=no">
+    <title>Revivee. · Seller Pro Dashboard</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@300;400;500;600;700;800;900&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+    <style>
+        * {
+            font-family: 'Inter', sans-serif;
+        }
+
+        body {
+            background: #D9E6CF;
+            overflow-x: hidden;
+        }
+
+        .seller-full-app {
+            min-height: 100vh;
+            width: 100%;
+            background: #F9F7F2;
+            display: flex;
+            flex-direction: column;
+            position: relative;
+        }
+
+        .scroll-main {
+            flex: 1;
+            overflow-y: auto;
+            overflow-x: hidden;
+            height: calc(100vh - 250px);
+            scroll-behavior: smooth;
+            padding-bottom: 30px;
+        }
+
+        .scroll-main::-webkit-scrollbar {
+            width: 5px;
+        }
+
+        .scroll-main::-webkit-scrollbar-track {
+            background: #E9F0E3;
+            border-radius: 10px;
+        }
+
+        .scroll-main::-webkit-scrollbar-thumb {
+            background: #2b7e3a;
+            border-radius: 10px;
+        }
+
+        /* Floating Navbar Glassmorphism */
+        .floating-navbar {
+            position: fixed;
+            bottom: 20px;
+            left: 16px;
+            right: 16px;
+            background: rgba(255, 255, 255, 0.96);
+            backdrop-filter: blur(25px);
+            border-radius: 3rem;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15), 0 0 0 1px rgba(46, 125, 50, 0.2);
+            z-index: 1000;
+            padding: 8px 12px;
+        }
+
+        .nav-grid {
+            display: flex;
+            justify-content: space-between;
+            gap: 4px;
+            flex-wrap: wrap;
+        }
+
+        .nav-item {
+            transition: all 0.3s cubic-bezier(0.2, 0.9, 0.4, 1.2);
+            border-radius: 40px;
+            padding: 8px 6px;
+            cursor: pointer;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            flex: 1;
+        }
+
+        .nav-item i {
+            font-size: 1.3rem;
+            color: #2c5e2e;
+            transition: all 0.2s;
+        }
+
+        .nav-item span {
+            font-size: 9px;
+            font-weight: 700;
+            margin-top: 3px;
+            color: #2c5e2e;
+            white-space: nowrap;
+        }
+
+        .nav-item.active {
+            background: #15803D;
+            box-shadow: 0 8px 20px rgba(21, 128, 61, 0.4);
+            transform: translateY(-4px);
+        }
+
+        .nav-item.active i,
+        .nav-item.active span {
+            color: white;
+        }
+
+        /* Premium Badge */
+        .badge-premium-glow {
+            background: linear-gradient(125deg, #F9E45B, #F4A261);
+            box-shadow: 0 0 12px rgba(244, 162, 97, 0.6);
+            animation: pulse-glow 2s infinite;
+        }
+
+        @keyframes pulse-glow {
+            0% {
+                box-shadow: 0 0 0 0 rgba(244, 162, 97, 0.4);
+            }
+
+            70% {
+                box-shadow: 0 0 0 8px rgba(244, 162, 97, 0);
+            }
+
+            100% {
+                box-shadow: 0 0 0 0 rgba(244, 162, 97, 0);
+            }
+        }
+
+        /* Cards */
+        .seller-card {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(4px);
+            border-radius: 2rem;
+            border: 1px solid rgba(46, 125, 50, 0.12);
+            transition: all 0.35s cubic-bezier(0.2, 0.9, 0.4, 1.1);
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.02);
+        }
+
+        .seller-card:hover {
+            transform: translateY(-6px) scale(1.01);
+            box-shadow: 0 25px 35px -12px rgba(0, 0, 0, 0.2);
+            background: white;
+        }
+
+        .stat-card {
+            transition: all 0.25s ease;
+            cursor: pointer;
+        }
+
+        .stat-card:active {
+            transform: scale(0.97);
+        }
+
+        /* Modal Profesional */
+        .modal-overlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.6);
+            backdrop-filter: blur(8px);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 2000;
+            visibility: hidden;
+            opacity: 0;
+            transition: all 0.25s ease;
+        }
+
+        .modal-overlay.active {
+            visibility: visible;
+            opacity: 1;
+        }
+
+        .modal-container {
+            background: white;
+            max-width: 500px;
+            width: 90%;
+            border-radius: 2rem;
+            box-shadow: 0 30px 50px -20px rgba(0, 0, 0, 0.4);
+            transform: scale(0.95) translateY(20px);
+            transition: transform 0.3s cubic-bezier(0.2, 0.9, 0.4, 1.2);
+            overflow: hidden;
+        }
+
+        .modal-overlay.active .modal-container {
+            transform: scale(1) translateY(0);
+        }
+
+        .dropzone {
+            border: 2px dashed #cbd5e1;
+            border-radius: 1.2rem;
+            transition: all 0.2s;
+            cursor: pointer;
+            background: #fafafa;
+        }
+
+        .dropzone:hover {
+            border-color: #15803D;
+            background: #f0fdf4;
+        }
+
+        .preview-img {
+            width: 80px;
+            height: 80px;
+            object-fit: cover;
+            border-radius: 1rem;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+        }
+
+        .product-img-preview,
+        .waste-img-preview {
+            width: 56px;
+            height: 56px;
+            object-fit: cover;
+            border-radius: 18px;
+            background: #eef2e6;
+            box-shadow: 0 2px 6px rgba(0, 0, 0, 0.05);
+        }
+
+        .btn-3d {
+            transition: all 0.15s;
+            box-shadow: 0 4px 0 #0f5c2d;
+        }
+
+        .btn-3d:active {
+            transform: translateY(2px);
+            box-shadow: 0 2px 0 #0f5c2d;
+        }
+
+        .toast-notif {
+            animation: slideUpFade 0.4s cubic-bezier(0.2, 0.9, 0.4, 1.2) forwards;
+        }
+
+        @keyframes slideUpFade {
+            from {
+                opacity: 0;
+                transform: translateY(40px) scale(0.9);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+            }
+        }
+
+        .chart-container {
+            height: 200px;
+            width: 100%;
+        }
+
+        .order-card {
+            transition: all 0.2s;
+            border-left: 3px solid transparent;
+        }
+
+        .order-card:hover {
+            border-left-color: #15803D;
+            transform: translateX(4px);
+            background: #fefce8;
+        }
+
+        .floating-icon {
+            animation: floatAnim 3s ease-in-out infinite;
+        }
+
+        @keyframes floatAnim {
+            0% {
+                transform: translateY(0px);
+            }
+
+            50% {
+                transform: translateY(-6px);
+            }
+
+            100% {
+                transform: translateY(0px);
+            }
+        }
+
+        /* ========== LOGO REVIVEE. DENGAN ICON RECYCLE ========== */
+        .logo-container {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            background: rgba(255, 255, 255, 0.12);
+            backdrop-filter: blur(8px);
+            padding: 8px 18px 8px 12px;
+            border-radius: 60px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        .logo-container:hover {
+            background: rgba(255, 255, 255, 0.22);
+            transform: scale(1.02);
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.15);
+        }
+
+        .logo-icon-box {
+            background: linear-gradient(135deg, #2e7d32, #1b5e20);
+            border-radius: 50%;
+            width: 38px;
+            height: 38px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+        }
+
+        .logo-icon-box i {
+            font-size: 1.3rem;
+            color: white;
+            text-shadow: 0 1px 2px rgba(0, 0, 0, 0.2);
+        }
+
+        .logo-text {
+            font-size: 1.6rem;
+            font-weight: 800;
+            letter-spacing: -0.02em;
+            background: linear-gradient(135deg, #FFFFFF, #E8F5E9);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+
+        .logo-dot {
+            font-size: 1.6rem;
+            font-weight: 800;
+            background: linear-gradient(135deg, #FFE082, #FFB74D);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            margin-left: -4px;
+        }
+
+        .logo-badge {
+            background: rgba(255, 215, 0, 0.3);
+            border-radius: 20px;
+            padding: 2px 8px;
+            font-size: 8px;
+            font-weight: 700;
+            color: #FFE082;
+            margin-left: 6px;
+        }
+
+        .badge-pending {
+            background: #fef3c7;
+            color: #b45309;
+        }
+
+        /* custom scroll smooth */
+        .seller-card {
+            transition: all 0.2s ease;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="seller-full-app">
+        <!-- HEADER PREMIUM DENGAN LOGO ICON RECYCLE -->
+        <div
+            class="bg-gradient-to-br from-emerald-900 via-emerald-800 to-emerald-900 text-white px-5 pt-5 pb-5 relative shadow-xl z-20 overflow-hidden">
+            <div class="absolute -right-10 -top-10 w-40 h-40 bg-emerald-500/20 rounded-full blur-3xl animate-pulse">
+            </div>
+            <div class="absolute -left-20 bottom-0 w-60 h-60 bg-emerald-600/10 rounded-full blur-2xl"></div>
+
+            <div class="flex justify-between items-center relative z-10">
+                <div class="logo-container">
+                    <div class="logo-icon-box">
+                        <i class="fas fa-recycle"></i>
+                    </div>
+                    <div>
+                        <span class="logo-text">Revivee</span><span class="logo-dot">.</span>
+                        <span class="logo-badge">PREMIUM</span>
+                    </div>
+                </div>
+                <div class="flex gap-4">
+                    <i class="far fa-bell text-white/90 text-xl hover:scale-110 transition cursor-pointer"></i>
+                    <i class="fas fa-chart-simple text-white/90 text-xl hover:scale-110 transition cursor-pointer"></i>
+                </div>
+            </div>
+
+            <div class="mt-5 flex justify-between items-end relative z-10">
+                <div>
+                    <p class="text-xs text-emerald-200 flex items-center gap-1"><i class="fas fa-wallet"></i> Total
+                        Pendapatan</p>
+                    <p class="text-3xl font-black tracking-tight" id="sellerBalance">Rp 4.280.000</p>
+                    <span
+                        class="bg-emerald-800/60 text-[9px] px-2 py-0.5 rounded-full inline-flex items-center gap-1"><i
+                            class="fas fa-arrow-up"></i> +12% dari bulan lalu</span>
+                </div>
+                <div
+                    class="badge-premium-glow rounded-full px-3 py-1.5 text-[10px] font-black text-gray-800 flex items-center gap-1 shadow-lg">
+                    <i class="fas fa-crown text-amber-700"></i> Seller Pro
+                </div>
+            </div>
+            <div class="mt-4 bg-white/20 rounded-full h-2 w-full overflow-hidden">
+                <div class="bg-lime-300 h-full rounded-full w-3/4 progress-bar-custom transition-all duration-700"
+                    id="levelProgress"></div>
+            </div>
+            <div class="flex justify-between text-[9px] text-white/70 mt-1">
+                <span><i class="fas fa-seedling"></i> Bronze</span>
+                <span><i class="fas fa-star"></i> Silver</span>
+                <span><i class="fas fa-crown"></i> Gold Elite</span>
+            </div>
+        </div>
+
+        <!-- Stat Cards Interaktif -->
+        <div
+            class="grid grid-cols-3 gap-3 p-4 bg-emerald-50/80 border-b border-emerald-100 sticky top-0 z-10 backdrop-blur-sm">
+            <div class="stat-card text-center bg-white/80 rounded-2xl py-2.5 shadow-sm hover:bg-white hover:shadow-md transition-all"
+                id="statWaste">
+                <i class="fas fa-recycle text-emerald-700 text-xl floating-icon"></i>
+                <p class="text-[10px] text-gray-500 mt-0.5">Limbah terjual</p>
+                <p class="font-extrabold text-emerald-800 text-base" id="totalWasteSold">1.420 kg</p>
+            </div>
+            <div class="stat-card text-center bg-white/80 rounded-2xl py-2.5 shadow-sm hover:bg-white hover:shadow-md transition-all"
+                id="statCarbon">
+                <i class="fas fa-charging-station text-emerald-700 text-xl floating-icon"></i>
+                <p class="text-[10px] text-gray-500 mt-0.5">CO₂e terselamatkan</p>
+                <p class="font-extrabold text-emerald-800 text-base" id="carbonSaved">340 kg</p>
+            </div>
+            <div class="stat-card text-center bg-white/80 rounded-2xl py-2.5 shadow-sm hover:bg-white hover:shadow-md transition-all"
+                id="statTree">
+                <i class="fas fa-tree text-emerald-700 text-xl floating-icon"></i>
+                <p class="text-[10px] text-gray-500 mt-0.5">Pohon ekuivalen</p>
+                <p class="font-extrabold text-emerald-800 text-base" id="treeEq">17 🌳</p>
+            </div>
+        </div>
+
+        <!-- MAIN SCROLL (6 HALAMAN LENGKAP) -->
+        <div class="scroll-main px-5 py-5 space-y-5 pb-28" id="mainScrollArea">
+            <!-- HALAMAN 1: LIMBAH MENTAH DENGAN GAMBAR-->
+            <div id="pageLimbah" class="page-content active-page">
+                <div class="seller-card p-4 shadow-md">
+                    <div class="flex justify-between items-center">
+                        <h3 class="font-extrabold text-gray-800"><i
+                                class="fas fa-cloud-upload-alt text-emerald-600 mr-2"></i>Jual Limbah Mentah</h3>
+                        <button id="openWasteModalBtn"
+                            class="bg-emerald-600 text-white text-xs px-3 py-1.5 rounded-full shadow-md hover:bg-emerald-700 transition transform hover:scale-105"><i
+                                class="fas fa-plus"></i> Upload Limbah</button>
+                    </div>
+                    <div class="grid grid-cols-2 gap-3 mt-4" id="wasteListContainer"></div>
+                    <button id="bulkPickupBtn"
+                        class="w-full mt-4 bg-emerald-700/10 text-emerald-800 text-xs font-bold py-2.5 rounded-xl flex items-center justify-center gap-2 border border-emerald-200 hover:bg-emerald-100 transition-all hover:scale-[1.01]"><i
+                            class="fas fa-truck-fast floating-icon"></i> Request Penjemputan Massal</button>
+                    <div id="pickupStatus"
+                        class="mt-3 text-[10px] text-emerald-700 bg-emerald-100/80 p-2 rounded-xl hidden animate-pulse">
+                    </div>
+                </div>
+                <div class="seller-card p-3 mt-3 bg-gradient-to-r from-emerald-50 to-white">
+                    <p class="text-[10px] font-semibold text-gray-500"><i
+                            class="fas fa-chart-line text-emerald-600"></i> Harga pasar terkini</p>
+                    <div class="flex justify-between text-xs mt-1"><span>🥤 Plastik PET: Rp4.200/kg</span><span>📦
+                            Kardus: Rp1.900/kg</span><span>⚙️ Aluminium: Rp17.000/kg</span></div>
+                </div>
+            </div>
+
+            <!-- HALAMAN 2: DAUR ULANG DENGAN GAMBAR PRODUK-->
+            <div id="pageDaurUlang" class="page-content hidden">
+                <div class="seller-card p-4">
+                    <div class="flex justify-between items-center">
+                        <h3 class="font-extrabold"><i class="fas fa-store-alt text-emerald-600 mr-2"></i>Produk Daur
+                            Ulang</h3>
+                        <button id="openProductModalBtn"
+                            class="bg-emerald-600 text-white text-xs px-3 py-1.5 rounded-full shadow-md hover:bg-emerald-700 transition transform hover:scale-105"><i
+                                class="fas fa-plus-circle"></i> Tambah Produk</button>
+                    </div>
+                    <div class="mt-4 space-y-3" id="productListSeller"></div>
+                    <p class="text-[10px] text-gray-400 text-center mt-3">✨ Upload foto, nama, harga & stok produk
+                        premium daur ulang</p>
+                </div>
+            </div>
+
+            <!-- HALAMAN 3: PESANAN + RATING -->
+            <div id="pagePesanan" class="page-content hidden">
+                <div class="seller-card p-4">
+                    <h3 class="font-extrabold"><i class="fas fa-clipboard-list text-emerald-600"></i> Daftar Pesanan &
+                        Rating Pembeli</h3>
+                    <div id="orderListWithRating" class="mt-3 space-y-3"></div>
+                    <div class="mt-4 p-3 bg-gradient-to-r from-amber-50 to-yellow-50 rounded-xl text-center">
+                        <span class="text-xs font-bold"><i class="fas fa-star text-yellow-500"></i> Rating Rata-rata:
+                            <span id="avgRatingDisplay" class="text-lg font-black">4.8</span> / 5.0 dari <span
+                                id="totalRatings">24</span> ulasan</span>
+                    </div>
+                    <button id="processOrdersBtn"
+                        class="mt-3 w-full bg-emerald-100 text-emerald-700 py-2 rounded-xl text-xs font-bold hover:bg-emerald-200 transition">Proses
+                        Semua Pesanan</button>
+                </div>
+            </div>
+
+            <!-- HALAMAN 4: LAPORAN PENJUALAN -->
+            <div id="pageLaporan" class="page-content hidden">
+                <div class="seller-card p-4">
+                    <h3 class="font-extrabold"><i class="fas fa-chart-pie text-emerald-600"></i> Dashboard Analitik
+                        Penjualan</h3>
+                    <div class="chart-container mt-2"><canvas id="mainSalesChart"></canvas></div>
+                    <div class="grid grid-cols-2 gap-4 mt-5">
+                        <div class="bg-emerald-50 p-3 rounded-2xl text-center hover:scale-105 transition">
+                            <p class="text-[10px] text-gray-500">Total Pendapatan</p>
+                            <p class="text-xl font-black text-emerald-800" id="laporanRevenue">Rp4.28 jt</p>
+                        </div>
+                        <div class="bg-emerald-50 p-3 rounded-2xl text-center hover:scale-105 transition">
+                            <p class="text-[10px] text-gray-500">Limbah (kg)</p>
+                            <p class="text-xl font-black text-emerald-800" id="laporanWaste">1.420 kg</p>
+                        </div>
+                    </div>
+                    <div class="mt-4"><canvas id="barChartWaste" height="130"></canvas>
+                        <p class="text-center text-[9px] text-gray-400 mt-1">📊 Produk Terlaris (pcs)</p>
+                    </div>
+                    <div class="mt-4 p-3 bg-emerald-50 rounded-xl">
+                        <p class="text-[10px] font-bold"><i class="fas fa-chart-simple"></i> Insight: Penjualan limbah
+                            meningkat 22% dari bulan lalu! 🚀</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- HALAMAN 5: PROFIL LENGKAP -->
+            <div id="pageProfil" class="page-content hidden">
+                <div class="seller-card p-4 text-center">
+                    <div
+                        class="w-24 h-24 bg-gradient-to-tr from-emerald-400 to-green-700 rounded-full mx-auto flex items-center justify-center text-white text-4xl shadow-lg transition-all hover:scale-105 cursor-pointer">
+                        <i class="fas fa-store"></i></div>
+                    <h3 class="font-black mt-3 text-xl">Revivee EcoWorks</h3>
+                    <p class="text-xs text-gray-500">Premium Seller • Tangerang • Bergabung 2024</p>
+                    <div class="flex justify-center gap-1 mt-1 text-amber-400 text-lg" id="profileStars"></div>
+                    <div class="grid grid-cols-2 gap-3 mt-4 text-left bg-emerald-50 p-3 rounded-2xl">
+                        <div><span class="text-[10px] text-gray-500"><i class="fas fa-chart-line"></i> Total
+                                transaksi</span>
+                            <p class="font-bold">187</p>
+                        </div>
+                        <div><span class="text-[10px] text-gray-500"><i class="fas fa-boxes"></i> Produk terjual</span>
+                            <p class="font-bold">342 pcs</p>
+                        </div>
+                        <div><span class="text-[10px] text-gray-500"><i class="fas fa-clock"></i> Respons rate</span>
+                            <p class="font-bold">98%</p>
+                        </div>
+                        <div><span class="text-[10px] text-gray-500"><i class="fas fa-star"></i> Rating</span>
+                            <p class="font-bold" id="profileRatingValue">4.8</p>
+                        </div>
+                        <div><span class="text-[10px] text-gray-500"><i class="fas fa-leaf"></i> Poin Hijau</span>
+                            <p class="font-bold">2.450 pts</p>
+                        </div>
+                        <div><span class="text-[10px] text-gray-500"><i class="fas fa-truck"></i> Pickup selesai</span>
+                            <p class="font-bold">24x</p>
+                        </div>
+                    </div>
+                    <button id="editProfileBtn"
+                        class="mt-4 w-full border border-emerald-300 rounded-full py-2 text-xs font-semibold hover:bg-emerald-50 transition"><i
+                            class="fas fa-edit"></i> Edit Profil</button>
+                </div>
+            </div>
+
+            <!-- HALAMAN 6: LAPORAN ESG -->
+            <div id="pageESG" class="page-content hidden">
+                <div class="seller-card p-4 shine" id="esgReportContainer">
+                    <div class="flex justify-between items-center border-b pb-2">
+                        <h3 class="font-black text-emerald-800 text-lg"><i class="fas fa-leaf mr-2"></i>Laporan
+                            Keberlanjutan (ESG)</h3>
+                        <span class="text-[9px] bg-emerald-100 px-2 py-1 rounded-full"><i
+                                class="far fa-calendar-alt"></i> Mei 2026</span>
+                    </div>
+                    <div
+                        class="bg-gradient-to-br from-emerald-50 to-white rounded-2xl p-4 my-3 grid grid-cols-2 gap-3 text-center">
+                        <div>
+                            <p class="text-[10px] text-gray-500">Total Limbah</p>
+                            <p class="font-black text-2xl text-emerald-800" id="esgWaste">0 kg</p>
+                        </div>
+                        <div>
+                            <p class="text-[10px] text-gray-500">CO₂e Saved</p>
+                            <p class="font-black text-2xl text-emerald-800" id="esgCarbon">0 kg</p>
+                        </div>
+                        <div>
+                            <p class="text-[10px] text-gray-500">Pohon Ekuivalen</p>
+                            <p class="font-black text-2xl text-emerald-800" id="esgTree">0 🌳</p>
+                        </div>
+                        <div>
+                            <p class="text-[10px] text-gray-500">Pendapatan</p>
+                            <p class="font-black text-2xl text-emerald-800" id="esgRevenue">Rp0</p>
+                        </div>
+                    </div>
+                    <div class="bg-white rounded-xl p-3 border border-emerald-100 text-xs space-y-1">
+                        <p><i class="fas fa-chart-line text-emerald-600"></i> <strong>Dampak Lingkungan:</strong></p>
+                        <p>• Setiap 1kg plastik daur ulang mengurangi emisi 0.8kg CO₂e</p>
+                        <p>• Anda telah menyelamatkan setara <strong id="treeStatDetail">17</strong> pohon dewasa</p>
+                        <p>• Kontribusi ke SDG 12 & SDG 13</p>
+                    </div>
+                    <button id="downloadEsgBtn"
+                        class="w-full mt-5 bg-emerald-700 text-white py-2.5 rounded-xl flex items-center justify-center gap-2 hover:bg-emerald-800 transition-all btn-3d"><i
+                            class="fas fa-download"></i> Unduh Laporan ESG (PNG)</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- FLOATING NAVBAR 6 MENU -->
+        <div class="floating-navbar">
+            <div class="nav-grid">
+                <div class="nav-item active" data-nav="limbah"><i class="fas fa-trash-alt"></i><span>Limbah</span></div>
+                <div class="nav-item" data-nav="daurulang"><i class="fas fa-recycle"></i><span>Daur Ulang</span></div>
+                <div class="nav-item" data-nav="pesanan"><i class="fas fa-shopping-cart"></i><span>Pesanan</span></div>
+                <div class="nav-item" data-nav="laporan"><i class="fas fa-chart-line"></i><span>Laporan</span></div>
+                <div class="nav-item" data-nav="profil"><i class="fas fa-user-circle"></i><span>Profil</span></div>
+                <div class="nav-item" data-nav="esg"><i class="fas fa-seedling"></i><span>ESG</span></div>
+            </div>
+        </div>
+
+        <!-- MODAL PROFESIONAL (untuk produk & limbah) -->
+        <div id="globalModal" class="modal-overlay">
+            <div class="modal-container">
+                <div class="bg-white p-5">
+                    <div class="flex justify-between items-center border-b pb-2 mb-4">
+                        <h3 id="modalTitle" class="font-extrabold text-lg text-emerald-800">✨ Tambah Item</h3><button
+                            id="closeModalBtn" class="text-gray-400 hover:text-gray-600 text-xl">&times;</button>
+                    </div>
+                    <div class="space-y-4">
+                        <div><label class="text-xs font-semibold text-gray-600"><i class="fas fa-tag"></i> Nama
+                                Item</label><input type="text" id="modalItemName"
+                                class="w-full border border-gray-200 rounded-xl px-3 py-2 text-sm focus:outline-none focus:border-emerald-500"
+                                placeholder="Contoh: Tas Ecobrick / Plastik PET"></div>
+                        <div class="grid grid-cols-2 gap-3">
+                            <div><label class="text-xs font-semibold"><i class="fas fa-rupiah-sign"></i>
+                                    Harga</label><input type="number" id="modalPrice"
+                                    class="w-full border rounded-xl px-3 py-2 text-sm"></div>
+                            <div><label class="text-xs font-semibold"><i class="fas fa-cubes"></i>
+                                    Jumlah/Stok</label><input type="number" id="modalStock"
+                                    class="w-full border rounded-xl px-3 py-2 text-sm"></div>
+                        </div>
+                        <div><label class="text-xs font-semibold"><i class="fas fa-weight-hanging"></i>
+                                Satuan</label><input type="text" id="modalUnit" placeholder="kg / liter / pcs"
+                                class="w-full border rounded-xl px-3 py-2 text-sm"></div>
+                        <div class="dropzone p-4 text-center" id="imageDropzone"><input type="file" id="modalImageInput"
+                                accept="image/*" class="hidden"><i
+                                class="fas fa-cloud-upload-alt text-3xl text-emerald-600 mb-1"></i>
+                            <p class="text-xs text-gray-500">Klik atau tarik foto disini</p>
+                            <div id="imagePreview" class="flex justify-center mt-2"></div>
+                        </div><button id="modalConfirmBtn"
+                            class="w-full bg-emerald-700 text-white py-2.5 rounded-xl font-bold shadow-md hover:bg-emerald-800 transition"><i
+                                class="fas fa-save"></i> Simpan</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div id="toastGlobal"
+        class="fixed bottom-28 left-1/2 transform -translate-x-1/2 bg-gray-900 text-white px-5 py-2.5 rounded-full text-xs z-[1000] opacity-0 transition-all pointer-events-none shadow-xl flex items-center gap-2">
+    </div>
+
+    <script>
+        // STATE DATA DENGAN GAMBAR DEFAULT SAMPLE DAN SUPPORT UPLOAD
+        let seller = { balance: 4280000, wasteSold: 1420, carbon: 340 };
+        let products = [
+            { id: 1, name: "Tas Lipat Ecobrick", sold: 42, stock: 58, price: 89000, imageUrl: "images/produk/tas.jpg", icon: "fa-bag-shopping" },
+            { id: 2, name: "Jaket Denim Upcycle", sold: 120, stock: 200, price: 300000, imageUrl: "images/produk/denim.jpg", icon: "fa-palette" }
+        ];
+        let wasteItems = [
+            { id: 1, name: "Plastik PET", price: 4200, unit: "kg", imageUrl: "images/limbah/plastik.jpg" },
+            { id: 2, name: "Kardus bekas", price: 1900, unit: "kg", imageUrl: "images/limbah/kardus.jpg" },
+            { id: 3, name: "Minyak jelantah", price: 5500, unit: "liter", imageUrl: "images/limbah/minyak.jpg" },
+            { id: 4, name: "Logam Aluminium", price: 17000, unit: "kg", imageUrl: "images/limbah/alumunium.jpg" }
+        ];
+        let orders = [{ id: 101, buyer: "Anisa", product: "Tas Anyam Plastik", qty: 2, total: 170000, rating: 5, review: "Bagus! sesuai ekspektasi" }, { id: 102, buyer: "Budi", product: "Pot Ecobrick", qty: 3, total: 96000, rating: 4, review: "Kreatif & unik" }, { id: 103, buyer: "Citra", product: "Tas Anyam Plastik", qty: 1, total: 85000, rating: 5, review: "Kualitas keren" }];
+
+        let modalContext = null; let selectedImageBase64 = null;
+        function showToast(msg, icon = "✅") { let t = document.getElementById('toastGlobal'); t.innerHTML = `<i class="fas fa-${icon === '✅' ? 'check-circle' : 'leaf'} text-emerald-300"></i> ${msg}`; t.classList.remove('opacity-0'); t.classList.add('opacity-100', 'toast-notif'); setTimeout(() => { t.classList.remove('opacity-100', 'toast-notif'); t.classList.add('opacity-0'); }, 2200); }
+
+        function updateAllUI() {
+            document.getElementById('sellerBalance').innerText = `Rp ${seller.balance.toLocaleString()}`;
+            document.getElementById('totalWasteSold').innerText = `${seller.wasteSold} kg`;
+            document.getElementById('carbonSaved').innerText = `${Math.floor(seller.carbon)} kg`;
+            let tree = Math.floor(seller.carbon / 20); document.getElementById('treeEq').innerHTML = `${tree} 🌳`;
+            let progress = Math.min(85, (seller.wasteSold / 2200) * 100); gsap.to('#levelProgress', { width: `${progress}%`, duration: 0.6 });
+            document.getElementById('laporanRevenue') && (document.getElementById('laporanRevenue').innerText = `Rp ${(seller.balance).toLocaleString()}`);
+            document.getElementById('laporanWaste') && (document.getElementById('laporanWaste').innerText = `${seller.wasteSold} kg`);
+            document.getElementById('esgWaste') && (document.getElementById('esgWaste').innerText = `${seller.wasteSold} kg`);
+            document.getElementById('esgCarbon') && (document.getElementById('esgCarbon').innerText = `${Math.floor(seller.carbon)} kg`);
+            document.getElementById('esgTree') && (document.getElementById('esgTree').innerHTML = `${tree} 🌳`);
+            document.getElementById('esgRevenue') && (document.getElementById('esgRevenue').innerText = `Rp ${seller.balance.toLocaleString()}`);
+            document.getElementById('treeStatDetail') && (document.getElementById('treeStatDetail').innerText = tree);
+            let avg = orders.reduce((a, b) => a + b.rating, 0) / orders.length;
+            document.getElementById('avgRatingDisplay') && (document.getElementById('avgRatingDisplay').innerText = avg.toFixed(1));
+            document.getElementById('totalRatings') && (document.getElementById('totalRatings').innerText = orders.length);
+            document.getElementById('profileRatingValue') && (document.getElementById('profileRatingValue').innerText = avg.toFixed(1));
+            let starsHtml = ''; for (let i = 0; i < Math.floor(avg); i++) starsHtml += '<i class="fas fa-star"></i>'; if (avg % 1 >= 0.5) starsHtml += '<i class="fas fa-star-half-alt"></i>'; for (let i = Math.ceil(avg); i < 5; i++) starsHtml += '<i class="far fa-star"></i>'; document.getElementById('profileStars') && (document.getElementById('profileStars').innerHTML = starsHtml);
+            if (window.mainChart) window.mainChart.data.datasets[0].data = [280, 410, 535, seller.wasteSold % 1400]; window.mainChart?.update();
+            if (window.barChart) { window.barChart.data.datasets[0].data = products.map(p => p.sold); window.barChart.update(); }
+        }
+
+        function sellWaste(weight, price, name, unit) { let earn = weight * price; seller.balance += earn; seller.wasteSold += weight; let co2 = name.includes("Plastik") ? 0.8 : name.includes("Kardus") ? 0.5 : name.includes("Minyak") ? 1.2 : 2.0; seller.carbon += weight * co2; updateAllUI(); showToast(`Jual ${weight}${unit} ${name} +Rp ${earn.toLocaleString()}`, "💰"); }
+
+        function renderWaste() {
+            let cont = document.getElementById('wasteListContainer'); if (!cont) return; cont.innerHTML = wasteItems.map(w => `<div class="bg-white rounded-xl p-2 border shadow-sm hover:shadow-md transition-all"><div class="flex gap-2 items-center"><div class="w-10 h-10 rounded-xl bg-emerald-100 flex items-center justify-center overflow-hidden shadow-inner">${w.imageUrl ? `<img src="${w.imageUrl}" class="w-full h-full object-cover waste-img-preview">` : `<i class="fas fa-trash-alt text-emerald-600 text-lg"></i>`}</div><div><p class="text-xs font-bold">${w.name}</p><p class="text-emerald-700 font-extrabold text-sm">Rp ${w.price.toLocaleString()}</p><p class="text-[9px]">/${w.unit}</p></div></div><button class="sell-waste-btn w-full text-[11px] bg-emerald-600 text-white mt-2 py-1.5 rounded-xl hover:bg-emerald-700 transition btn-3d" data-name="${w.name}" data-price="${w.price}" data-unit="${w.unit}"><i class="fas fa-hand-holding-usd"></i> Jual</button></div>`).join('');
+            document.querySelectorAll('.sell-waste-btn').forEach(btn => { btn.addEventListener('click', () => { let nm = btn.dataset.name, pr = parseInt(btn.dataset.price), un = btn.dataset.unit; let qty = prompt(`Jumlah (${un}):`, "1"); if (qty > 0) sellWaste(parseFloat(qty), pr, nm, un); }); });
+        }
+
+        function renderProducts() {
+            let container = document.getElementById('productListSeller'); if (!container) return; container.innerHTML = products.map(p => `<div class="flex justify-between items-center bg-white rounded-xl p-3 border hover:shadow-md transition-all"><div class="flex gap-3 items-center">${p.imageUrl ? `<img src="${p.imageUrl}" class="product-img-preview w-12 h-12 rounded-xl object-cover">` : `<div class="w-12 h-12 bg-emerald-100 rounded-xl flex items-center justify-center"><i class="fas ${p.icon} text-emerald-700 text-xl"></i></div>`}<div><p class="text-sm font-bold">${p.name}</p><p class="text-[10px] text-gray-500">Stok ${p.stock} · Terjual ${p.sold}</p><p class="text-emerald-700 font-bold text-xs">Rp ${p.price.toLocaleString()}</p></div></div><div><button class="edit-prod text-emerald-600 text-[10px] bg-emerald-50 px-2 py-1 rounded-full" data-id="${p.id}"><i class="fas fa-edit"></i></button><button class="del-prod text-red-500 ml-1 text-[10px] bg-red-50 px-2 py-1 rounded-full" data-id="${p.id}"><i class="fas fa-trash"></i></button></div></div>`).join('');
+            document.querySelectorAll('.edit-prod').forEach(btn => { btn.addEventListener('click', () => { let id = parseInt(btn.dataset.id); let prod = products.find(p => p.id === id); if (prod) { let newName = prompt("Nama:", prod.name); if (newName) prod.name = newName; let newStock = prompt("Stok:", prod.stock); if (newStock) prod.stock = parseInt(newStock); let newPrice = prompt("Harga:", prod.price); if (newPrice) prod.price = parseInt(newPrice); if (confirm("Ganti gambar?")) { let inp = document.createElement('input'); inp.type = 'file'; inp.accept = 'image/*'; inp.onchange = ev => { let file = ev.target.files[0]; if (file) { let reader = new FileReader(); reader.onload = e => { prod.imageUrl = e.target.result; renderProducts(); showToast("Gambar diperbarui", "🖼️"); }; reader.readAsDataURL(file); } }; inp.click(); } renderProducts(); showToast("Produk diupdate", "✏️"); } }); });
+            document.querySelectorAll('.del-prod').forEach(btn => { btn.addEventListener('click', () => { let id = parseInt(btn.dataset.id); products = products.filter(p => p.id !== id); renderProducts(); showToast("Produk dihapus", "🗑️"); }); });
+        }
+
+        function renderOrders() { let container = document.getElementById('orderListWithRating'); if (!container) return; container.innerHTML = orders.map(o => `<div class="order-card bg-white p-3 rounded-xl border shadow-sm"><div class="flex justify-between"><div><p class="font-bold text-sm">${o.product}</p><p class="text-[10px] text-gray-500"><i class="fas fa-user"></i> ${o.buyer} · Qty ${o.qty}</p><p class="text-emerald-700 text-xs font-semibold">Rp ${o.total.toLocaleString()}</p></div><div class="text-right"><div class="text-amber-400 text-xs">${'★'.repeat(o.rating)}${'☆'.repeat(5 - o.rating)}</div><p class="text-[9px] text-gray-400 italic">"${o.review}"</p></div></div></div>`).join(''); }
+
+        // MODAL
+        function openModal(type) { modalContext = type; document.getElementById('modalTitle').innerHTML = type === 'product' ? '✨ Tambah Produk Daur Ulang (Foto)' : '♻️ Tambah Item Limbah + Foto'; document.getElementById('modalItemName').value = ''; document.getElementById('modalPrice').value = ''; document.getElementById('modalStock').value = ''; document.getElementById('modalUnit').value = type === 'waste' ? 'kg' : 'pcs'; selectedImageBase64 = null; document.getElementById('imagePreview').innerHTML = ''; document.getElementById('globalModal').classList.add('active'); }
+        document.getElementById('openProductModalBtn').onclick = () => openModal('product');
+        document.getElementById('openWasteModalBtn').onclick = () => openModal('waste');
+        document.getElementById('closeModalBtn').onclick = () => document.getElementById('globalModal').classList.remove('active');
+        document.getElementById('modalConfirmBtn').onclick = () => { let name = document.getElementById('modalItemName').value.trim(); let price = parseInt(document.getElementById('modalPrice').value); let stock = parseInt(document.getElementById('modalStock').value); let unit = document.getElementById('modalUnit').value.trim() || 'kg'; if (!name || isNaN(price) || isNaN(stock)) { showToast("Lengkapi semua field!", "⚠️"); return; } if (modalContext === 'product') { products.push({ id: Date.now(), name, sold: 0, stock, price, imageUrl: selectedImageBase64, icon: "fa-recycle" }); renderProducts(); showToast(`Produk "${name}" ditambahkan!`, "✨"); } else if (modalContext === 'waste') { wasteItems.push({ id: Date.now(), name, price, unit, imageUrl: selectedImageBase64 }); renderWaste(); showToast(`Limbah "${name}" ditambahkan`, "♻️"); } document.getElementById('globalModal').classList.remove('active'); };
+
+        const dropzone = document.getElementById('imageDropzone'), fileInput = document.getElementById('modalImageInput');
+        dropzone.addEventListener('click', () => fileInput.click());
+        dropzone.addEventListener('dragover', (e) => { e.preventDefault(); dropzone.classList.add('border-emerald-500', 'bg-emerald-50'); });
+        dropzone.addEventListener('dragleave', () => dropzone.classList.remove('border-emerald-500', 'bg-emerald-50'));
+        dropzone.addEventListener('drop', (e) => { e.preventDefault(); dropzone.classList.remove('border-emerald-500', 'bg-emerald-50'); let file = e.dataTransfer.files[0]; if (file && file.type.startsWith('image/')) handleImageFile(file); });
+        fileInput.addEventListener('change', (e) => { if (e.target.files[0]) handleImageFile(e.target.files[0]); });
+        function handleImageFile(file) { let reader = new FileReader(); reader.onload = (ev) => { selectedImageBase64 = ev.target.result; document.getElementById('imagePreview').innerHTML = `<img src="${selectedImageBase64}" class="preview-img shadow-md">`; }; reader.readAsDataURL(file); }
+
+        // CHARTS
+        let ctxMain = document.getElementById('mainSalesChart')?.getContext('2d'); window.mainChart = new Chart(ctxMain, { type: 'line', data: { labels: ['M1', 'M2', 'M3', 'M4'], datasets: [{ label: 'Limbah (kg)', data: [280, 410, 535, 1420], borderColor: '#15803D', backgroundColor: 'rgba(34,197,94,0.1)', fill: true, tension: 0.3, pointRadius: 5 }] }, options: { responsive: true, maintainAspectRatio: true } });
+        let barCtx = document.getElementById('barChartWaste')?.getContext('2d'); window.barChart = new Chart(barCtx, { type: 'bar', data: { labels: products.map(p => p.name), datasets: [{ label: 'Terjual (pcs)', data: products.map(p => p.sold), backgroundColor: '#2b7e3a', borderRadius: 8 }] }, options: { responsive: true, maintainAspectRatio: true } });
+
+        // EVENT LAINNYA
+        document.getElementById('downloadEsgBtn')?.addEventListener('click', async () => { let el = document.getElementById('esgReportContainer'); if (!el) return; showToast("Menyusun laporan...", "📄"); try { let canvas = await html2canvas(el, { scale: 2, backgroundColor: '#F9F7F2' }); let a = document.createElement('a'); a.download = `esg_revivee.png`; a.href = canvas.toDataURL(); a.click(); showToast("Laporan ESG diunduh!", "✅"); } catch (e) { showToast("Gagal generate", "❌"); } });
+        document.getElementById('bulkPickupBtn')?.addEventListener('click', () => { let st = document.getElementById('pickupStatus'); st.classList.remove('hidden'); st.innerHTML = "🚛 Pickup massal dikonfirmasi, kurir akan tiba dalam 30 menit"; showToast("Request pickup berhasil", "🚚"); });
+        document.getElementById('processOrdersBtn')?.addEventListener('click', () => showToast("Semua pesanan telah diproses ke kurir!", "📦"));
+        document.getElementById('editProfileBtn')?.addEventListener('click', () => showToast("Fitur edit profil segera hadir", "👤"));
+        ['statWaste', 'statCarbon', 'statTree'].forEach(id => { document.getElementById(id)?.addEventListener('click', () => showToast(`Total ${id === 'statWaste' ? 'limbah' : id === 'statCarbon' ? 'CO₂e' : 'pohon'}: ${id === 'statWaste' ? seller.wasteSold + ' kg' : id === 'statCarbon' ? Math.floor(seller.carbon) + ' kg' : Math.floor(seller.carbon / 20) + ' pohon'}`, "🌱")); });
+
+        function showPage(pageId) { document.querySelectorAll('.page-content').forEach(p => p.classList.add('hidden')); let map = { limbah: 'pageLimbah', daurulang: 'pageDaurUlang', pesanan: 'pagePesanan', laporan: 'pageLaporan', profil: 'pageProfil', esg: 'pageESG' }; document.getElementById(map[pageId])?.classList.remove('hidden'); document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active')); document.querySelector(`.nav-item[data-nav="${pageId}"]`).classList.add('active'); if (pageId === 'daurulang') renderProducts(); if (pageId === 'pesanan') renderOrders(); if (pageId === 'laporan') { updateAllUI(); window.barChart.data.datasets[0].data = products.map(p => p.sold); window.barChart.update(); } if (pageId === 'limbah') renderWaste(); if (pageId === 'esg') updateAllUI(); }
+        document.querySelectorAll('.nav-item').forEach(nav => { nav.addEventListener('click', () => { showPage(nav.getAttribute('data-nav')); }); });
+        document.getElementById('globalModal').addEventListener('click', (e) => { if (e.target === document.getElementById('globalModal')) document.getElementById('globalModal').classList.remove('active'); });
+        renderWaste(); renderProducts(); renderOrders(); updateAllUI(); showPage('limbah');
+        gsap.from('.seller-card', { opacity: 0, y: 30, stagger: 0.08, duration: 0.6, ease: "power2.out" });
+    </script>
+</body>
+
+</html>
