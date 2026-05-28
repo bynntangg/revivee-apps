@@ -582,12 +582,14 @@
                     <div class="text-center mb-6">
                         <div
                             class="w-28 h-28 bg-gradient-to-br from-emerald-400 to-emerald-700 rounded-full mx-auto flex items-center justify-center text-5xl shadow-2xl border-4 border-white floating">
-                            <i class="fas fa-recycle text-white text-3xl"></i></div>
+                            <i class="fas fa-recycle text-white text-3xl"></i>
+                        </div>
                         <h3 class="font-black text-2xl mt-3">Eco Warrior</h3>
                         <div
                             class="inline-flex mt-2 items-center gap-2 badge-level px-3 py-1 rounded-full text-[11px] font-bold shadow">
                             <i class="fas fa-crown text-amber-700"></i> Level: <span id="userLevel">Earth Saver
-                                Lv.2</span></div>
+                                Lv.2</span>
+                        </div>
                     </div>
                     <div class="grid grid-cols-2 gap-4 mb-5">
                         <div class="bg-white rounded-2xl p-3 text-center shadow-md border"><i
@@ -701,8 +703,10 @@
     <div id="orderDetailModal" class="modal-overlay">
         <div class="modal-container">
             <div class="sticky top-0 bg-white z-10 px-5 pt-5 pb-2 border-b flex justify-between items-center">
-                <h3 class="font-extrabold text-lg text-gray-800"><i class="fas fa-clipboard-list text-emerald-600 mr-2"></i>Detail Pesanan</h3>
-                <button id="closeDetailBtn" class="text-gray-400 hover:text-gray-600 transition"><i class="fas fa-times text-xl"></i></button>
+                <h3 class="font-extrabold text-lg text-gray-800"><i
+                        class="fas fa-clipboard-list text-emerald-600 mr-2"></i>Detail Pesanan</h3>
+                <button id="closeDetailBtn" class="text-gray-400 hover:text-gray-600 transition"><i
+                        class="fas fa-times text-xl"></i></button>
             </div>
             <div id="orderDetailContent" class="p-5 space-y-5"></div>
         </div>
@@ -741,7 +745,7 @@
 
     <script>
         // DATA PRODUK & LIMBAH
-          const wasteData = [
+        const wasteData = [
             { id: 1, name: "Plastik PET Bening", category: "Plastik", price: 4500, unit: "kg", seller: "Bank Sampah Mulya", imageUrl: "images/limbah/plastik.jpg", stock: 200, carbonOffset: 0.8 },
             { id: 2, name: "Kardus Double Wall", category: "Kardus", price: 2100, unit: "kg", seller: "Paper Cycle", imageUrl: "images/limbah/kardus.jpg", stock: 550, carbonOffset: 0.5 },
             { id: 3, name: "Alumunium Bersih", category: "Logam", price: 18500, unit: "kg", seller: "Metal Hijau", imageUrl: "images/limbah/alumunium.jpg", stock: 78, carbonOffset: 2.5 },
@@ -898,7 +902,7 @@
         // FUNGSI MODAL DETAIL YANG DIPERBAIKI DAN INTERAKTIF
         function showOrderDetail(order) {
             let content = document.getElementById('orderDetailContent');
-            
+
             // Hitung progress untuk tracker (0-100)
             let progressPercent = order.progress || 25;
             let step = 1; // 1: Diproses, 2: Dikirim, 3: Selesai
@@ -1103,7 +1107,7 @@
             };
 
             orders.unshift(newOrder);
-            
+
             pendingCheckoutItems.forEach(pItem => {
                 let idx = cart.findIndex(c => c.id === pItem.id && c.type === pItem.type);
                 if (idx !== -1) cart.splice(idx, 1);
@@ -1113,10 +1117,10 @@
             updateCartUI();
             updateProfileStats();
             closeCheckoutPage();
-            
+
             showNotification('🎉 Pesanan Berhasil!', `Pesanan #${newOrder.id} telah diproses. Lihat tracking untuk detail pengiriman.`, 'success');
             showConfetti();
-            
+
             renderTracking();
             setActiveTab('tracking');
             startLiveTracking(newOrder.id);
@@ -1277,7 +1281,10 @@
         document.getElementById('checkoutFromCartBtn')?.addEventListener('click', () => { if (cart.length === 0) showToast('Keranjang kosong!'); else openCheckoutPage([...cart]); });
         document.getElementById('confirmPaymentBtn')?.addEventListener('click', processTransaction);
         document.getElementById('closeCheckoutBtn')?.addEventListener('click', closeCheckoutPage);
-        document.getElementById('logoutBtn')?.addEventListener('click', () => { localStorage.clear(); location.reload(); });
+        document.getElementById('logoutBtn')?.addEventListener('click', () => {
+            localStorage.clear();
+            window.location.href = 'index.html';
+        });
         document.getElementById('searchInput')?.addEventListener('input', () => renderCurrentTab());
         document.getElementById('cartIcon')?.addEventListener('click', () => setActiveTab('cart'));
         document.querySelectorAll('.navbar-item').forEach(el => { el.addEventListener('click', () => { setActiveTab(el.dataset.tab); }); });
@@ -1299,7 +1306,7 @@
         loadData();
         setActiveTab('waste');
         initCategoryListeners();
-        
+
         orders.forEach(order => {
             if (order.status !== '✅ Selesai') {
                 startLiveTracking(order.id);
