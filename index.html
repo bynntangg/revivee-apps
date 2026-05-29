@@ -1,46 +1,69 @@
 <!DOCTYPE html>
 <html lang="id">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, user-scalable=no">
     <title>Revivee · Platform Ekonomi Sirkular Digital | Ubah Limbah Jadi Peluang</title>
     <!-- Tailwind + Fonts + Icons + GSAP + Swiper + Lottie -->
     <script src="https://cdn.tailwindcss.com"></script>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;400;500;600;700;800;900&display=swap"
+        rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css" />
     <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
     <style>
-        * { font-family: 'Inter', sans-serif; }
-        body { background: #F0F5EE; overflow-x: hidden; }
+        * {
+            font-family: 'Inter', sans-serif;
+        }
+
+        /* HIDE SCROLLBAR */
+        body {
+            background: #F0F5EE;
+            overflow-x: hidden;
+            overflow-y: scroll;
+            scrollbar-width: none;
+            -ms-overflow-style: none;
+        }
+
+        body::-webkit-scrollbar {
+            display: none;
+        }
+
         .app-container {
             max-width: 500px;
             margin: 0 auto;
             width: 100%;
             background: #FFFFFF;
-            box-shadow: 0 0 0 1px rgba(0,0,0,0.02), 0 25px 50px -12px rgba(0,0,0,0.15);
+            box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.02), 0 25px 50px -12px rgba(0, 0, 0, 0.15);
             position: relative;
         }
+
         .glass-card {
             background: rgba(255, 255, 255, 0.92);
             backdrop-filter: blur(10px);
-            border: 1px solid rgba(255,255,255,0.6);
+            border: 1px solid rgba(255, 255, 255, 0.6);
         }
+
         .hover-scale {
             transition: all 0.4s cubic-bezier(0.2, 0.9, 0.4, 1.1);
         }
+
         .hover-scale:hover {
             transform: scale(1.02) translateY(-4px);
-            box-shadow: 0 25px 35px -12px rgba(0,0,0,0.15);
+            box-shadow: 0 25px 35px -12px rgba(0, 0, 0, 0.15);
         }
+
         .btn-gradient {
             background: linear-gradient(105deg, #0F2B1D 0%, #1F5437 100%);
             transition: all 0.2s;
             position: relative;
             overflow: hidden;
         }
+
         .btn-gradient::after {
             content: '';
             position: absolute;
@@ -49,51 +72,47 @@
             width: 0;
             height: 0;
             border-radius: 50%;
-            background: rgba(255,255,255,0.3);
+            background: rgba(255, 255, 255, 0.3);
             transform: translate(-50%, -50%);
             transition: width 0.5s, height 0.5s;
         }
+
         .btn-gradient:active::after {
             width: 200%;
             height: 200%;
         }
+
         .badge-nft {
             background: linear-gradient(135deg, #E8F5E9, #C8E6C9);
         }
+
         .stat-number {
             font-feature-settings: "tnum";
             font-variant-numeric: tabular-nums;
         }
+
         .float-animation {
             animation: floatSoft 6s ease-in-out infinite;
         }
+
         @keyframes floatSoft {
-            0% { transform: translateY(0px) rotate(0deg); }
-            50% { transform: translateY(-10px) rotate(1deg); }
-            100% { transform: translateY(0px) rotate(0deg); }
+            0% {
+                transform: translateY(0px) rotate(0deg);
+            }
+
+            50% {
+                transform: translateY(-10px) rotate(1deg);
+            }
+
+            100% {
+                transform: translateY(0px) rotate(0deg);
+            }
         }
-        .pulse-slow {
-            animation: pulseSlow 3s ease-in-out infinite;
+
+        .swiper-pagination-bullet-active {
+            background: #15803D !important;
         }
-        @keyframes pulseSlow {
-            0%, 100% { opacity: 0.4; transform: scale(1); }
-            50% { opacity: 0.7; transform: scale(1.05); }
-        }
-        .swiper-pagination-bullet-active { background: #15803D !important; }
-        .swiper-slide img {
-            width: 100%;
-            height: 180px;
-            object-fit: cover;
-            border-radius: 24px;
-        }
-        .shake-on-hover:hover {
-            animation: shake 0.5s ease-in-out;
-        }
-        @keyframes shake {
-            0%, 100% { transform: translateX(0); }
-            25% { transform: translateX(-3px); }
-            75% { transform: translateX(3px); }
-        }
+
         /* Splash Screen Style */
         #splashScreen {
             position: fixed;
@@ -107,387 +126,969 @@
             justify-content: center;
             transition: opacity 0.6s ease, visibility 0.6s ease;
         }
+
         .splash-logo {
             animation: splashPulse 1.2s ease-in-out infinite;
         }
+
         @keyframes splashPulse {
-            0% { transform: scale(0.95); opacity: 0.7; }
-            50% { transform: scale(1.1); opacity: 1; }
-            100% { transform: scale(0.95); opacity: 0.7; }
+            0% {
+                transform: scale(0.95);
+                opacity: 0.7;
+            }
+
+            50% {
+                transform: scale(1.1);
+                opacity: 1;
+            }
+
+            100% {
+                transform: scale(0.95);
+                opacity: 0.7;
+            }
         }
+
         .splash-progress {
             animation: progressFill 2.2s ease-out forwards;
         }
+
         @keyframes progressFill {
-            0% { width: 0%; }
-            100% { width: 100%; }
+            0% {
+                width: 0%;
+            }
+
+            100% {
+                width: 100%;
+            }
         }
+
         .particle {
             position: absolute;
-            background: rgba(255,255,255,0.3);
+            background: rgba(255, 255, 255, 0.3);
             border-radius: 50%;
             pointer-events: none;
             animation: particleFloat 4s infinite;
         }
+
         @keyframes particleFloat {
-            0% { transform: translateY(0) scale(0); opacity: 0; }
-            50% { opacity: 0.5; }
-            100% { transform: translateY(-100px) scale(1); opacity: 0; }
+            0% {
+                transform: translateY(0) scale(0);
+                opacity: 0;
+            }
+
+            50% {
+                opacity: 0.5;
+            }
+
+            100% {
+                transform: translateY(-100px) scale(1);
+                opacity: 0;
+            }
         }
+
         .card-glow {
             transition: all 0.3s;
         }
+
         .card-glow:hover {
-            box-shadow: 0 0 0 2px rgba(34,197,94,0.2), 0 20px 30px -12px rgba(0,0,0,0.1);
+            box-shadow: 0 0 0 2px rgba(34, 197, 94, 0.2), 0 20px 30px -12px rgba(0, 0, 0, 0.1);
+        }
+
+        /* Blockchain Section Enhanced Styles */
+        .blockchain-card {
+            background: linear-gradient(135deg, #0F2B1D 0%, #1a4a2e 50%, #0F2B1D 100%);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .blockchain-card::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(34, 197, 94, 0.1) 0%, transparent 70%);
+            animation: rotateGlow 20s linear infinite;
+        }
+
+        @keyframes rotateGlow {
+            0% {
+                transform: rotate(0deg);
+            }
+
+            100% {
+                transform: rotate(360deg);
+            }
+        }
+
+        .chain-node {
+            position: relative;
+            transition: all 0.3s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+        }
+
+        .chain-node:hover {
+            transform: translateY(-5px) scale(1.05);
+        }
+
+        .chain-connector {
+            position: absolute;
+            top: 50%;
+            right: -20px;
+            width: 40px;
+            height: 2px;
+            background: linear-gradient(90deg, #22c55e, #86efac);
+            transform: translateY(-50%);
+        }
+
+        .chain-connector::after {
+            content: '⛓️';
+            position: absolute;
+            right: -8px;
+            top: 50%;
+            transform: translateY(-50%);
+            font-size: 10px;
+            opacity: 0.8;
+        }
+
+        .block-hash {
+            font-family: 'Courier New', monospace;
+            font-size: 8px;
+            background: rgba(0, 0, 0, 0.4);
+            padding: 2px 6px;
+            border-radius: 12px;
+            letter-spacing: 0.5px;
+        }
+
+        .pulse-green {
+            animation: pulseGreen 2s ease-in-out infinite;
+        }
+
+        @keyframes pulseGreen {
+
+            0%,
+            100% {
+                box-shadow: 0 0 0 0 rgba(34, 197, 94, 0.4);
+            }
+
+            50% {
+                box-shadow: 0 0 0 8px rgba(34, 197, 94, 0);
+            }
+        }
+
+        .floating-icon {
+            animation: floatIcon 3s ease-in-out infinite;
+        }
+
+        @keyframes floatIcon {
+
+            0%,
+            100% {
+                transform: translateY(0px);
+            }
+
+            50% {
+                transform: translateY(-5px);
+            }
+        }
+
+        .scan-line {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(34, 197, 94, 0.1), transparent);
+            animation: scan 3s linear infinite;
+            pointer-events: none;
+        }
+
+        @keyframes scan {
+            0% {
+                transform: translateX(-100%);
+            }
+
+            100% {
+                transform: translateX(100%);
+            }
         }
     </style>
 </head>
+
 <body>
 
-<!-- ========== SPLASH SCREEN ========== -->
-<div id="splashScreen" class="bg-gradient-to-br from-emerald-900 via-emerald-800 to-gray-900">
-    <div class="text-center px-6 relative">
-        <div class="splash-logo mb-4">
-            <div class="w-28 h-28 mx-auto bg-white/10 backdrop-blur-md rounded-3xl flex items-center justify-center shadow-2xl border border-white/30">
-                <i class="fas fa-recycle text-6xl text-emerald-300"></i>
+    <!-- ========== SPLASH SCREEN ========== -->
+    <div id="splashScreen" class="bg-gradient-to-br from-emerald-900 via-emerald-800 to-gray-900">
+        <div class="text-center px-6 relative">
+            <div class="splash-logo mb-4">
+                <div
+                    class="w-28 h-28 mx-auto bg-white/10 backdrop-blur-md rounded-3xl flex items-center justify-center shadow-2xl border border-white/30">
+                    <i class="fas fa-recycle text-6xl text-emerald-300"></i>
+                </div>
             </div>
+            <h1 class="text-5xl font-black text-white tracking-tight">Revivee<span class="text-emerald-300">.</span>
+            </h1>
+            <p class="text-emerald-200/90 text-sm mt-2 font-medium tracking-wide">Ekonomi Sirkular Digital + Blockchain
+            </p>
+            <div class="w-56 h-1.5 bg-white/20 rounded-full mx-auto mt-6 overflow-hidden">
+                <div class="splash-progress h-full bg-gradient-to-r from-emerald-400 to-emerald-300 rounded-full"
+                    style="width: 0%;"></div>
+            </div>
+            <p class="text-white/40 text-[10px] mt-4 tracking-wider">⌛ memuat ekosistem hijau terverifikasi</p>
         </div>
-        <h1 class="text-5xl font-black text-white tracking-tight">Revivee<span class="text-emerald-300">.</span></h1>
-        <p class="text-emerald-200/90 text-sm mt-2 font-medium tracking-wide">Ekonomi Sirkular Digital</p>
-        <div class="w-56 h-1.5 bg-white/20 rounded-full mx-auto mt-6 overflow-hidden">
-            <div class="splash-progress h-full bg-gradient-to-r from-emerald-400 to-emerald-300 rounded-full" style="width: 0%;"></div>
-        </div>
-        <p class="text-white/40 text-[10px] mt-4 tracking-wider">⌛ memuat ekosistem hijau</p>
     </div>
-</div>
 
-<!-- ========== MAIN APP ========== -->
-<div id="mainApp" style="display: none; opacity: 0;">
-<div class="app-container min-h-screen relative">
-    
-    <!-- Floating Particles Background -->
-    <div id="particlesContainer" class="absolute inset-0 pointer-events-none overflow-hidden"></div>
-    
-    <!-- ========== HEADER & HERO ========== -->
-    <div class="relative overflow-hidden">
-        <div class="absolute -top-10 -right-10 w-44 h-44 bg-emerald-100/40 rounded-full blur-3xl float-animation"></div>
-        <div class="absolute bottom-10 -left-8 w-36 h-36 bg-lime-100/40 rounded-full blur-2xl float-animation" style="animation-delay: 1s;"></div>
-        
-        <div class="px-5 pt-6 pb-2 relative z-10">
-            <div class="flex justify-between items-center">
-                <div class="flex items-center gap-2 group cursor-pointer" id="logoRotate">
-                    <div class="w-10 h-10 bg-gradient-to-br from-gray-900 to-emerald-800 rounded-xl flex items-center justify-center shadow-md transition-all duration-500 group-hover:rotate-12">
-                        <i class="fas fa-recycle text-white text-base transition-all group-hover:scale-110"></i>
+    <!-- ========== MAIN APP ========== -->
+    <div id="mainApp" style="display: none; opacity: 0;">
+        <div class="app-container min-h-screen relative">
+
+            <!-- Floating Particles Background -->
+            <div id="particlesContainer" class="absolute inset-0 pointer-events-none overflow-hidden"></div>
+
+            <!-- ========== HEADER & HERO ========== -->
+            <div class="relative overflow-hidden">
+                <div
+                    class="absolute -top-10 -right-10 w-44 h-44 bg-emerald-100/40 rounded-full blur-3xl float-animation">
+                </div>
+                <div class="absolute bottom-10 -left-8 w-36 h-36 bg-lime-100/40 rounded-full blur-2xl float-animation"
+                    style="animation-delay: 1s;"></div>
+
+                <div class="px-5 pt-6 pb-2 relative z-10">
+                    <div class="flex justify-between items-center">
+                        <div class="flex items-center gap-2 group cursor-pointer" id="logoRotate">
+                            <div
+                                class="w-10 h-10 bg-gradient-to-br from-gray-900 to-emerald-800 rounded-xl flex items-center justify-center shadow-md transition-all duration-500 group-hover:rotate-12">
+                                <i class="fas fa-recycle text-white text-base transition-all group-hover:scale-110"></i>
+                            </div>
+                            <span class="font-black text-2xl tracking-tight text-gray-800">Revivee<span
+                                    class="text-emerald-700">.</span></span>
+                        </div>
+                        <button id="openAuthModalBtn"
+                            class="badge-nft px-3 py-1.5 rounded-full text-[11px] font-bold flex items-center gap-1 shadow-sm hover:shadow-md transition-all duration-300 hover:scale-105">
+                            <i class="fas fa-user-circle text-emerald-700 text-sm"></i>
+                            <span class="text-gray-800">Masuk / Daftar</span>
+                        </button>
                     </div>
-                    <span class="font-black text-2xl tracking-tight text-gray-800">Revivee<span class="text-emerald-700">.</span></span>
+
+                    <div class="mt-5">
+                        <h1 class="text-3xl font-black leading-tight tracking-tight">Limbah bernilai <br><span
+                                class="bg-gradient-to-r from-emerald-800 to-emerald-500 bg-clip-text text-transparent">jadi
+                                peluang ekonomi</span></h1>
+                        <p class="text-gray-500 text-sm mt-2 leading-relaxed">
+                            Platform digital yang menghubungkan rumah tangga, bank sampah, pemulung, UMKM daur ulang,
+                            dan industri hijau dalam satu ekosistem sirkular terpadu.
+                        </p>
+                    </div>
+
+                    <!-- visual ilustrasi interaktif -->
+                    <div class="bg-gradient-to-br from-emerald-50 to-teal-50 rounded-2xl p-4 flex justify-between items-center mt-4 shadow-inner cursor-pointer hover:shadow-md transition-all duration-300"
+                        id="illustrationCard">
+                        <div class="flex -space-x-2">
+                            <div
+                                class="w-11 h-11 bg-white rounded-full flex items-center justify-center shadow-md transition-all duration-300 hover:scale-110 hover:bg-emerald-50">
+                                <i class="fas fa-trash-alt text-emerald-700 text-base"></i>
+                            </div>
+                            <div
+                                class="w-11 h-11 bg-white rounded-full flex items-center justify-center shadow-md transition-all duration-300 hover:scale-110 hover:bg-emerald-50">
+                                <i class="fas fa-arrow-right text-emerald-500 text-xs"></i>
+                            </div>
+                            <div
+                                class="w-11 h-11 bg-white rounded-full flex items-center justify-center shadow-md transition-all duration-300 hover:scale-110 hover:bg-emerald-50">
+                                <i class="fas fa-recycle text-emerald-700 text-base"></i>
+                            </div>
+                            <div
+                                class="w-11 h-11 bg-white rounded-full flex items-center justify-center shadow-md transition-all duration-300 hover:scale-110 hover:bg-emerald-50">
+                                <i class="fas fa-store text-emerald-700 text-base"></i>
+                            </div>
+                        </div>
+                        <div
+                            class="text-[11px] font-bold text-emerald-800 bg-white/70 px-3 py-1.5 rounded-full shadow-sm transition-all duration-300 hover:bg-white">
+                            ♻️ Circular Economy</div>
+                    </div>
+
+                    <!-- 3 stat dinamis dengan counter interaktif -->
+                    <div class="grid grid-cols-3 gap-2 mt-5">
+                        <div class="bg-white rounded-xl py-2.5 text-center shadow-sm border border-gray-100 hover-scale cursor-pointer transition-all"
+                            id="stat1">
+                            <i class="fas fa-chart-line text-emerald-600 text-base"></i>
+                            <p class="text-lg font-black mt-0.5 stat-number"><span id="wasteCount">0</span><span
+                                    class="text-xs">k</span></p>
+                            <p class="text-[9px] text-gray-500">kg limbah daur ulang</p>
+                        </div>
+                        <div class="bg-white rounded-xl py-2.5 text-center shadow-sm border border-gray-100 hover-scale cursor-pointer transition-all"
+                            id="stat2">
+                            <i class="fas fa-hand-holding-heart text-emerald-600 text-base"></i>
+                            <p class="text-lg font-black mt-0.5"><span id="mitraCount">0</span></p>
+                            <p class="text-[9px] text-gray-500">Mitra UMKM hijau</p>
+                        </div>
+                        <div class="bg-white rounded-xl py-2.5 text-center shadow-sm border border-gray-100 hover-scale cursor-pointer transition-all"
+                            id="stat3">
+                            <i class="fas fa-leaf text-emerald-600 text-base"></i>
+                            <p class="text-lg font-black mt-0.5 stat-number"><span id="co2Count">0</span><span
+                                    class="text-xs">t</span></p>
+                            <p class="text-[9px] text-gray-500">CO₂e terserap</p>
+                        </div>
+                    </div>
                 </div>
-                <button id="openAuthModalBtn" class="badge-nft px-3 py-1.5 rounded-full text-[11px] font-bold flex items-center gap-1 shadow-sm hover:shadow-md transition-all duration-300 hover:scale-105">
-                    <i class="fas fa-user-circle text-emerald-700 text-sm"></i>
-                    <span class="text-gray-800">Masuk / Daftar</span>
-                </button>
             </div>
-            
-            <div class="mt-5">
-                <h1 class="text-3xl font-black leading-tight tracking-tight">Limbah bernilai <br><span class="bg-gradient-to-r from-emerald-800 to-emerald-500 bg-clip-text text-transparent">jadi peluang ekonomi</span></h1>
-                <p class="text-gray-500 text-sm mt-2 leading-relaxed">
-                    Platform digital yang menghubungkan rumah tangga, bank sampah, pemulung, UMKM daur ulang, dan industri hijau dalam satu ekosistem sirkular terpadu.
-                </p>
-            </div>
-            
-            <!-- visual ilustrasi interaktif -->
-            <div class="bg-gradient-to-br from-emerald-50 to-teal-50 rounded-2xl p-4 flex justify-between items-center mt-4 shadow-inner cursor-pointer hover:shadow-md transition-all duration-300" id="illustrationCard">
-                <div class="flex -space-x-2">
-                    <div class="w-11 h-11 bg-white rounded-full flex items-center justify-center shadow-md transition-all duration-300 hover:scale-110 hover:bg-emerald-50"><i class="fas fa-trash-alt text-emerald-700 text-base"></i></div>
-                    <div class="w-11 h-11 bg-white rounded-full flex items-center justify-center shadow-md transition-all duration-300 hover:scale-110 hover:bg-emerald-50"><i class="fas fa-arrow-right text-emerald-500 text-xs"></i></div>
-                    <div class="w-11 h-11 bg-white rounded-full flex items-center justify-center shadow-md transition-all duration-300 hover:scale-110 hover:bg-emerald-50"><i class="fas fa-recycle text-emerald-700 text-base"></i></div>
-                    <div class="w-11 h-11 bg-white rounded-full flex items-center justify-center shadow-md transition-all duration-300 hover:scale-110 hover:bg-emerald-50"><i class="fas fa-store text-emerald-700 text-base"></i></div>
+
+            <!-- ========== ENHANCED SECTION: WASTE TRACKING BLOCKCHAIN ========== -->
+            <div class="px-5 py-4 mt-2">
+                <div class="blockchain-card rounded-2xl p-5 shadow-2xl relative overflow-hidden">
+                    <div class="scan-line"></div>
+
+                    <!-- Badge & Header -->
+                    <div class="flex justify-between items-start mb-4 relative z-10">
+                        <div class="flex items-center gap-2">
+                            <div class="w-1 h-8 bg-emerald-400 rounded-full"></div>
+                            <div>
+                                <h2 class="font-black text-white text-base flex items-center gap-2">
+                                    <i class="fas fa-link text-emerald-400 text-sm floating-icon"></i>
+                                    Waste Tracking Blockchain
+                                </h2>
+                                <p class="text-[9px] text-emerald-300/80">Powered by Hedera Consensus Service</p>
+                            </div>
+                        </div>
+                        <div class="flex gap-1">
+                            <span
+                                class="bg-emerald-500/20 backdrop-blur-sm text-emerald-300 text-[8px] px-2 py-0.5 rounded-full border border-emerald-500/30">
+                                <i class="fas fa-crown text-[6px] mr-1"></i> NEW
+                            </span>
+                            <span
+                                class="bg-emerald-500/20 backdrop-blur-sm text-emerald-300 text-[8px] px-2 py-0.5 rounded-full border border-emerald-500/30">
+                                <i class="fas fa-shield-alt text-[6px] mr-1"></i> IMMUTABLE
+                            </span>
+                        </div>
+                    </div>
+
+                    <!-- Deskripsi -->
+                    <p class="text-[11px] text-emerald-100/80 leading-relaxed mb-5 relative z-10">
+                        <i class="fas fa-check-circle text-emerald-400 text-[9px] mr-1"></i>
+                        Setiap kilogram limbah tercatat dalam blockchain — dari rumah tangga hingga produk jadi.
+                        <span class="font-bold text-white">Transparan, tidak bisa dimanipulasi, dan bisa dilacak
+                            real-time.</span>
+                    </p>
+
+                    <!-- Visual Chain 4 Langkah dengan Connector -->
+                    <div class="relative z-10">
+                        <div class="grid grid-cols-4 gap-1 mb-6">
+                            <!-- Step 1: Rumah Tangga -->
+                            <div class="chain-node text-center group cursor-pointer" data-step="1">
+                                <div class="relative">
+                                    <div
+                                        class="w-14 h-14 mx-auto bg-gradient-to-br from-emerald-400/20 to-emerald-600/20 rounded-2xl flex items-center justify-center border border-emerald-500/30 group-hover:border-emerald-400 group-hover:shadow-lg transition-all pulse-green">
+                                        <i
+                                            class="fas fa-home text-emerald-300 text-xl group-hover:scale-110 transition-transform"></i>
+                                    </div>
+                                    <!-- Connector line (only for first 3) -->
+                                    <div class="hidden md:block chain-connector"></div>
+                                </div>
+                                <p class="text-[10px] font-bold text-white mt-2">Rumah Tangga</p>
+                                <p class="text-[7px] text-emerald-300/70">Sortir & Kumpulkan</p>
+                                <div
+                                    class="block-hash text-emerald-300/60 text-center mt-1 hidden group-hover:inline-block transition">
+                                    0x8f4d...a3b2</div>
+                            </div>
+
+                            <!-- Step 2: Pickup -->
+                            <div class="chain-node text-center group cursor-pointer" data-step="2">
+                                <div class="relative">
+                                    <div
+                                        class="w-14 h-14 mx-auto bg-gradient-to-br from-emerald-400/20 to-emerald-600/20 rounded-2xl flex items-center justify-center border border-emerald-500/30 group-hover:border-emerald-400 group-hover:shadow-lg transition-all">
+                                        <i
+                                            class="fas fa-truck-fast text-emerald-300 text-xl group-hover:scale-110 transition-transform"></i>
+                                    </div>
+                                    <div class="hidden md:block chain-connector"></div>
+                                </div>
+                                <p class="text-[10px] font-bold text-white mt-2">Pickup</p>
+                                <p class="text-[7px] text-emerald-300/70">Verifikasi Berat</p>
+                            </div>
+
+                            <!-- Step 3: Recycle -->
+                            <div class="chain-node text-center group cursor-pointer" data-step="3">
+                                <div class="relative">
+                                    <div
+                                        class="w-14 h-14 mx-auto bg-gradient-to-br from-emerald-400/20 to-emerald-600/20 rounded-2xl flex items-center justify-center border border-emerald-500/30 group-hover:border-emerald-400 group-hover:shadow-lg transition-all">
+                                        <i
+                                            class="fas fa-industry text-emerald-300 text-xl group-hover:scale-110 transition-transform"></i>
+                                    </div>
+                                    <div class="hidden md:block chain-connector"></div>
+                                </div>
+                                <p class="text-[10px] font-bold text-white mt-2">Recycle</p>
+                                <p class="text-[7px] text-emerald-300/70">Olah Jadi Bahan Baku</p>
+                            </div>
+
+                            <!-- Step 4: Produk Jadi -->
+                            <div class="chain-node text-center group cursor-pointer" data-step="4">
+                                <div class="relative">
+                                    <div
+                                        class="w-14 h-14 mx-auto bg-gradient-to-br from-emerald-400/20 to-emerald-600/20 rounded-2xl flex items-center justify-center border border-emerald-500/30 group-hover:border-emerald-400 group-hover:shadow-lg transition-all">
+                                        <i
+                                            class="fas fa-box-open text-emerald-300 text-xl group-hover:scale-110 transition-transform"></i>
+                                    </div>
+                                </div>
+                                <p class="text-[10px] font-bold text-white mt-2">Produk Jadi</p>
+                                <p class="text-[7px] text-emerald-300/70">Siap Distribusi</p>
+                            </div>
+                        </div>
+
+                        <!-- Animated Transaction Counter -->
+                        <div class="bg-black/30 backdrop-blur-sm rounded-xl p-3 mb-4">
+                            <div class="flex items-center justify-between text-[10px]">
+                                <div class="flex items-center gap-2">
+                                    <i class="fas fa-sync-alt text-emerald-400 text-[10px] animate-spin"></i>
+                                    <span class="text-emerald-200">Last Transaction:</span>
+                                </div>
+                                <span class="text-emerald-300 font-mono text-[9px]">0x7d3f...a1b8 · 2 min ago</span>
+                            </div>
+                            <div class="flex items-center justify-between text-[10px] mt-1">
+                                <div class="flex items-center gap-2">
+                                    <i class="fas fa-chart-line text-emerald-400 text-[10px]"></i>
+                                    <span class="text-emerald-200">Total On-Chain:</span>
+                                </div>
+                                <span class="text-white font-bold">4,283 transaksi</span>
+                            </div>
+                        </div>
+
+                        <!-- Tombol CTA dengan efek -->
+                        <button id="openTrackingDemoBtn"
+                            class="w-full bg-gradient-to-r from-emerald-500 to-emerald-700 rounded-xl py-3 text-white text-xs font-bold flex items-center justify-center gap-2 hover:from-emerald-600 hover:to-emerald-800 transition-all duration-300 shadow-lg hover:shadow-xl relative overflow-hidden group">
+                            <i class="fas fa-link text-white/80"></i>
+                            <span>🔗 Lihat Demo Tracking Blockchain</span>
+                            <i
+                                class="fas fa-arrow-right text-[10px] group-hover:translate-x-1 transition-transform"></i>
+                            <div
+                                class="absolute inset-0 bg-white/20 translate-x-[-100%] group-hover:translate-x-100 transition-transform duration-500">
+                            </div>
+                        </button>
+                    </div>
+
+                    <!-- Floating blockchain elements -->
+                    <div class="absolute bottom-2 right-2 opacity-20">
+                        <i class="fas fa-link text-6xl text-white"></i>
+                    </div>
                 </div>
-                <div class="text-[11px] font-bold text-emerald-800 bg-white/70 px-3 py-1.5 rounded-full shadow-sm transition-all duration-300 hover:bg-white">♻️ Circular Economy</div>
             </div>
-            
-            <!-- 3 stat dinamis dengan counter interaktif -->
-            <div class="grid grid-cols-3 gap-2 mt-5">
-                <div class="bg-white rounded-xl py-2.5 text-center shadow-sm border border-gray-100 hover-scale cursor-pointer transition-all" id="stat1">
-                    <i class="fas fa-chart-line text-emerald-600 text-base"></i>
-                    <p class="text-lg font-black mt-0.5 stat-number"><span id="wasteCount">0</span><span class="text-xs">k</span></p>
-                    <p class="text-[9px] text-gray-500">kg limbah daur ulang</p>
+
+            <!-- ========== CAROUSEL GAMBAR INTERAKTIF ========== -->
+            <div class="px-5 py-3">
+                <div class="flex justify-between items-center mb-2">
+                    <h2 class="font-extrabold text-gray-800 text-sm"><i
+                            class="fas fa-images text-emerald-600 mr-1 animate-pulse"></i> Inspirasi Daur Ulang</h2>
+                    <span
+                        class="text-[9px] bg-gray-100 px-2 py-0.5 rounded-full transition-all hover:bg-emerald-100 cursor-pointer">upcycle
+                        & recycle</span>
                 </div>
-                <div class="bg-white rounded-xl py-2.5 text-center shadow-sm border border-gray-100 hover-scale cursor-pointer transition-all" id="stat2">
-                    <i class="fas fa-hand-holding-heart text-emerald-600 text-base"></i>
-                    <p class="text-lg font-black mt-0.5"><span id="mitraCount">0</span></p>
-                    <p class="text-[9px] text-gray-500">Mitra UMKM hijau</p>
+                <div class="swiper mySwiper rounded-xl overflow-hidden shadow-lg">
+                    <div class="swiper-wrapper">
+                        <div class="swiper-slide relative group"><img src="images/produk/tas.jpg"
+                                class="h-36 object-cover w-full transition-transform duration-500 group-hover:scale-105">
+                            <div
+                                class="absolute bottom-0 left-0 right-0 bg-gradient-to-t from-black/80 to-transparent text-white text-[10px] p-2">
+                                ♻️ Tas dari plastik daur ulang</div>
+                        </div>
+                        <div class="swiper-slide relative group"><img src="images/produk/kursi.jpg"
+                                class="h-36 object-cover w-full transition-transform duration-500 group-hover:scale-105">
+                            <div
+                                class="absolute bottom-0 left-0 right-0 bg-gradient-to-t from-black/80 to-transparent text-white text-[10px] p-2">
+                                🪑 Furnitur kayu palet</div>
+                        </div>
+                        <div class="swiper-slide relative group"><img src="images/produk/paving.jpg"
+                                class="h-36 object-cover w-full transition-transform duration-500 group-hover:scale-105">
+                            <div
+                                class="absolute bottom-0 left-0 right-0 bg-gradient-to-t from-black/80 to-transparent text-white text-[10px] p-2">
+                                🧱 Paving block plastik</div>
+                        </div>
+                        <div class="swiper-slide relative group"><img src="images/produk/kompos.jpg"
+                                class="h-36 object-cover w-full transition-transform duration-500 group-hover:scale-105">
+                            <div
+                                class="absolute bottom-0 left-0 right-0 bg-gradient-to-t from-black/80 to-transparent text-white text-[10px] p-2">
+                                🌱 Pupuk kompos organik</div>
+                        </div>
+                    </div>
+                    <div class="swiper-pagination !bottom-0"></div>
                 </div>
-                <div class="bg-white rounded-xl py-2.5 text-center shadow-sm border border-gray-100 hover-scale cursor-pointer transition-all" id="stat3">
-                    <i class="fas fa-leaf text-emerald-600 text-base"></i>
-                    <p class="text-lg font-black mt-0.5 stat-number"><span id="co2Count">0</span><span class="text-xs">t</span></p>
-                    <p class="text-[9px] text-gray-500">CO₂e terserap</p>
+            </div>
+
+            <!-- ========== SDGs & DAMPAK SOSIAL ========== -->
+            <div class="px-5 py-4 bg-gradient-to-r from-emerald-50/50 to-transparent mt-1">
+                <h2 class="font-extrabold text-gray-800 text-sm flex items-center gap-1"><i
+                        class="fas fa-globe-asia text-emerald-600"></i> Mendukung SDGs</h2>
+                <div class="grid grid-cols-4 gap-2 mt-2">
+                    <div
+                        class="text-center bg-white/80 rounded-xl p-2 shadow-sm hover-scale cursor-pointer transition-all">
+                        <i class="fas fa-city text-emerald-700 text-lg"></i>
+                        <p class="text-[9px] font-bold mt-0.5">SDG 11</p>
+                        <p class="text-[8px] text-gray-500">Kota Berkelanjutan</p>
+                    </div>
+                    <div
+                        class="text-center bg-white/80 rounded-xl p-2 shadow-sm hover-scale cursor-pointer transition-all">
+                        <i class="fas fa-recycle text-emerald-700 text-lg"></i>
+                        <p class="text-[9px] font-bold mt-0.5">SDG 12</p>
+                        <p class="text-[8px] text-gray-500">Konsumsi Bertanggung Jawab</p>
+                    </div>
+                    <div
+                        class="text-center bg-white/80 rounded-xl p-2 shadow-sm hover-scale cursor-pointer transition-all">
+                        <i class="fas fa-temperature-low text-emerald-700 text-lg"></i>
+                        <p class="text-[9px] font-bold mt-0.5">SDG 13</p>
+                        <p class="text-[8px] text-gray-500">Penanganan Iklim</p>
+                    </div>
+                    <div
+                        class="text-center bg-white/80 rounded-xl p-2 shadow-sm hover-scale cursor-pointer transition-all">
+                        <i class="fas fa-briefcase text-emerald-700 text-lg"></i>
+                        <p class="text-[9px] font-bold mt-0.5">SDG 8</p>
+                        <p class="text-[8px] text-gray-500">Pekerjaan Layak</p>
+                    </div>
+                </div>
+                <div
+                    class="text-[10px] text-gray-600 mt-2 bg-white p-2 rounded-xl shadow-sm transition-all hover:shadow-md">
+                    <i class="fas fa-chart-simple text-emerald-500 mr-1"></i> Revivee berkontribusi pada pengurangan
+                    sampah, penciptaan lapangan kerja hijau, dan percepatan ekonomi sirkular di Indonesia.
                 </div>
             </div>
-        </div>
-    </div>
 
-    <!-- ========== CAROUSEL GAMBAR INTERAKTIF ========== -->
-    <div class="px-5 py-3">
-        <div class="flex justify-between items-center mb-2">
-            <h2 class="font-extrabold text-gray-800 text-sm"><i class="fas fa-images text-emerald-600 mr-1 animate-pulse"></i> Inspirasi Daur Ulang</h2>
-            <span class="text-[9px] bg-gray-100 px-2 py-0.5 rounded-full transition-all hover:bg-emerald-100 cursor-pointer">upcycle & recycle</span>
-        </div>
-        <div class="swiper mySwiper rounded-xl overflow-hidden shadow-lg">
-            <div class="swiper-wrapper">
-                <div class="swiper-slide relative group"><img src="images/produk/tas.jpg" class="h-36 object-cover w-full transition-transform duration-500 group-hover:scale-105"><div class="absolute bottom-0 left-0 right-0 bg-gradient-to-t from-black/80 to-transparent text-white text-[10px] p-2">♻️ Tas dari plastik daur ulang</div></div>
-                <div class="swiper-slide relative group"><img src="images/produk/kursi.jpg" class="h-36 object-cover w-full transition-transform duration-500 group-hover:scale-105"><div class="absolute bottom-0 left-0 right-0 bg-gradient-to-t from-black/80 to-transparent text-white text-[10px] p-2">🪑 Furnitur kayu palet</div></div>
-                <div class="swiper-slide relative group"><img src="images/produk/paving.jpg" class="h-36 object-cover w-full transition-transform duration-500 group-hover:scale-105"><div class="absolute bottom-0 left-0 right-0 bg-gradient-to-t from-black/80 to-transparent text-white text-[10px] p-2">🧱 Paving block plastik</div></div>
-                <div class="swiper-slide relative group"><img src="images/produk/kompos.jpg" class="h-36 object-cover w-full transition-transform duration-500 group-hover:scale-105"><div class="absolute bottom-0 left-0 right-0 bg-gradient-to-t from-black/80 to-transparent text-white text-[10px] p-2">🌱 Pupuk kompos organik</div></div>
+            <!-- ========== FITUR LENGKAP ========== -->
+            <div class="px-5 py-4">
+                <h2 class="font-extrabold text-gray-800 text-sm flex items-center gap-1"><i
+                        class="fas fa-cogs text-emerald-600"></i> Fitur Unggulan</h2>
+                <div class="grid grid-cols-2 gap-3 mt-3">
+                    <div
+                        class="bg-white rounded-xl p-2.5 shadow-sm border border-gray-100 hover-scale cursor-pointer transition-all card-glow">
+                        <i class="fas fa-boxes text-emerald-600 text-base"></i>
+                        <p class="font-bold text-xs mt-1">Marketplace Limbah</p>
+                        <p class="text-[9px] text-gray-500">Jual beli plastik, kardus, logam</p>
+                    </div>
+                    <div
+                        class="bg-white rounded-xl p-2.5 shadow-sm border border-gray-100 hover-scale cursor-pointer transition-all card-glow">
+                        <i class="fas fa-store text-emerald-600 text-base"></i>
+                        <p class="font-bold text-xs mt-1">Produk Daur Ulang</p>
+                        <p class="text-[9px] text-gray-500">Tas, furnitur, paving block</p>
+                    </div>
+                    <div
+                        class="bg-white rounded-xl p-2.5 shadow-sm border border-gray-100 hover-scale cursor-pointer transition-all card-glow">
+                        <i class="fas fa-truck-fast text-emerald-600 text-base"></i>
+                        <p class="font-bold text-xs mt-1">Smart Pickup</p>
+                        <p class="text-[9px] text-gray-500">Penjemputan terjadwal</p>
+                    </div>
+                    <div
+                        class="bg-white rounded-xl p-2.5 shadow-sm border border-gray-100 hover-scale cursor-pointer transition-all card-glow">
+                        <i class="fas fa-chart-line text-emerald-600 text-base"></i>
+                        <p class="font-bold text-xs mt-1">Carbon Tracker</p>
+                        <p class="text-[9px] text-gray-500">Lihat dampak lingkungan</p>
+                    </div>
+                    <div
+                        class="bg-white rounded-xl p-2.5 shadow-sm border border-gray-100 hover-scale cursor-pointer transition-all card-glow">
+                        <i class="fas fa-gamepad text-emerald-600 text-base"></i>
+                        <p class="font-bold text-xs mt-1">Gamifikasi & NFT</p>
+                        <p class="text-[9px] text-gray-500">Reward & lencana</p>
+                    </div>
+                    <div
+                        class="bg-white rounded-xl p-2.5 shadow-sm border border-gray-100 hover-scale cursor-pointer transition-all card-glow">
+                        <i class="fas fa-chart-simple text-emerald-600 text-base"></i>
+                        <p class="font-bold text-xs mt-1">Dashboard ESG</p>
+                        <p class="text-[9px] text-gray-500">Laporan industri</p>
+                    </div>
+                </div>
             </div>
-            <div class="swiper-pagination !bottom-0"></div>
-        </div>
-    </div>
 
-    <!-- ========== SDGs & DAMPAK SOSIAL ========== -->
-    <div class="px-5 py-4 bg-gradient-to-r from-emerald-50/50 to-transparent mt-1">
-        <h2 class="font-extrabold text-gray-800 text-sm flex items-center gap-1"><i class="fas fa-globe-asia text-emerald-600"></i> Mendukung SDGs</h2>
-        <div class="grid grid-cols-4 gap-2 mt-2">
-            <div class="text-center bg-white/80 rounded-xl p-2 shadow-sm hover-scale cursor-pointer transition-all"><i class="fas fa-city text-emerald-700 text-lg"></i><p class="text-[9px] font-bold mt-0.5">SDG 11</p><p class="text-[8px] text-gray-500">Kota Berkelanjutan</p></div>
-            <div class="text-center bg-white/80 rounded-xl p-2 shadow-sm hover-scale cursor-pointer transition-all"><i class="fas fa-recycle text-emerald-700 text-lg"></i><p class="text-[9px] font-bold mt-0.5">SDG 12</p><p class="text-[8px] text-gray-500">Konsumsi Bertanggung Jawab</p></div>
-            <div class="text-center bg-white/80 rounded-xl p-2 shadow-sm hover-scale cursor-pointer transition-all"><i class="fas fa-temperature-low text-emerald-700 text-lg"></i><p class="text-[9px] font-bold mt-0.5">SDG 13</p><p class="text-[8px] text-gray-500">Penanganan Iklim</p></div>
-            <div class="text-center bg-white/80 rounded-xl p-2 shadow-sm hover-scale cursor-pointer transition-all"><i class="fas fa-briefcase text-emerald-700 text-lg"></i><p class="text-[9px] font-bold mt-0.5">SDG 8</p><p class="text-[8px] text-gray-500">Pekerjaan Layak</p></div>
-        </div>
-        <div class="text-[10px] text-gray-600 mt-2 bg-white p-2 rounded-xl shadow-sm transition-all hover:shadow-md"><i class="fas fa-chart-simple text-emerald-500 mr-1"></i> Revivee berkontribusi pada pengurangan sampah, penciptaan lapangan kerja hijau, dan percepatan ekonomi sirkular di Indonesia.</div>
-    </div>
+            <!-- ========== MODEL BISNIS ========== -->
+            <div class="px-5 py-2">
+                <div
+                    class="bg-gradient-to-r from-emerald-50 to-white rounded-xl p-3 shadow-sm transition-all hover:shadow-md">
+                    <div class="flex items-center gap-2"><i class="fas fa-chart-pie text-emerald-700"></i><span
+                            class="font-bold text-sm">Model Bisnis Berkelanjutan</span></div>
+                    <div class="flex flex-wrap gap-2 mt-2 text-[10px]">
+                        <span
+                            class="bg-white px-2 py-1 rounded-full shadow-sm hover:shadow transition-all cursor-pointer">🏷️
+                            Komisi transaksi</span>
+                        <span
+                            class="bg-white px-2 py-1 rounded-full shadow-sm hover:shadow transition-all cursor-pointer">📊
+                            Subscription industri</span>
+                        <span
+                            class="bg-white px-2 py-1 rounded-full shadow-sm hover:shadow transition-all cursor-pointer">🚚
+                            Jasa pickup</span>
+                        <span
+                            class="bg-white px-2 py-1 rounded-full shadow-sm hover:shadow transition-all cursor-pointer">🤝
+                            Partnership CSR</span>
+                        <span
+                            class="bg-white px-2 py-1 rounded-full shadow-sm hover:shadow transition-all cursor-pointer">⭐
+                            Featured seller</span>
+                    </div>
+                </div>
+            </div>
 
-    <!-- ========== FITUR LENGKAP ========== -->
-    <div class="px-5 py-4">
-        <h2 class="font-extrabold text-gray-800 text-sm flex items-center gap-1"><i class="fas fa-cogs text-emerald-600"></i> Fitur Unggulan</h2>
-        <div class="grid grid-cols-2 gap-3 mt-3">
-            <div class="bg-white rounded-xl p-2.5 shadow-sm border border-gray-100 hover-scale cursor-pointer transition-all card-glow"><i class="fas fa-boxes text-emerald-600 text-base"></i><p class="font-bold text-xs mt-1">Marketplace Limbah</p><p class="text-[9px] text-gray-500">Jual beli plastik, kardus, logam</p></div>
-            <div class="bg-white rounded-xl p-2.5 shadow-sm border border-gray-100 hover-scale cursor-pointer transition-all card-glow"><i class="fas fa-store text-emerald-600 text-base"></i><p class="font-bold text-xs mt-1">Produk Daur Ulang</p><p class="text-[9px] text-gray-500">Tas, furnitur, paving block</p></div>
-            <div class="bg-white rounded-xl p-2.5 shadow-sm border border-gray-100 hover-scale cursor-pointer transition-all card-glow"><i class="fas fa-truck-fast text-emerald-600 text-base"></i><p class="font-bold text-xs mt-1">Smart Pickup</p><p class="text-[9px] text-gray-500">Penjemputan terjadwal</p></div>
-            <div class="bg-white rounded-xl p-2.5 shadow-sm border border-gray-100 hover-scale cursor-pointer transition-all card-glow"><i class="fas fa-chart-line text-emerald-600 text-base"></i><p class="font-bold text-xs mt-1">Carbon Tracker</p><p class="text-[9px] text-gray-500">Lihat dampak lingkungan</p></div>
-            <div class="bg-white rounded-xl p-2.5 shadow-sm border border-gray-100 hover-scale cursor-pointer transition-all card-glow"><i class="fas fa-gamepad text-emerald-600 text-base"></i><p class="font-bold text-xs mt-1">Gamifikasi & NFT</p><p class="text-[9px] text-gray-500">Reward & lencana</p></div>
-            <div class="bg-white rounded-xl p-2.5 shadow-sm border border-gray-100 hover-scale cursor-pointer transition-all card-glow"><i class="fas fa-chart-simple text-emerald-600 text-base"></i><p class="font-bold text-xs mt-1">Dashboard ESG</p><p class="text-[9px] text-gray-500">Laporan industri</p></div>
-        </div>
-    </div>
+            <!-- ========== CTA ========== -->
+            <div class="px-5 py-4 mb-4">
+                <div class="btn-gradient rounded-2xl p-4 text-white text-center shadow-lg transition-all hover:shadow-xl cursor-pointer relative overflow-hidden group"
+                    id="ctaMain">
+                    <i
+                        class="fas fa-recycle text-2xl mb-1 block group-hover:rotate-12 transition-transform duration-300"></i>
+                    <p class="font-bold text-sm">Siap menjadi bagian dari ekonomi sirkular?</p>
+                    <p class="text-[11px] opacity-90 mt-0.5">Bergabunglah sebagai penjual limbah, UMKM, atau pembeli
+                        produk ramah lingkungan.</p>
+                    <button id="ctaRegisterBtn"
+                        class="mt-3 bg-white text-emerald-800 px-5 py-1.5 rounded-full text-xs font-bold shadow-md transition-all hover:scale-105 hover:shadow-lg">Daftar
+                        Sekarang →</button>
+                </div>
+            </div>
 
-    <!-- ========== MODEL BISNIS ========== -->
-    <div class="px-5 py-2">
-        <div class="bg-gradient-to-r from-emerald-50 to-white rounded-xl p-3 shadow-sm transition-all hover:shadow-md">
-            <div class="flex items-center gap-2"><i class="fas fa-chart-pie text-emerald-700"></i><span class="font-bold text-sm">Model Bisnis Berkelanjutan</span></div>
-            <div class="flex flex-wrap gap-2 mt-2 text-[10px]">
-                <span class="bg-white px-2 py-1 rounded-full shadow-sm hover:shadow transition-all cursor-pointer">🏷️ Komisi transaksi</span>
-                <span class="bg-white px-2 py-1 rounded-full shadow-sm hover:shadow transition-all cursor-pointer">📊 Subscription industri</span>
-                <span class="bg-white px-2 py-1 rounded-full shadow-sm hover:shadow transition-all cursor-pointer">🚚 Jasa pickup</span>
-                <span class="bg-white px-2 py-1 rounded-full shadow-sm hover:shadow transition-all cursor-pointer">🤝 Partnership CSR</span>
-                <span class="bg-white px-2 py-1 rounded-full shadow-sm hover:shadow transition-all cursor-pointer">⭐ Featured seller</span>
+            <!-- ========== FOOTER ========== -->
+            <div class="bg-gray-50 px-5 py-3 text-center text-[9px] text-gray-400 border-t">
+                <p>© 2025 Revivee — Platform Ekonomi Sirkular Digital Indonesia</p>
+                <p class="mt-1">🌱 #ZeroWasteToLandfill | #CarbonTracker | #CircularFuture | #BlockchainForGood</p>
             </div>
         </div>
     </div>
 
-    <!-- ========== CTA ========== -->
-    <div class="px-5 py-4 mb-4">
-        <div class="btn-gradient rounded-2xl p-4 text-white text-center shadow-lg transition-all hover:shadow-xl cursor-pointer relative overflow-hidden group" id="ctaMain">
-            <i class="fas fa-recycle text-2xl mb-1 block group-hover:rotate-12 transition-transform duration-300"></i>
-            <p class="font-bold text-sm">Siap menjadi bagian dari ekonomi sirkular?</p>
-            <p class="text-[11px] opacity-90 mt-0.5">Bergabunglah sebagai penjual limbah, UMKM, atau pembeli produk ramah lingkungan.</p>
-            <button id="ctaRegisterBtn" class="mt-3 bg-white text-emerald-800 px-5 py-1.5 rounded-full text-xs font-bold shadow-md transition-all hover:scale-105 hover:shadow-lg">Daftar Sekarang →</button>
+    <!-- ========== MODAL TRACKING DEMO (Pop-up lebih menarik) ========== -->
+    <div id="trackingModal"
+        class="fixed inset-0 flex items-center justify-center z-50 invisible opacity-0 transition-all duration-300"
+        style="background: rgba(0,0,0,0.8); backdrop-filter: blur(12px);">
+        <div
+            class="bg-gradient-to-br from-gray-900 to-emerald-900 rounded-3xl max-w-sm w-full mx-4 p-5 shadow-2xl transform scale-95 transition-all duration-300 max-h-[90vh] overflow-y-auto border border-emerald-500/30">
+            <div class="flex justify-between items-center mb-4">
+                <div class="flex items-center gap-2">
+                    <div class="w-8 h-8 bg-emerald-500 rounded-xl flex items-center justify-center">
+                        <i class="fas fa-link text-white text-sm"></i>
+                    </div>
+                    <h3 class="font-black text-white text-lg">Blockchain Trace</h3>
+                </div>
+                <button id="closeTrackingModalBtn" class="text-gray-400 hover:text-white transition"><i
+                        class="fas fa-times"></i></button>
+            </div>
+            <p class="text-[11px] text-emerald-300 mb-4 flex items-center gap-1"><i class="fas fa-check-circle"></i>
+                Terverifikasi di Hedera Testnet · Immutable Record</p>
+
+            <!-- Timeline Tracking -->
+            <div class="space-y-3">
+                <div
+                    class="flex items-start gap-3 p-3 bg-black/30 rounded-xl border-l-4 border-emerald-500 hover:bg-black/40 transition-all">
+                    <div class="w-8 h-8 bg-emerald-500/20 rounded-full flex items-center justify-center flex-shrink-0">
+                        <i class="fas fa-home text-emerald-400 text-xs"></i>
+                    </div>
+                    <div class="flex-1">
+                        <p class="text-sm font-semibold text-white">🏠 Rumah Tangga</p>
+                        <p class="text-[10px] text-emerald-300">3.2 kg Plastik PET - Bantul, DIY</p><span
+                            class="text-[8px] font-mono text-emerald-400/70 bg-black/50 px-1 rounded">Hash:
+                            0x8f4d...a3b2</span>
+                        <p class="text-[9px] text-gray-400 mt-0.5">📅 12 Jan 2025, 08:23:14 WIB</p>
+                    </div>
+                </div>
+                <div
+                    class="flex items-start gap-3 p-3 bg-black/30 rounded-xl border-l-4 border-emerald-500 hover:bg-black/40 transition-all">
+                    <div class="w-8 h-8 bg-emerald-500/20 rounded-full flex items-center justify-center flex-shrink-0">
+                        <i class="fas fa-truck text-emerald-400 text-xs"></i>
+                    </div>
+                    <div class="flex-1">
+                        <p class="text-sm font-semibold text-white">🚛 Pickup & Bank Sampah</p>
+                        <p class="text-[10px] text-emerald-300">Bank Sampah Mawar - Pickup #P101</p><span
+                            class="text-[8px] font-mono text-emerald-400/70 bg-black/50 px-1 rounded">Hash:
+                            0x3e7c...f1d9</span>
+                        <p class="text-[9px] text-gray-400 mt-0.5">📅 12 Jan 2025, 14:05:32 WIB</p>
+                    </div>
+                </div>
+                <div
+                    class="flex items-start gap-3 p-3 bg-black/30 rounded-xl border-l-4 border-emerald-500 hover:bg-black/40 transition-all">
+                    <div class="w-8 h-8 bg-emerald-500/20 rounded-full flex items-center justify-center flex-shrink-0">
+                        <i class="fas fa-industry text-emerald-400 text-xs"></i>
+                    </div>
+                    <div class="flex-1">
+                        <p class="text-sm font-semibold text-white">🏭 Industri Recycle</p>
+                        <p class="text-[10px] text-emerald-300">PT Recycler Hijau → Biji Plastik PET</p><span
+                            class="text-[8px] font-mono text-emerald-400/70 bg-black/50 px-1 rounded">Hash:
+                            0x2b9a...c7e4</span>
+                        <p class="text-[9px] text-gray-400 mt-0.5">📅 15 Jan 2025, 09:12:07 WIB</p>
+                    </div>
+                </div>
+                <div
+                    class="flex items-start gap-3 p-3 bg-black/30 rounded-xl border-l-4 border-emerald-500 hover:bg-black/40 transition-all">
+                    <div class="w-8 h-8 bg-emerald-500/20 rounded-full flex items-center justify-center flex-shrink-0">
+                        <i class="fas fa-box-open text-emerald-400 text-xs"></i>
+                    </div>
+                    <div class="flex-1">
+                        <p class="text-sm font-semibold text-white">📦 Produk Jadi</p>
+                        <p class="text-[10px] text-emerald-300">Tas EcoBag (Kode RB-09) - Siap Kirim</p><span
+                            class="text-[8px] font-mono text-emerald-400/70 bg-black/50 px-1 rounded">Hash:
+                            0x7d3f...a1b8</span>
+                        <p class="text-[9px] text-gray-400 mt-0.5">📅 20 Jan 2025, 17:43:22 WIB</p>
+                    </div>
+                </div>
+            </div>
+
+            <div
+                class="mt-4 p-3 bg-gradient-to-r from-emerald-600/20 to-emerald-800/20 rounded-xl text-center border border-emerald-500/30">
+                <i class="fas fa-link text-emerald-400 text-xs"></i>
+                <span class="text-[10px] text-emerald-300 ml-1">Data terekam di Hedera Consensus Service (HCS) · <span
+                        class="font-mono">Topic ID: 0.0.4829341</span></span>
+            </div>
+            <button id="closeTrackingBtn2"
+                class="w-full mt-4 bg-gradient-to-r from-emerald-600 to-emerald-700 py-2.5 rounded-xl text-white text-xs font-bold hover:from-emerald-700 hover:to-emerald-800 transition-all">Tutup
+                Preview</button>
         </div>
     </div>
 
-    <!-- ========== FOOTER ========== -->
-    <div class="bg-gray-50 px-5 py-3 text-center text-[9px] text-gray-400 border-t">
-        <p>© 2025 Revivee — Platform Ekonomi Sirkular Digital Indonesia</p>
-        <p class="mt-1">🌱 #ZeroWasteToLandfill | #CarbonTracker | #CircularFuture</p>
+    <!-- ========== MODAL LOGIN / REGISTER ========== -->
+    <div id="authModal"
+        class="fixed inset-0 flex items-center justify-center z-50 invisible opacity-0 transition-all duration-300"
+        style="background: rgba(0,0,0,0.6); backdrop-filter: blur(8px);">
+        <div
+            class="bg-white rounded-3xl max-w-sm w-full mx-4 p-6 shadow-2xl transform scale-95 transition-all duration-300">
+            <button id="closeModalBtn" class="absolute right-4 top-4 text-gray-400 hover:text-gray-600 transition"><i
+                    class="fas fa-times"></i></button>
+            <div class="text-center"><i class="fas fa-recycle text-3xl text-emerald-700"></i>
+                <h3 class="font-black text-lg">Akses Akun Revivee</h3>
+                <p class="text-[11px] text-gray-500">Masuk atau daftar untuk mulai bertransaksi</p>
+            </div>
+            <div class="flex bg-gray-100 rounded-full p-1 my-4">
+                <button id="toggleLoginBtn"
+                    class="flex-1 py-2 rounded-full text-xs font-semibold bg-white shadow-sm transition-all">Masuk</button>
+                <button id="toggleRegisterBtn"
+                    class="flex-1 py-2 rounded-full text-xs font-semibold text-gray-500 transition-all">Daftar</button>
+            </div>
+            <div id="loginForm" class="space-y-3">
+                <input type="email" id="loginEmail" placeholder="Email"
+                    class="w-full p-3 border rounded-xl text-sm focus:ring-2 focus:ring-emerald-400 outline-none transition">
+                <input type="password" id="loginPassword" placeholder="Kata Sandi"
+                    class="w-full p-3 border rounded-xl text-sm focus:ring-2 focus:ring-emerald-400 outline-none transition">
+                <button id="loginSubmitBtn"
+                    class="w-full btn-gradient py-3 rounded-xl text-white font-semibold text-sm">Masuk</button>
+                <p class="text-[10px] text-gray-400 text-center">Demo: seller@umkm.com / buyer@email.com</p>
+            </div>
+            <div id="registerForm" class="space-y-3 hidden">
+                <input type="text" id="regName" placeholder="Nama Lengkap"
+                    class="w-full p-3 border rounded-xl text-sm focus:ring-2 focus:ring-emerald-400 outline-none transition">
+                <input type="email" id="regEmail" placeholder="Email"
+                    class="w-full p-3 border rounded-xl text-sm focus:ring-2 focus:ring-emerald-400 outline-none transition">
+                <input type="password" id="regPassword" placeholder="Kata Sandi"
+                    class="w-full p-3 border rounded-xl text-sm focus:ring-2 focus:ring-emerald-400 outline-none transition">
+                <select id="regRole"
+                    class="w-full p-3 border rounded-xl text-sm bg-white focus:ring-2 focus:ring-emerald-400 outline-none transition">
+                    <option value="buyer">Pembeli (beli produk daur ulang)</option>
+                    <option value="seller">Penjual / UMKM (jual limbah & produk)</option>
+                </select>
+                <button id="registerSubmitBtn"
+                    class="w-full btn-gradient py-3 rounded-xl text-white font-semibold text-sm">Daftar
+                    Sekarang</button>
+            </div>
+        </div>
     </div>
-</div>
-</div>
 
-<!-- ========== MODAL LOGIN / REGISTER ========== -->
-<div id="authModal" class="fixed inset-0 flex items-center justify-center z-50 invisible opacity-0 transition-all duration-300" style="background: rgba(0,0,0,0.6); backdrop-filter: blur(8px);">
-    <div class="bg-white rounded-3xl max-w-sm w-full mx-4 p-6 shadow-2xl transform scale-95 transition-all duration-300">
-        <button id="closeModalBtn" class="absolute right-4 top-4 text-gray-400 hover:text-gray-600 transition"><i class="fas fa-times"></i></button>
-        <div class="text-center"><i class="fas fa-recycle text-3xl text-emerald-700"></i><h3 class="font-black text-lg">Akses Akun Revivee</h3><p class="text-[11px] text-gray-500">Masuk atau daftar untuk mulai bertransaksi</p></div>
-        <div class="flex bg-gray-100 rounded-full p-1 my-4">
-            <button id="toggleLoginBtn" class="flex-1 py-2 rounded-full text-xs font-semibold bg-white shadow-sm transition-all">Masuk</button>
-            <button id="toggleRegisterBtn" class="flex-1 py-2 rounded-full text-xs font-semibold text-gray-500 transition-all">Daftar</button>
-        </div>
-        <div id="loginForm" class="space-y-3">
-            <input type="email" id="loginEmail" placeholder="Email" class="w-full p-3 border rounded-xl text-sm focus:ring-2 focus:ring-emerald-400 outline-none transition">
-            <input type="password" id="loginPassword" placeholder="Kata Sandi" class="w-full p-3 border rounded-xl text-sm focus:ring-2 focus:ring-emerald-400 outline-none transition">
-            <button id="loginSubmitBtn" class="w-full btn-gradient py-3 rounded-xl text-white font-semibold text-sm">Masuk</button>
-            <p class="text-[10px] text-gray-400 text-center">Demo: seller@umkm.com / buyer@email.com</p>
-        </div>
-        <div id="registerForm" class="space-y-3 hidden">
-            <input type="text" id="regName" placeholder="Nama Lengkap" class="w-full p-3 border rounded-xl text-sm focus:ring-2 focus:ring-emerald-400 outline-none transition">
-            <input type="email" id="regEmail" placeholder="Email" class="w-full p-3 border rounded-xl text-sm focus:ring-2 focus:ring-emerald-400 outline-none transition">
-            <input type="password" id="regPassword" placeholder="Kata Sandi" class="w-full p-3 border rounded-xl text-sm focus:ring-2 focus:ring-emerald-400 outline-none transition">
-            <select id="regRole" class="w-full p-3 border rounded-xl text-sm bg-white focus:ring-2 focus:ring-emerald-400 outline-none transition">
-                <option value="buyer">Pembeli (beli produk daur ulang)</option>
-                <option value="seller">Penjual / UMKM (jual limbah & produk)</option>
-            </select>
-            <button id="registerSubmitBtn" class="w-full btn-gradient py-3 rounded-xl text-white font-semibold text-sm">Daftar Sekarang</button>
-        </div>
-    </div>
-</div>
+    <script>
+        // Splash Screen
+        const splashScreen = document.getElementById('splashScreen');
+        const mainApp = document.getElementById('mainApp');
 
-<script>
-    // Splash Screen
-    const splashScreen = document.getElementById('splashScreen');
-    const mainApp = document.getElementById('mainApp');
-    
-    setTimeout(() => {
-        splashScreen.style.opacity = '0';
-        splashScreen.style.visibility = 'hidden';
-        mainApp.style.display = 'block';
         setTimeout(() => {
-            mainApp.style.transition = 'opacity 0.6s ease';
-            mainApp.style.opacity = '1';
-            initParticles();
-        }, 50);
-        setTimeout(() => splashScreen.remove(), 600);
-    }, 2500);
-    
-    // Floating Particles
-    function initParticles() {
-        const container = document.getElementById('particlesContainer');
-        for(let i = 0; i < 30; i++) {
-            const particle = document.createElement('div');
-            particle.classList.add('particle');
-            particle.style.width = Math.random() * 6 + 2 + 'px';
-            particle.style.height = particle.style.width;
-            particle.style.left = Math.random() * 100 + '%';
-            particle.style.bottom = '-20px';
-            particle.style.animationDelay = Math.random() * 5 + 's';
-            particle.style.animationDuration = Math.random() * 3 + 3 + 's';
-            particle.style.backgroundColor = `rgba(34,197,94,${Math.random() * 0.3 + 0.1})`;
-            container.appendChild(particle);
-        }
-    }
-    
-    // Swiper
-    const swiper = new Swiper('.mySwiper', { 
-        loop: true, 
-        autoplay: { delay: 2800, disableOnInteraction: false }, 
-        pagination: { el: '.swiper-pagination', clickable: true }, 
-        spaceBetween: 10,
-        effect: 'slide'
-    });
-    
-    // GSAP Animations
-    gsap.registerPlugin(ScrollTrigger);
-    gsap.utils.toArray('.px-5, .bg-gradient-to-r, .px-5.py-4').forEach(section => {
-        gsap.from(section, { 
-            scrollTrigger: { trigger: section, start: "top 88%" }, 
-            opacity: 0, 
-            y: 20, 
-            duration: 0.5, 
-            stagger: 0.05,
-            ease: "back.out(0.3)"
-        });
-    });
-    
-    // Animated Counter
-    function animateNumber(element, start, end, suffix = '') {
-        let obj = { val: start };
-        gsap.to(obj, {
-            duration: 1.8,
-            val: end,
-            ease: "power2.out",
-            onUpdate: () => {
-                if(suffix === 'k') element.innerHTML = Math.floor(obj.val) + '<span class="text-xs">k</span>';
-                else if(suffix === 't') element.innerHTML = obj.val.toFixed(2) + '<span class="text-xs">t</span>';
-                else element.innerHTML = Math.floor(obj.val);
+            splashScreen.style.opacity = '0';
+            splashScreen.style.visibility = 'hidden';
+            mainApp.style.display = 'block';
+            setTimeout(() => {
+                mainApp.style.transition = 'opacity 0.6s ease';
+                mainApp.style.opacity = '1';
+                initParticles();
+            }, 50);
+            setTimeout(() => splashScreen.remove(), 600);
+        }, 2500);
+
+        // Floating Particles
+        function initParticles() {
+            const container = document.getElementById('particlesContainer');
+            if (!container) return;
+            for (let i = 0; i < 30; i++) {
+                const particle = document.createElement('div');
+                particle.classList.add('particle');
+                particle.style.width = Math.random() * 6 + 2 + 'px';
+                particle.style.height = particle.style.width;
+                particle.style.left = Math.random() * 100 + '%';
+                particle.style.bottom = '-20px';
+                particle.style.animationDelay = Math.random() * 5 + 's';
+                particle.style.animationDuration = Math.random() * 3 + 3 + 's';
+                particle.style.backgroundColor = `rgba(34,197,94,${Math.random() * 0.3 + 0.1})`;
+                container.appendChild(particle);
             }
+        }
+
+        // Swiper
+        const swiper = new Swiper('.mySwiper', {
+            loop: true,
+            autoplay: { delay: 2800, disableOnInteraction: false },
+            pagination: { el: '.swiper-pagination', clickable: true },
+            spaceBetween: 10,
+            effect: 'slide'
         });
-    }
-    animateNumber(document.getElementById('wasteCount'), 0, 3.8, 'k');
-    animateNumber(document.getElementById('mitraCount'), 0, 210, '');
-    animateNumber(document.getElementById('co2Count'), 0, 3.65, 't');
-    
-    // Hover animations
-    document.querySelectorAll('.hover-scale').forEach(el => {
-        el.addEventListener('mouseenter', () => gsap.to(el, { scale: 1.02, y: -3, duration: 0.2 }));
-        el.addEventListener('mouseleave', () => gsap.to(el, { scale: 1, y: 0, duration: 0.2 }));
-    });
-    
-    // Logo animation
-    const logo = document.getElementById('logoRotate');
-    logo.addEventListener('mouseenter', () => gsap.to(logo.querySelector('div'), { rotation: 15, duration: 0.3 }));
-    logo.addEventListener('mouseleave', () => gsap.to(logo.querySelector('div'), { rotation: 0, duration: 0.3 }));
-    
-    // Modal Logic
-    const modal = document.getElementById('authModal');
-    const openBtn = document.getElementById('openAuthModalBtn');
-    const closeBtn = document.getElementById('closeModalBtn');
-    const ctaBtn = document.getElementById('ctaRegisterBtn');
-    const ctaMain = document.getElementById('ctaMain');
-    const loginFormDiv = document.getElementById('loginForm');
-    const registerFormDiv = document.getElementById('registerForm');
-    const toggleLogin = document.getElementById('toggleLoginBtn');
-    const toggleRegister = document.getElementById('toggleRegisterBtn');
-    const loginSubmit = document.getElementById('loginSubmitBtn');
-    const registerSubmit = document.getElementById('registerSubmitBtn');
-    
-    function openModal() { 
-        modal.classList.remove('invisible','opacity-0'); 
-        modal.querySelector('div').classList.remove('scale-95'); 
-        modal.querySelector('div').classList.add('scale-100'); 
-        document.body.style.overflow='hidden'; 
-    }
-    function closeModal() { 
-        modal.classList.add('invisible','opacity-0'); 
-        modal.querySelector('div').classList.add('scale-95'); 
-        modal.querySelector('div').classList.remove('scale-100'); 
-        document.body.style.overflow=''; 
-    }
-    
-    openBtn.addEventListener('click', openModal);
-    if(ctaBtn) ctaBtn.addEventListener('click', openModal);
-    if(ctaMain) ctaMain.addEventListener('click', (e) => { if(e.target === ctaMain || e.target.closest('button') === ctaBtn) openModal(); });
-    closeBtn.addEventListener('click', closeModal);
-    modal.addEventListener('click', (e) => { if(e.target === modal) closeModal(); });
-    
-    toggleLogin.addEventListener('click', () => { 
-        loginFormDiv.classList.remove('hidden'); 
-        registerFormDiv.classList.add('hidden'); 
-        toggleLogin.classList.add('bg-white','shadow-sm','text-gray-800'); 
-        toggleLogin.classList.remove('text-gray-500'); 
-        toggleRegister.classList.remove('bg-white','shadow-sm'); 
-        toggleRegister.classList.add('text-gray-500'); 
-    });
-    toggleRegister.addEventListener('click', () => { 
-        registerFormDiv.classList.remove('hidden'); 
-        loginFormDiv.classList.add('hidden'); 
-        toggleRegister.classList.add('bg-white','shadow-sm','text-gray-800'); 
-        toggleRegister.classList.remove('text-gray-500'); 
-        toggleLogin.classList.remove('bg-white','shadow-sm'); 
-        toggleLogin.classList.add('text-gray-500'); 
-    });
-    
-    function handleRedirect(role) { window.location.href = role === 'seller' ? 'seller.html' : 'buyer.html'; }
-    
-    loginSubmit.addEventListener('click', () => {
-        let email = document.getElementById('loginEmail').value;
-        if(!email) { alert('Masukkan email demo'); return; }
-        let role = email.includes('seller') || email.includes('umkm') ? 'seller' : 'buyer';
-        sessionStorage.setItem('revivee_auth', 'logged');
-        handleRedirect(role);
-        closeModal();
-    });
-    
-    registerSubmit.addEventListener('click', () => {
-        let name = document.getElementById('regName').value;
-        let email = document.getElementById('regEmail').value;
-        let role = document.getElementById('regRole').value;
-        if(!name || !email) { alert('Isi data dengan lengkap'); return; }
-        alert(`Selamat datang ${name} sebagai ${role === 'seller' ? 'Penjual/UMKM' : 'Pembeli'}!`);
-        sessionStorage.setItem('revivee_auth', 'logged');
-        handleRedirect(role);
-        closeModal();
-    });
-    
-    // Interactive stat cards
-    document.getElementById('stat1')?.addEventListener('click', () => alert('♻️ Total limbah yang berhasil dikelola: 3.8 ton! Terus dukung ekonomi sirkular.'));
-    document.getElementById('stat2')?.addEventListener('click', () => alert('🤝 Bergabunglah bersama 210+ mitra UMKM yang telah sukses dengan Revivee.'));
-    document.getElementById('stat3')?.addEventListener('click', () => alert('🌿 Dampak positif: pengurangan emisi setara 3.65 ton CO₂e. Luar biasa!'));
-</script>
+
+        // GSAP Animations
+        gsap.registerPlugin(ScrollTrigger);
+        gsap.utils.toArray('.px-5, .bg-gradient-to-r, .px-5.py-4').forEach(section => {
+            gsap.from(section, {
+                scrollTrigger: { trigger: section, start: "top 88%" },
+                opacity: 0,
+                y: 20,
+                duration: 0.5,
+                stagger: 0.05,
+                ease: "back.out(0.3)"
+            });
+        });
+
+        // Animated Counter
+        function animateNumber(element, start, end, suffix = '') {
+            let obj = { val: start };
+            gsap.to(obj, {
+                duration: 1.8,
+                val: end,
+                ease: "power2.out",
+                onUpdate: () => {
+                    if (suffix === 'k') element.innerHTML = Math.floor(obj.val) + '<span class="text-xs">k</span>';
+                    else if (suffix === 't') element.innerHTML = obj.val.toFixed(2) + '<span class="text-xs">t</span>';
+                    else element.innerHTML = Math.floor(obj.val);
+                }
+            });
+        }
+        animateNumber(document.getElementById('wasteCount'), 0, 3.8, 'k');
+        animateNumber(document.getElementById('mitraCount'), 0, 210, '');
+        animateNumber(document.getElementById('co2Count'), 0, 3.65, 't');
+
+        // Hover animations
+        document.querySelectorAll('.hover-scale').forEach(el => {
+            el.addEventListener('mouseenter', () => gsap.to(el, { scale: 1.02, y: -3, duration: 0.2 }));
+            el.addEventListener('mouseleave', () => gsap.to(el, { scale: 1, y: 0, duration: 0.2 }));
+        });
+
+        // Logo animation
+        const logo = document.getElementById('logoRotate');
+        if (logo) {
+            logo.addEventListener('mouseenter', () => gsap.to(logo.querySelector('div'), { rotation: 15, duration: 0.3 }));
+            logo.addEventListener('mouseleave', () => gsap.to(logo.querySelector('div'), { rotation: 0, duration: 0.3 }));
+        }
+
+        // ========== TRACKING MODAL ==========
+        const trackingModal = document.getElementById('trackingModal');
+        const openTrackingBtn = document.getElementById('openTrackingDemoBtn');
+        const closeTrackingBtn = document.getElementById('closeTrackingModalBtn');
+        const closeTrackingBtn2 = document.getElementById('closeTrackingBtn2');
+
+        function openTrackingModal() {
+            trackingModal.classList.remove('invisible', 'opacity-0');
+            trackingModal.querySelector('div').classList.remove('scale-95');
+            trackingModal.querySelector('div').classList.add('scale-100');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeTrackingModal() {
+            trackingModal.classList.add('invisible', 'opacity-0');
+            trackingModal.querySelector('div').classList.add('scale-95');
+            trackingModal.querySelector('div').classList.remove('scale-100');
+            document.body.style.overflow = '';
+        }
+
+        if (openTrackingBtn) openTrackingBtn.addEventListener('click', openTrackingModal);
+        if (closeTrackingBtn) closeTrackingBtn.addEventListener('click', closeTrackingModal);
+        if (closeTrackingBtn2) closeTrackingBtn2.addEventListener('click', closeTrackingModal);
+        if (trackingModal) trackingModal.addEventListener('click', (e) => { if (e.target === trackingModal) closeTrackingModal(); });
+
+        // ========== CHAIN NODE HOVER EFFECT ==========
+        document.querySelectorAll('.chain-node').forEach(node => {
+            node.addEventListener('click', () => {
+                const step = node.getAttribute('data-step');
+                if (step) openTrackingModal();
+            });
+        });
+
+        // Modal Logic Auth
+        const modal = document.getElementById('authModal');
+        const openBtn = document.getElementById('openAuthModalBtn');
+        const closeBtn = document.getElementById('closeModalBtn');
+        const ctaBtn = document.getElementById('ctaRegisterBtn');
+        const ctaMain = document.getElementById('ctaMain');
+        const loginFormDiv = document.getElementById('loginForm');
+        const registerFormDiv = document.getElementById('registerForm');
+        const toggleLogin = document.getElementById('toggleLoginBtn');
+        const toggleRegister = document.getElementById('toggleRegisterBtn');
+        const loginSubmit = document.getElementById('loginSubmitBtn');
+        const registerSubmit = document.getElementById('registerSubmitBtn');
+
+        function openModal() {
+            modal.classList.remove('invisible', 'opacity-0');
+            modal.querySelector('div').classList.remove('scale-95');
+            modal.querySelector('div').classList.add('scale-100');
+            document.body.style.overflow = 'hidden';
+        }
+        function closeModal() {
+            modal.classList.add('invisible', 'opacity-0');
+            modal.querySelector('div').classList.add('scale-95');
+            modal.querySelector('div').classList.remove('scale-100');
+            document.body.style.overflow = '';
+        }
+
+        if (openBtn) openBtn.addEventListener('click', openModal);
+        if (ctaBtn) ctaBtn.addEventListener('click', openModal);
+        if (ctaMain) ctaMain.addEventListener('click', (e) => { if (e.target === ctaMain || e.target.closest('button') === ctaBtn) openModal(); });
+        if (closeBtn) closeBtn.addEventListener('click', closeModal);
+        if (modal) modal.addEventListener('click', (e) => { if (e.target === modal) closeModal(); });
+
+        if (toggleLogin && toggleRegister) {
+            toggleLogin.addEventListener('click', () => {
+                loginFormDiv.classList.remove('hidden');
+                registerFormDiv.classList.add('hidden');
+                toggleLogin.classList.add('bg-white', 'shadow-sm', 'text-gray-800');
+                toggleLogin.classList.remove('text-gray-500');
+                toggleRegister.classList.remove('bg-white', 'shadow-sm');
+                toggleRegister.classList.add('text-gray-500');
+            });
+            toggleRegister.addEventListener('click', () => {
+                registerFormDiv.classList.remove('hidden');
+                loginFormDiv.classList.add('hidden');
+                toggleRegister.classList.add('bg-white', 'shadow-sm', 'text-gray-800');
+                toggleRegister.classList.remove('text-gray-500');
+                toggleLogin.classList.remove('bg-white', 'shadow-sm');
+                toggleLogin.classList.add('text-gray-500');
+            });
+        }
+
+        function handleRedirect(role) {
+            alert(`Demo: Redirect ke halaman ${role === 'seller' ? 'Seller Dashboard' : 'Buyer Dashboard'}`);
+        }
+
+        if (loginSubmit) {
+            loginSubmit.addEventListener('click', () => {
+                let email = document.getElementById('loginEmail').value;
+                if (!email) { alert('Masukkan email demo'); return; }
+                let role = email.includes('seller') || email.includes('umkm') ? 'seller' : 'buyer';
+                sessionStorage.setItem('revivee_auth', 'logged');
+                handleRedirect(role);
+                closeModal();
+            });
+        }
+
+        if (registerSubmit) {
+            registerSubmit.addEventListener('click', () => {
+                let name = document.getElementById('regName').value;
+                let email = document.getElementById('regEmail').value;
+                let role = document.getElementById('regRole').value;
+                if (!name || !email) { alert('Isi data dengan lengkap'); return; }
+                alert(`Selamat datang ${name} sebagai ${role === 'seller' ? 'Penjual/UMKM' : 'Pembeli'}!`);
+                sessionStorage.setItem('revivee_auth', 'logged');
+                handleRedirect(role);
+                closeModal();
+            });
+        }
+
+        // Interactive stat cards
+        const stat1 = document.getElementById('stat1');
+        const stat2 = document.getElementById('stat2');
+        const stat3 = document.getElementById('stat3');
+        if (stat1) stat1.addEventListener('click', () => alert('♻️ Total limbah yang berhasil dikelola: 3.8 ton! Terus dukung ekonomi sirkular.'));
+        if (stat2) stat2.addEventListener('click', () => alert('🤝 Bergabunglah bersama 210+ mitra UMKM yang telah sukses dengan Revivee.'));
+        if (stat3) stat3.addEventListener('click', () => alert('🌿 Dampak positif: pengurangan emisi setara 3.65 ton CO₂e. Luar biasa!'));
+
+        // Illustration card animation
+        const illCard = document.getElementById('illustrationCard');
+        if (illCard) {
+            illCard.addEventListener('click', () => {
+                alert('♻️ Ekosistem sirkular Revivee: Rumah Tangga → Bank Sampah → Industri → Produk Jadi');
+            });
+        }
+    </script>
 </body>
+
 </html>

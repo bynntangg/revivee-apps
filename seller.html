@@ -4,7 +4,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, user-scalable=no">
-    <title>Revivee. · Seller Pro Dashboard</title>
+    <title>Revivee. · Seller Pro Dashboard | Blockchain Trace + Premium ESG</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@300;400;500;600;700;800;900&display=swap"
         rel="stylesheet">
@@ -20,19 +20,38 @@
         body {
             background: #D9E6CF;
             overflow-x: hidden;
+            overflow-y: hidden;
+            margin: 0;
+            padding: 0;
         }
 
-        /* SEMBUNYIKAN SCROLLBAR secara menyeluruh */
+        /* Hanya scroll bar visual yang hilang - fungsi scroll TETAP ADA */
         .scroll-main::-webkit-scrollbar {
+            width: 0px;
+            background: transparent;
             display: none;
-            /* Chrome, Safari, Edge */
         }
-
+        
         .scroll-main {
             -ms-overflow-style: none;
-            /* IE, Edge */
             scrollbar-width: none;
-            /* Firefox */
+            overflow-y: auto !important;
+        }
+
+        /* Scroll bar untuk blockchain log tetap ada agar tidak overflow */
+        #blockchainLog::-webkit-scrollbar {
+            width: 3px;
+        }
+        #blockchainLog::-webkit-scrollbar-track {
+            background: #e5e7eb;
+            border-radius: 10px;
+        }
+        #blockchainLog::-webkit-scrollbar-thumb {
+            background: #15803D;
+            border-radius: 10px;
+        }
+        #blockchainLog {
+            scrollbar-width: thin;
         }
 
         .seller-full-app {
@@ -42,21 +61,21 @@
             display: flex;
             flex-direction: column;
             position: relative;
+            height: 100vh;
+            overflow: hidden;
         }
 
         .scroll-main {
             flex: 1;
             overflow-y: auto;
             overflow-x: hidden;
-            height: calc(100vh - 250px);
             scroll-behavior: smooth;
-            padding-bottom: 30px;
+            padding: 12px 16px 80px 16px;
         }
 
-        /* Floating Navbar Glassmorphism */
         .floating-navbar {
             position: fixed;
-            bottom: 20px;
+            bottom: 16px;
             left: 16px;
             right: 16px;
             background: rgba(255, 255, 255, 0.96);
@@ -110,7 +129,6 @@
             color: white;
         }
 
-        /* Premium Badge */
         .badge-premium-glow {
             background: linear-gradient(125deg, #F9E45B, #F4A261);
             box-shadow: 0 0 12px rgba(244, 162, 97, 0.6);
@@ -121,42 +139,39 @@
             0% {
                 box-shadow: 0 0 0 0 rgba(244, 162, 97, 0.4);
             }
-
             70% {
                 box-shadow: 0 0 0 8px rgba(244, 162, 97, 0);
             }
-
             100% {
                 box-shadow: 0 0 0 0 rgba(244, 162, 97, 0);
             }
         }
 
-        /* Cards */
         .seller-card {
             background: rgba(255, 255, 255, 0.95);
             backdrop-filter: blur(4px);
-            border-radius: 2rem;
+            border-radius: 1.5rem;
             border: 1px solid rgba(46, 125, 50, 0.12);
             transition: all 0.35s cubic-bezier(0.2, 0.9, 0.4, 1.1);
             box-shadow: 0 4px 12px rgba(0, 0, 0, 0.02);
         }
 
         .seller-card:hover {
-            transform: translateY(-6px) scale(1.01);
-            box-shadow: 0 25px 35px -12px rgba(0, 0, 0, 0.2);
+            transform: translateY(-4px);
+            box-shadow: 0 20px 30px -12px rgba(0, 0, 0, 0.15);
             background: white;
         }
 
         .stat-card {
             transition: all 0.25s ease;
             cursor: pointer;
+            border-radius: 1.25rem;
         }
 
         .stat-card:active {
             transform: scale(0.97);
         }
 
-        /* Modal Profesional */
         .modal-overlay {
             position: fixed;
             inset: 0;
@@ -212,16 +227,6 @@
             box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
         }
 
-        .product-img-preview,
-        .waste-img-preview {
-            width: 56px;
-            height: 56px;
-            object-fit: cover;
-            border-radius: 18px;
-            background: #eef2e6;
-            box-shadow: 0 2px 6px rgba(0, 0, 0, 0.05);
-        }
-
         .btn-3d {
             transition: all 0.15s;
             box-shadow: 0 4px 0 #0f5c2d;
@@ -241,7 +246,6 @@
                 opacity: 0;
                 transform: translateY(40px) scale(0.9);
             }
-
             to {
                 opacity: 1;
                 transform: translateY(0) scale(1);
@@ -272,17 +276,14 @@
             0% {
                 transform: translateY(0px);
             }
-
             50% {
                 transform: translateY(-6px);
             }
-
             100% {
                 transform: translateY(0px);
             }
         }
 
-        /* Logo styles */
         .logo-container {
             display: flex;
             align-items: center;
@@ -299,7 +300,6 @@
         .logo-container:hover {
             background: rgba(255, 255, 255, 0.22);
             transform: scale(1.02);
-            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.15);
         }
 
         .logo-icon-box {
@@ -316,7 +316,6 @@
         .logo-icon-box i {
             font-size: 1.3rem;
             color: white;
-            text-shadow: 0 1px 2px rgba(0, 0, 0, 0.2);
         }
 
         .logo-text {
@@ -349,7 +348,6 @@
             margin-left: 6px;
         }
 
-        /* Tombol logout premium */
         .logout-btn {
             background: rgba(220, 38, 38, 0.9);
             transition: all 0.2s ease;
@@ -361,254 +359,362 @@
             transform: scale(1.02);
             box-shadow: 0 8px 18px rgba(220, 38, 38, 0.3);
         }
+
+        .blockchain-pill {
+            background: linear-gradient(135deg, #1e293b, #0f172a);
+            border: 1px solid #22c55e;
+            box-shadow: 0 0 15px rgba(34, 197, 94, 0.3);
+            transition: all 0.3s ease;
+        }
+        .blockchain-pill:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 0 25px rgba(34, 197, 94, 0.5);
+        }
+
+        .chain-transaction {
+            border-left: 3px solid #15803D;
+            transition: all 0.2s;
+            background: #fefce8;
+        }
+        .chain-transaction:hover {
+            background: #f1f9f0;
+            transform: translateX(4px);
+        }
+
+        .esg-premium-card {
+            background: linear-gradient(135deg, #ffffff, #f0fdf4);
+            border: 1px solid rgba(34, 197, 94, 0.2);
+            box-shadow: 0 20px 35px -15px rgba(0, 0, 0, 0.1);
+        }
+        .subscription-badge {
+            background: linear-gradient(135deg, #ffd89b, #c7e9fb);
+        }
+        .price-tag {
+            background: linear-gradient(135deg, #1e3c2c, #2d6a4f);
+        }
+
+        .stats-container {
+            padding: 12px 16px 8px 16px;
+            background: #f0fdf4;
+            border-bottom: 1px solid #d1fae5;
+            flex-shrink: 0;
+        }
+
+        /* Header fixed agar tidak ikut scroll */
+        .fixed-header {
+            flex-shrink: 0;
+        }
+
+        #blockchainLog {
+            max-height: 280px;
+            overflow-y: auto;
+            scrollbar-width: thin;
+        }
+        #blockchainLog::-webkit-scrollbar {
+            width: 3px;
+        }
+        #blockchainLog::-webkit-scrollbar-track {
+            background: #e5e7eb;
+            border-radius: 10px;
+        }
+        #blockchainLog::-webkit-scrollbar-thumb {
+            background: #15803D;
+            border-radius: 10px;
+        }
+
+        .space-y-4 > * + * {
+            margin-top: 1rem;
+        }
+        .space-y-2 > * + * {
+            margin-top: 0.5rem;
+        }
+        .space-y-3 > * + * {
+            margin-top: 0.75rem;
+        }
     </style>
 </head>
 
 <body>
     <div class="seller-full-app">
-        <!-- HEADER PREMIUM DENGAN LOGO ICON RECYCLE -->
-        <div
-            class="bg-gradient-to-br from-emerald-900 via-emerald-800 to-emerald-900 text-white px-5 pt-5 pb-5 relative shadow-xl z-20 overflow-hidden">
-            <div class="absolute -right-10 -top-10 w-40 h-40 bg-emerald-500/20 rounded-full blur-3xl animate-pulse">
-            </div>
-            <div class="absolute -left-20 bottom-0 w-60 h-60 bg-emerald-600/10 rounded-full blur-2xl"></div>
+        <!-- HEADER PREMIUM - FIXED TIDAK IKUT SCROLL -->
+        <div class="fixed-header">
+            <div class="bg-gradient-to-br from-emerald-900 via-emerald-800 to-emerald-900 text-white px-5 pt-5 pb-4 relative shadow-xl z-20 overflow-hidden">
+                <div class="absolute -right-10 -top-10 w-40 h-40 bg-emerald-500/20 rounded-full blur-3xl animate-pulse"></div>
+                <div class="absolute -left-20 bottom-0 w-60 h-60 bg-emerald-600/10 rounded-full blur-2xl"></div>
 
-            <div class="flex justify-between items-center relative z-10">
-                <div class="logo-container">
-                    <div class="logo-icon-box">
-                        <i class="fas fa-recycle"></i>
+                <div class="flex justify-between items-center relative z-10">
+                    <div class="logo-container">
+                        <div class="logo-icon-box">
+                            <i class="fas fa-recycle"></i>
+                        </div>
+                        <div>
+                            <span class="logo-text">Revivee</span><span class="logo-dot">.</span>
+                            <span class="logo-badge">PREMIUM</span>
+                        </div>
                     </div>
+                    <div class="flex gap-4">
+                        <i class="far fa-bell text-white/90 text-xl hover:scale-110 transition cursor-pointer"></i>
+                        <i class="fas fa-chart-simple text-white/90 text-xl hover:scale-110 transition cursor-pointer"></i>
+                    </div>
+                </div>
+
+                <!-- Blockchain Pill -->
+                <div class="flex justify-between items-center mt-3 relative z-10">
+                    <div class="blockchain-pill bg-gray-900/80 backdrop-blur-md rounded-full px-4 py-2 flex items-center gap-3">
+                        <i class="fas fa-link text-emerald-400 text-sm animate-pulse"></i>
+                        <span class="text-[10px] font-mono font-semibold text-emerald-300">Blockchain Active</span>
+                        <span class="w-2 h-2 bg-emerald-400 rounded-full animate-ping"></span>
+                        <span class="text-[9px] text-white/60" id="blockCount">0 transaksi</span>
+                    </div>
+                    <div class="flex gap-2">
+                        <span class="text-[10px] bg-white/20 rounded-full px-3 py-1"><i class="fas fa-shield-alt"></i> On-Chain</span>
+                    </div>
+                </div>
+
+                <div class="mt-3 flex justify-between items-end relative z-10">
                     <div>
-                        <span class="logo-text">Revivee</span><span class="logo-dot">.</span>
-                        <span class="logo-badge">PREMIUM</span>
+                        <p class="text-[10px] text-emerald-200 flex items-center gap-1"><i class="fas fa-wallet"></i> Total Pendapatan</p>
+                        <p class="text-2xl font-black tracking-tight" id="sellerBalance">Rp 4.280.000</p>
+                        <span class="bg-emerald-800/60 text-[8px] px-2 py-0.5 rounded-full inline-flex items-center gap-1"><i class="fas fa-arrow-up"></i> +12%</span>
+                    </div>
+                    <div class="badge-premium-glow rounded-full px-3 py-1.5 text-[10px] font-black text-gray-800 flex items-center gap-1 shadow-lg">
+                        <i class="fas fa-crown text-amber-700"></i> Seller Pro
                     </div>
                 </div>
-                <div class="flex gap-4">
-                    <i class="far fa-bell text-white/90 text-xl hover:scale-110 transition cursor-pointer"></i>
-                    <i class="fas fa-chart-simple text-white/90 text-xl hover:scale-110 transition cursor-pointer"></i>
+                <div class="mt-3 bg-white/20 rounded-full h-1.5 w-full overflow-hidden">
+                    <div class="bg-lime-300 h-full rounded-full w-3/4 progress-bar-custom transition-all duration-700" id="levelProgress"></div>
+                </div>
+                <div class="flex justify-between text-[8px] text-white/70 mt-1">
+                    <span><i class="fas fa-seedling"></i> Bronze</span>
+                    <span><i class="fas fa-star"></i> Silver</span>
+                    <span><i class="fas fa-crown"></i> Gold Elite</span>
                 </div>
             </div>
 
-            <div class="mt-5 flex justify-between items-end relative z-10">
-                <div>
-                    <p class="text-xs text-emerald-200 flex items-center gap-1"><i class="fas fa-wallet"></i> Total
-                        Pendapatan</p>
-                    <p class="text-3xl font-black tracking-tight" id="sellerBalance">Rp 4.280.000</p>
-                    <span
-                        class="bg-emerald-800/60 text-[9px] px-2 py-0.5 rounded-full inline-flex items-center gap-1"><i
-                            class="fas fa-arrow-up"></i> +12% dari bulan lalu</span>
+            <!-- Stat Cards -->
+            <div class="stats-container">
+                <div class="grid grid-cols-3 gap-3">
+                    <div class="stat-card text-center bg-white rounded-xl py-2 shadow-sm hover:bg-white hover:shadow-md transition-all" id="statWaste">
+                        <i class="fas fa-recycle text-emerald-700 text-lg floating-icon"></i>
+                        <p class="text-[9px] text-gray-500 mt-0.5">Limbah terjual</p>
+                        <p class="font-extrabold text-emerald-800 text-sm" id="totalWasteSold">1.420 kg</p>
+                    </div>
+                    <div class="stat-card text-center bg-white rounded-xl py-2 shadow-sm hover:bg-white hover:shadow-md transition-all" id="statCarbon">
+                        <i class="fas fa-charging-station text-emerald-700 text-lg floating-icon"></i>
+                        <p class="text-[9px] text-gray-500 mt-0.5">CO₂e terselamatkan</p>
+                        <p class="font-extrabold text-emerald-800 text-sm" id="carbonSaved">340 kg</p>
+                    </div>
+                    <div class="stat-card text-center bg-white rounded-xl py-2 shadow-sm hover:bg-white hover:shadow-md transition-all" id="statTree">
+                        <i class="fas fa-tree text-emerald-700 text-lg floating-icon"></i>
+                        <p class="text-[9px] text-gray-500 mt-0.5">Pohon ekuivalen</p>
+                        <p class="font-extrabold text-emerald-800 text-sm" id="treeEq">17 🌳</p>
+                    </div>
                 </div>
-                <div
-                    class="badge-premium-glow rounded-full px-3 py-1.5 text-[10px] font-black text-gray-800 flex items-center gap-1 shadow-lg">
-                    <i class="fas fa-crown text-amber-700"></i> Seller Pro
-                </div>
-            </div>
-            <div class="mt-4 bg-white/20 rounded-full h-2 w-full overflow-hidden">
-                <div class="bg-lime-300 h-full rounded-full w-3/4 progress-bar-custom transition-all duration-700"
-                    id="levelProgress"></div>
-            </div>
-            <div class="flex justify-between text-[9px] text-white/70 mt-1">
-                <span><i class="fas fa-seedling"></i> Bronze</span>
-                <span><i class="fas fa-star"></i> Silver</span>
-                <span><i class="fas fa-crown"></i> Gold Elite</span>
             </div>
         </div>
 
-        <!-- Stat Cards Interaktif -->
-        <div
-            class="grid grid-cols-3 gap-3 p-4 bg-emerald-50/80 border-b border-emerald-100 sticky top-0 z-10 backdrop-blur-sm">
-            <div class="stat-card text-center bg-white/80 rounded-2xl py-2.5 shadow-sm hover:bg-white hover:shadow-md transition-all"
-                id="statWaste">
-                <i class="fas fa-recycle text-emerald-700 text-xl floating-icon"></i>
-                <p class="text-[10px] text-gray-500 mt-0.5">Limbah terjual</p>
-                <p class="font-extrabold text-emerald-800 text-base" id="totalWasteSold">1.420 kg</p>
-            </div>
-            <div class="stat-card text-center bg-white/80 rounded-2xl py-2.5 shadow-sm hover:bg-white hover:shadow-md transition-all"
-                id="statCarbon">
-                <i class="fas fa-charging-station text-emerald-700 text-xl floating-icon"></i>
-                <p class="text-[10px] text-gray-500 mt-0.5">CO₂e terselamatkan</p>
-                <p class="font-extrabold text-emerald-800 text-base" id="carbonSaved">340 kg</p>
-            </div>
-            <div class="stat-card text-center bg-white/80 rounded-2xl py-2.5 shadow-sm hover:bg-white hover:shadow-md transition-all"
-                id="statTree">
-                <i class="fas fa-tree text-emerald-700 text-xl floating-icon"></i>
-                <p class="text-[10px] text-gray-500 mt-0.5">Pohon ekuivalen</p>
-                <p class="font-extrabold text-emerald-800 text-base" id="treeEq">17 🌳</p>
-            </div>
-        </div>
-
-        <!-- MAIN SCROLL (6 HALAMAN LENGKAP) - SCROLLBAR HILANG TOTAL -->
-        <div class="scroll-main px-5 py-5 space-y-5 pb-28" id="mainScrollArea">
-            <!-- HALAMAN 1: LIMBAH MENTAH -->
+        <!-- MAIN SCROLL - SCROLL BAR KANAN HILANG TAPI FUNGSI SCROLL TETAP ADA -->
+        <div class="scroll-main" id="mainScrollArea">
+            <!-- HALAMAN 1: LIMBAH MENTAH + BLOCKCHAIN -->
             <div id="pageLimbah" class="page-content active-page">
                 <div class="seller-card p-4 shadow-md">
                     <div class="flex justify-between items-center">
-                        <h3 class="font-extrabold text-gray-800"><i
-                                class="fas fa-cloud-upload-alt text-emerald-600 mr-2"></i>Jual Limbah Mentah</h3>
-                        <button id="openWasteModalBtn"
-                            class="bg-emerald-600 text-white text-xs px-3 py-1.5 rounded-full shadow-md hover:bg-emerald-700 transition transform hover:scale-105"><i
-                                class="fas fa-plus"></i> Upload Limbah</button>
+                        <h3 class="font-extrabold text-gray-800 text-sm"><i class="fas fa-cloud-upload-alt text-emerald-600 mr-2"></i>Jual Limbah Mentah</h3>
+                        <button id="openWasteModalBtn" class="bg-emerald-600 text-white text-[10px] px-3 py-1.5 rounded-full shadow-md hover:bg-emerald-700 transition"><i class="fas fa-plus"></i> Upload</button>
                     </div>
-                    <div class="grid grid-cols-2 gap-3 mt-4" id="wasteListContainer"></div>
-                    <button id="bulkPickupBtn"
-                        class="w-full mt-4 bg-emerald-700/10 text-emerald-800 text-xs font-bold py-2.5 rounded-xl flex items-center justify-center gap-2 border border-emerald-200 hover:bg-emerald-100 transition-all hover:scale-[1.01]"><i
-                            class="fas fa-truck-fast floating-icon"></i> Request Penjemputan Massal</button>
-                    <div id="pickupStatus"
-                        class="mt-3 text-[10px] text-emerald-700 bg-emerald-100/80 p-2 rounded-xl hidden animate-pulse">
-                    </div>
+                    <div class="grid grid-cols-2 gap-2 mt-3" id="wasteListContainer"></div>
+                    <button id="bulkPickupBtn" class="w-full mt-3 bg-emerald-700/10 text-emerald-800 text-[10px] font-bold py-2 rounded-xl flex items-center justify-center gap-2 border border-emerald-200 hover:bg-emerald-100 transition"><i class="fas fa-truck-fast floating-icon"></i> Request Penjemputan Massal</button>
+                    <div id="pickupStatus" class="mt-2 text-[10px] text-emerald-700 bg-emerald-100/80 p-2 rounded-xl hidden animate-pulse"></div>
                 </div>
                 <div class="seller-card p-3 mt-3 bg-gradient-to-r from-emerald-50 to-white">
-                    <p class="text-[10px] font-semibold text-gray-500"><i
-                            class="fas fa-chart-line text-emerald-600"></i> Harga pasar terkini</p>
-                    <div class="flex justify-between text-xs mt-1"><span>🥤 Plastik PET: Rp4.200/kg</span><span>📦
-                            Kardus: Rp1.900/kg</span><span>⚙️ Aluminium: Rp17.000/kg</span></div>
+                    <p class="text-[9px] font-semibold text-gray-500"><i class="fas fa-chart-line text-emerald-600"></i> Harga pasar terkini</p>
+                    <div class="flex justify-between text-[10px] mt-1"><span>🥤 Plastik PET: Rp4.200/kg</span><span>📦 Kardus: Rp1.900/kg</span><span>⚙️ Aluminium: Rp17.000/kg</span></div>
+                </div>
+                
+                <!-- BLOCKCHAIN LEDGER -->
+                <div class="seller-card p-3 mt-3 bg-gradient-to-r from-gray-50 to-white">
+                    <div class="flex justify-between items-center mb-2">
+                        <div class="flex items-center gap-2">
+                            <i class="fas fa-cube text-emerald-700 text-sm"></i>
+                            <span class="font-bold text-gray-800 text-xs">📜 Ledger Hijau (Blockchain)</span>
+                            <span class="bg-gray-800 text-emerald-300 text-[7px] px-1.5 py-0.5 rounded-full font-mono">immutable</span>
+                        </div>
+                        <button id="refreshBlockchainBtn" class="text-[9px] bg-emerald-100 px-2 py-0.5 rounded-full hover:bg-emerald-200 transition"><i class="fas fa-sync-alt"></i> Refresh</button>
+                    </div>
+                    <div id="blockchainLog" class="space-y-2"></div>
                 </div>
             </div>
 
-            <!-- HALAMAN 2: DAUR ULANG DENGAN GAMBAR PRODUK-->
+            <!-- HALAMAN 2: DAUR ULANG -->
             <div id="pageDaurUlang" class="page-content hidden">
                 <div class="seller-card p-4">
                     <div class="flex justify-between items-center">
-                        <h3 class="font-extrabold"><i class="fas fa-store-alt text-emerald-600 mr-2"></i>Produk Daur
-                            Ulang</h3>
-                        <button id="openProductModalBtn"
-                            class="bg-emerald-600 text-white text-xs px-3 py-1.5 rounded-full shadow-md hover:bg-emerald-700 transition transform hover:scale-105"><i
-                                class="fas fa-plus-circle"></i> Tambah Produk</button>
+                        <h3 class="font-extrabold text-sm"><i class="fas fa-store-alt text-emerald-600 mr-2"></i>Produk Daur Ulang</h3>
+                        <button id="openProductModalBtn" class="bg-emerald-600 text-white text-[10px] px-3 py-1.5 rounded-full shadow-md hover:bg-emerald-700 transition"><i class="fas fa-plus-circle"></i> Tambah</button>
                     </div>
-                    <div class="mt-4 space-y-3" id="productListSeller"></div>
-                    <p class="text-[10px] text-gray-400 text-center mt-3">✨ Upload foto, nama, harga & stok produk
-                        premium daur ulang</p>
+                    <div class="mt-3 space-y-2" id="productListSeller"></div>
+                    <p class="text-[9px] text-gray-400 text-center mt-2">✨ Upload foto, nama, harga & stok</p>
                 </div>
             </div>
 
-            <!-- HALAMAN 3: PESANAN + RATING -->
+            <!-- HALAMAN 3: PESANAN -->
             <div id="pagePesanan" class="page-content hidden">
                 <div class="seller-card p-4">
-                    <h3 class="font-extrabold"><i class="fas fa-clipboard-list text-emerald-600"></i> Daftar Pesanan &
-                        Rating Pembeli</h3>
-                    <div id="orderListWithRating" class="mt-3 space-y-3"></div>
-                    <div class="mt-4 p-3 bg-gradient-to-r from-amber-50 to-yellow-50 rounded-xl text-center">
-                        <span class="text-xs font-bold"><i class="fas fa-star text-yellow-500"></i> Rating Rata-rata:
-                            <span id="avgRatingDisplay" class="text-lg font-black">4.8</span> / 5.0 dari <span
-                                id="totalRatings">24</span> ulasan</span>
+                    <h3 class="font-extrabold text-sm"><i class="fas fa-clipboard-list text-emerald-600"></i> Daftar Pesanan & Rating</h3>
+                    <div id="orderListWithRating" class="mt-3 space-y-2"></div>
+                    <div class="mt-3 p-2 bg-gradient-to-r from-amber-50 to-yellow-50 rounded-xl text-center">
+                        <span class="text-[10px] font-bold"><i class="fas fa-star text-yellow-500"></i> Rating Rata-rata: <span id="avgRatingDisplay" class="text-base font-black">4.8</span> / 5.0 dari <span id="totalRatings">24</span> ulasan</span>
                     </div>
-                    <button id="processOrdersBtn"
-                        class="mt-3 w-full bg-emerald-100 text-emerald-700 py-2 rounded-xl text-xs font-bold hover:bg-emerald-200 transition">Proses
-                        Semua Pesanan</button>
+                    <button id="processOrdersBtn" class="mt-2 w-full bg-emerald-100 text-emerald-700 py-1.5 rounded-xl text-[10px] font-bold hover:bg-emerald-200 transition">Proses Semua Pesanan</button>
                 </div>
             </div>
 
-            <!-- HALAMAN 4: LAPORAN PENJUALAN -->
+            <!-- HALAMAN 4: LAPORAN -->
             <div id="pageLaporan" class="page-content hidden">
                 <div class="seller-card p-4">
-                    <h3 class="font-extrabold"><i class="fas fa-chart-pie text-emerald-600"></i> Dashboard Analitik
-                        Penjualan</h3>
+                    <h3 class="font-extrabold text-sm"><i class="fas fa-chart-pie text-emerald-600"></i> Dashboard Analitik Penjualan</h3>
                     <div class="chart-container mt-2"><canvas id="mainSalesChart"></canvas></div>
-                    <div class="grid grid-cols-2 gap-4 mt-5">
-                        <div class="bg-emerald-50 p-3 rounded-2xl text-center hover:scale-105 transition">
-                            <p class="text-[10px] text-gray-500">Total Pendapatan</p>
-                            <p class="text-xl font-black text-emerald-800" id="laporanRevenue">Rp4.28 jt</p>
+                    <div class="grid grid-cols-2 gap-3 mt-4">
+                        <div class="bg-emerald-50 p-2 rounded-xl text-center">
+                            <p class="text-[9px] text-gray-500">Total Pendapatan</p>
+                            <p class="text-base font-black text-emerald-800" id="laporanRevenue">Rp4.28 jt</p>
                         </div>
-                        <div class="bg-emerald-50 p-3 rounded-2xl text-center hover:scale-105 transition">
-                            <p class="text-[10px] text-gray-500">Limbah (kg)</p>
-                            <p class="text-xl font-black text-emerald-800" id="laporanWaste">1.420 kg</p>
+                        <div class="bg-emerald-50 p-2 rounded-xl text-center">
+                            <p class="text-[9px] text-gray-500">Limbah (kg)</p>
+                            <p class="text-base font-black text-emerald-800" id="laporanWaste">1.420 kg</p>
                         </div>
                     </div>
-                    <div class="mt-4"><canvas id="barChartWaste" height="130"></canvas>
-                        <p class="text-center text-[9px] text-gray-400 mt-1">📊 Produk Terlaris (pcs)</p>
-                    </div>
-                    <div class="mt-4 p-3 bg-emerald-50 rounded-xl">
-                        <p class="text-[10px] font-bold"><i class="fas fa-chart-simple"></i> Insight: Penjualan limbah
-                            meningkat 22% dari bulan lalu! 🚀</p>
+                    <div class="mt-3"><canvas id="barChartWaste" height="120"></canvas>
+                        <p class="text-center text-[8px] text-gray-400 mt-1">📊 Produk Terlaris (pcs)</p>
                     </div>
                 </div>
             </div>
 
-            <!-- HALAMAN 5: PROFIL LENGKAP + TOMBOL LOGOUT ARAH KE INDEX.HTML -->
+            <!-- HALAMAN 5: PROFIL -->
             <div id="pageProfil" class="page-content hidden">
                 <div class="seller-card p-4 text-center">
-                    <div
-                        class="w-24 h-24 bg-gradient-to-tr from-emerald-400 to-green-700 rounded-full mx-auto flex items-center justify-center text-white text-4xl shadow-lg transition-all hover:scale-105 cursor-pointer">
+                    <div class="w-20 h-20 bg-gradient-to-tr from-emerald-400 to-green-700 rounded-full mx-auto flex items-center justify-center text-white text-3xl shadow-lg">
                         <i class="fas fa-store"></i>
                     </div>
-                    <h3 class="font-black mt-3 text-xl">Revivee EcoWorks</h3>
-                    <p class="text-xs text-gray-500">Premium Seller • Tangerang • Bergabung 2024</p>
-                    <div class="flex justify-center gap-1 mt-1 text-amber-400 text-lg" id="profileStars"></div>
-                    <div class="grid grid-cols-2 gap-3 mt-4 text-left bg-emerald-50 p-3 rounded-2xl">
-                        <div><span class="text-[10px] text-gray-500"><i class="fas fa-chart-line"></i> Total
-                                transaksi</span>
-                            <p class="font-bold">187</p>
-                        </div>
-                        <div><span class="text-[10px] text-gray-500"><i class="fas fa-boxes"></i> Produk terjual</span>
-                            <p class="font-bold">342 pcs</p>
-                        </div>
-                        <div><span class="text-[10px] text-gray-500"><i class="fas fa-clock"></i> Respons rate</span>
-                            <p class="font-bold">98%</p>
-                        </div>
-                        <div><span class="text-[10px] text-gray-500"><i class="fas fa-star"></i> Rating</span>
-                            <p class="font-bold" id="profileRatingValue">4.8</p>
-                        </div>
-                        <div><span class="text-[10px] text-gray-500"><i class="fas fa-leaf"></i> Poin Hijau</span>
-                            <p class="font-bold">2.450 pts</p>
-                        </div>
-                        <div><span class="text-[10px] text-gray-500"><i class="fas fa-truck"></i> Pickup selesai</span>
-                            <p class="font-bold">24x</p>
-                        </div>
+                    <h3 class="font-black mt-2 text-base">Revivee EcoWorks</h3>
+                    <p class="text-[10px] text-gray-500">Premium Seller • Tangerang</p>
+                    <div class="flex justify-center gap-0.5 mt-1 text-amber-400 text-sm" id="profileStars"></div>
+                    <div class="grid grid-cols-2 gap-2 mt-3 text-left bg-emerald-50 p-2 rounded-xl text-[10px]">
+                        <div><span class="text-gray-500"><i class="fas fa-chart-line"></i> Transaksi</span><p class="font-bold text-xs">187</p></div>
+                        <div><span class="text-gray-500"><i class="fas fa-boxes"></i> Terjual</span><p class="font-bold text-xs">342 pcs</p></div>
+                        <div><span class="text-gray-500"><i class="fas fa-clock"></i> Respons</span><p class="font-bold text-xs">98%</p></div>
+                        <div><span class="text-gray-500"><i class="fas fa-star"></i> Rating</span><p class="font-bold text-xs" id="profileRatingValue">4.8</p></div>
+                        <div><span class="text-gray-500"><i class="fas fa-leaf"></i> Poin</span><p class="font-bold text-xs">2.450</p></div>
+                        <div><span class="text-gray-500"><i class="fas fa-truck"></i> Pickup</span><p class="font-bold text-xs">24x</p></div>
                     </div>
-                    <div class="flex gap-3 mt-4">
-                        <button id="editProfileBtn"
-                            class="flex-1 border border-emerald-300 rounded-full py-2 text-xs font-semibold hover:bg-emerald-50 transition"><i
-                                class="fas fa-edit"></i> Edit Profil</button>
-                        <!-- TOMBOL LOGOUT dengan navigasi ke index.html -->
-                        <button id="logoutBtnSeller"
-                            class="logout-btn flex-1 text-white rounded-full py-2 text-xs font-bold transition flex items-center justify-center gap-1 shadow-md"><i
-                                class="fas fa-sign-out-alt"></i> Logout</button>
+                    <div class="flex gap-2 mt-3">
+                        <button id="editProfileBtn" class="flex-1 border border-emerald-300 rounded-full py-1.5 text-[10px] font-semibold hover:bg-emerald-50 transition"><i class="fas fa-edit"></i> Edit</button>
+                        <button id="logoutBtnSeller" class="logout-btn flex-1 text-white rounded-full py-1.5 text-[10px] font-bold transition flex items-center justify-center gap-1 shadow-md"><i class="fas fa-sign-out-alt"></i> Logout</button>
                     </div>
                 </div>
             </div>
 
-            <!-- HALAMAN 6: LAPORAN ESG -->
+            <!-- HALAMAN 6: ESG PREMIUM -->
             <div id="pageESG" class="page-content hidden">
-                <div class="seller-card p-4 shine" id="esgReportContainer">
-                    <div class="flex justify-between items-center border-b pb-2">
-                        <h3 class="font-black text-emerald-800 text-lg"><i class="fas fa-leaf mr-2"></i>Laporan
-                            Keberlanjutan (ESG)</h3>
-                        <span class="text-[9px] bg-emerald-100 px-2 py-1 rounded-full"><i
-                                class="far fa-calendar-alt"></i> Mei 2026</span>
-                    </div>
-                    <div
-                        class="bg-gradient-to-br from-emerald-50 to-white rounded-2xl p-4 my-3 grid grid-cols-2 gap-3 text-center">
+                <div class="esg-premium-card bg-gradient-to-br from-white to-emerald-50 rounded-xl p-4 shadow-xl border border-emerald-200 relative overflow-hidden">
+                    <div class="absolute -right-8 -top-8 w-28 h-28 bg-emerald-200 rounded-full opacity-30"></div>
+                    <div class="absolute -left-8 -bottom-8 w-32 h-32 bg-amber-200 rounded-full opacity-20"></div>
+                    
+                    <div class="flex justify-between items-start relative z-10">
                         <div>
-                            <p class="text-[10px] text-gray-500">Total Limbah</p>
-                            <p class="font-black text-2xl text-emerald-800" id="esgWaste">0 kg</p>
+                            <span class="subscription-badge bg-gradient-to-r from-amber-300 to-amber-500 text-[8px] font-black px-2 py-0.5 rounded-full"><i class="fas fa-gem text-white"></i> PREMIUM</span>
+                            <h3 class="font-black text-lg text-emerald-900 mt-1">Laporan ESG Professional</h3>
+                            <p class="text-[9px] text-gray-600">Sertifikasi • Audit sirkular • Blockchain verified</p>
                         </div>
-                        <div>
-                            <p class="text-[10px] text-gray-500">CO₂e Saved</p>
-                            <p class="font-black text-2xl text-emerald-800" id="esgCarbon">0 kg</p>
-                        </div>
-                        <div>
-                            <p class="text-[10px] text-gray-500">Pohon Ekuivalen</p>
-                            <p class="font-black text-2xl text-emerald-800" id="esgTree">0 🌳</p>
-                        </div>
-                        <div>
-                            <p class="text-[10px] text-gray-500">Pendapatan</p>
-                            <p class="font-black text-2xl text-emerald-800" id="esgRevenue">Rp0</p>
+                        <div class="price-tag bg-gradient-to-r from-emerald-800 to-emerald-600 rounded-xl px-3 py-1.5 shadow-lg">
+                            <p class="text-[8px] text-emerald-200">Mulai dari</p>
+                            <p class="font-black text-white text-sm">Rp500k<span class="text-[9px]">/bln</span></p>
                         </div>
                     </div>
-                    <div class="bg-white rounded-xl p-3 border border-emerald-100 text-xs space-y-1">
-                        <p><i class="fas fa-chart-line text-emerald-600"></i> <strong>Dampak Lingkungan:</strong></p>
-                        <p>• Setiap 1kg plastik daur ulang mengurangi emisi 0.8kg CO₂e</p>
-                        <p>• Anda telah menyelamatkan setara <strong id="treeStatDetail">17</strong> pohon dewasa</p>
-                        <p>• Kontribusi ke SDG 12 & SDG 13</p>
+
+                    <div class="grid grid-cols-3 gap-1.5 mt-3 relative z-10">
+                        <div class="bg-white/80 rounded-lg p-1.5 text-center shadow-sm">
+                            <i class="fas fa-chart-line text-emerald-600 text-sm"></i>
+                            <p class="text-[8px] font-bold mt-0.5">Analitik</p>
+                        </div>
+                        <div class="bg-white/80 rounded-lg p-1.5 text-center shadow-sm">
+                            <i class="fas fa-file-alt text-emerald-600 text-sm"></i>
+                            <p class="text-[8px] font-bold mt-0.5">Sertifikat</p>
+                        </div>
+                        <div class="bg-white/80 rounded-lg p-1.5 text-center shadow-sm">
+                            <i class="fas fa-link text-emerald-600 text-sm"></i>
+                            <p class="text-[8px] font-bold mt-0.5">On-Chain</p>
+                        </div>
                     </div>
-                    <button id="downloadEsgBtn"
-                        class="w-full mt-5 bg-emerald-700 text-white py-2.5 rounded-xl flex items-center justify-center gap-2 hover:bg-emerald-800 transition-all btn-3d"><i
-                            class="fas fa-download"></i> Unduh Laporan ESG (PNG)</button>
+
+                    <div class="flex gap-2 mt-3 relative z-10">
+                        <button id="subscribeMonthlyBtn" class="flex-1 bg-emerald-600 text-white py-1.5 rounded-lg text-[10px] font-bold hover:bg-emerald-700 transition shadow-md"><i class="fas fa-calendar-check"></i> Rp500k/bln</button>
+                        <button id="subscribeYearlyBtn" class="flex-1 bg-amber-500 text-white py-1.5 rounded-lg text-[10px] font-bold hover:bg-amber-600 transition shadow-md"><i class="fas fa-crown"></i> Rp1jt/thn</button>
+                    </div>
+                </div>
+
+                <div class="seller-card p-4 mt-3 bg-white" id="esgReportContainer">
+                    <div class="flex justify-between items-center border-b border-emerald-200 pb-2">
+                        <div>
+                            <h3 class="font-black text-emerald-800 text-sm"><i class="fas fa-leaf mr-1 text-emerald-500"></i>Laporan Keberlanjutan (ESG)</h3>
+                            <p class="text-[8px] text-gray-400">Periode: Mei 2026 | Terverifikasi Blockchain</p>
+                        </div>
+                        <div class="bg-emerald-100 rounded-full px-2 py-0.5">
+                            <i class="fas fa-check-circle text-emerald-600 text-[10px]"></i>
+                            <span class="text-[8px] font-semibold text-emerald-700">Premium</span>
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-2 gap-2 my-3">
+                        <div class="bg-gradient-to-br from-emerald-50 to-white rounded-lg p-2 text-center shadow-sm">
+                            <i class="fas fa-trash-alt text-emerald-600 text-base"></i>
+                            <p class="text-[8px] text-gray-500">Total Limbah</p>
+                            <p class="font-black text-xl text-emerald-800" id="esgWaste">0 kg</p>
+                        </div>
+                        <div class="bg-gradient-to-br from-emerald-50 to-white rounded-lg p-2 text-center shadow-sm">
+                            <i class="fas fa-cloud-sun text-emerald-600 text-base"></i>
+                            <p class="text-[8px] text-gray-500">CO₂e Reduction</p>
+                            <p class="font-black text-xl text-emerald-800" id="esgCarbon">0 kg</p>
+                        </div>
+                        <div class="bg-gradient-to-br from-emerald-50 to-white rounded-lg p-2 text-center shadow-sm">
+                            <i class="fas fa-tree text-emerald-600 text-base"></i>
+                            <p class="text-[8px] text-gray-500">Pohon Ekuivalen</p>
+                            <p class="font-black text-xl text-emerald-800" id="esgTree">0 🌳</p>
+                        </div>
+                        <div class="bg-gradient-to-br from-emerald-50 to-white rounded-lg p-2 text-center shadow-sm">
+                            <i class="fas fa-chart-line text-emerald-600 text-base"></i>
+                            <p class="text-[8px] text-gray-500">Pendapatan</p>
+                            <p class="font-black text-xl text-emerald-800" id="esgRevenue">Rp0</p>
+                        </div>
+                    </div>
+
+                    <div class="bg-gradient-to-r from-emerald-900 to-emerald-800 rounded-lg p-2 text-white shadow-lg">
+                        <p class="text-[9px] font-bold flex items-center gap-1"><i class="fas fa-chart-simple text-emerald-300"></i> Dampak Lingkungan</p>
+                        <div class="grid grid-cols-2 gap-1 mt-1 text-[9px]">
+                            <div class="flex items-center gap-1"><i class="fas fa-check-circle text-emerald-300 text-[8px]"></i> <span>1kg plastik = -0.8kg CO₂e</span></div>
+                            <div class="flex items-center gap-1"><i class="fas fa-check-circle text-emerald-300 text-[8px]"></i> <span>Menyelamatkan <strong id="treeStatDetail" class="text-emerald-300">17</strong> pohon</span></div>
+                            <div class="flex items-center gap-1"><i class="fas fa-check-circle text-emerald-300 text-[8px]"></i> <span>SDG 12 (Bertanggung Jawab)</span></div>
+                            <div class="flex items-center gap-1"><i class="fas fa-check-circle text-emerald-300 text-[8px]"></i> <span>SDG 13 (Aksi Iklim)</span></div>
+                        </div>
+                    </div>
+
+                    <div class="flex items-center justify-between mt-3 p-2 bg-gray-50 rounded-lg border border-gray-200">
+                        <div class="flex items-center gap-1">
+                            <i class="fas fa-link text-emerald-600 text-sm"></i>
+                            <div>
+                                <p class="text-[9px] font-bold">Blockchain Verified</p>
+                                <p class="text-[7px] text-gray-400 font-mono">Tx: 0x7f3e...a92b</p>
+                            </div>
+                        </div>
+                        <i class="fas fa-qrcode text-gray-400 text-base"></i>
+                    </div>
+
+                    <button id="downloadEsgBtn" class="w-full mt-3 bg-gradient-to-r from-emerald-700 to-emerald-600 text-white py-2 rounded-lg flex items-center justify-center gap-2 hover:from-emerald-800 text-[10px] font-bold shadow-md"><i class="fas fa-download"></i> Unduh Laporan ESG Premium</button>
                 </div>
             </div>
         </div>
 
-        <!-- FLOATING NAVBAR 6 MENU -->
+        <!-- FLOATING NAVBAR -->
         <div class="floating-navbar">
             <div class="nav-grid">
                 <div class="nav-item active" data-nav="limbah"><i class="fas fa-trash-alt"></i><span>Limbah</span></div>
@@ -620,52 +726,32 @@
             </div>
         </div>
 
-        <!-- MODAL PROFESIONAL -->
+        <!-- MODAL -->
         <div id="globalModal" class="modal-overlay">
             <div class="modal-container">
                 <div class="bg-white p-5">
                     <div class="flex justify-between items-center border-b pb-2 mb-4">
-                        <h3 id="modalTitle" class="font-extrabold text-lg text-emerald-800">✨ Tambah Item</h3><button
-                            id="closeModalBtn" class="text-gray-400 hover:text-gray-600 text-xl">&times;</button>
+                        <h3 id="modalTitle" class="font-extrabold text-lg text-emerald-800">✨ Tambah Item</h3><button id="closeModalBtn" class="text-gray-400 hover:text-gray-600 text-xl">&times;</button>
                     </div>
                     <div class="space-y-4">
-                        <div><label class="text-xs font-semibold text-gray-600"><i class="fas fa-tag"></i> Nama
-                                Item</label><input type="text" id="modalItemName"
-                                class="w-full border border-gray-200 rounded-xl px-3 py-2 text-sm focus:outline-none focus:border-emerald-500"
-                                placeholder="Contoh: Tas Ecobrick / Plastik PET"></div>
+                        <div><label class="text-xs font-semibold text-gray-600"><i class="fas fa-tag"></i> Nama Item</label><input type="text" id="modalItemName" class="w-full border border-gray-200 rounded-xl px-3 py-2 text-sm focus:outline-none focus:border-emerald-500" placeholder="Contoh: Tas Ecobrick / Plastik PET"></div>
                         <div class="grid grid-cols-2 gap-3">
-                            <div><label class="text-xs font-semibold"><i class="fas fa-rupiah-sign"></i>
-                                    Harga</label><input type="number" id="modalPrice"
-                                    class="w-full border rounded-xl px-3 py-2 text-sm"></div>
-                            <div><label class="text-xs font-semibold"><i class="fas fa-cubes"></i>
-                                    Jumlah/Stok</label><input type="number" id="modalStock"
-                                    class="w-full border rounded-xl px-3 py-2 text-sm"></div>
+                            <div><label class="text-xs font-semibold"><i class="fas fa-rupiah-sign"></i> Harga</label><input type="number" id="modalPrice" class="w-full border rounded-xl px-3 py-2 text-sm"></div>
+                            <div><label class="text-xs font-semibold"><i class="fas fa-cubes"></i> Jumlah/Stok</label><input type="number" id="modalStock" class="w-full border rounded-xl px-3 py-2 text-sm"></div>
                         </div>
-                        <div><label class="text-xs font-semibold"><i class="fas fa-weight-hanging"></i>
-                                Satuan</label><input type="text" id="modalUnit" placeholder="kg / liter / pcs"
-                                class="w-full border rounded-xl px-3 py-2 text-sm"></div>
-                        <div class="dropzone p-4 text-center" id="imageDropzone"><input type="file" id="modalImageInput"
-                                accept="image/*" class="hidden"><i
-                                class="fas fa-cloud-upload-alt text-3xl text-emerald-600 mb-1"></i>
-                            <p class="text-xs text-gray-500">Klik atau tarik foto disini</p>
-                            <div id="imagePreview" class="flex justify-center mt-2"></div>
-                        </div>
-                        <button id="modalConfirmBtn"
-                            class="w-full bg-emerald-700 text-white py-2.5 rounded-xl font-bold shadow-md hover:bg-emerald-800 transition"><i
-                                class="fas fa-save"></i> Simpan</button>
+                        <div><label class="text-xs font-semibold"><i class="fas fa-weight-hanging"></i> Satuan</label><input type="text" id="modalUnit" placeholder="kg / liter / pcs" class="w-full border rounded-xl px-3 py-2 text-sm"></div>
+                        <div class="dropzone p-4 text-center" id="imageDropzone"><input type="file" id="modalImageInput" accept="image/*" class="hidden"><i class="fas fa-cloud-upload-alt text-3xl text-emerald-600 mb-1"></i><p class="text-xs text-gray-500">Klik atau tarik foto disini</p><div id="imagePreview" class="flex justify-center mt-2"></div></div>
+                        <button id="modalConfirmBtn" class="w-full bg-emerald-700 text-white py-2.5 rounded-xl font-bold shadow-md hover:bg-emerald-800 transition"><i class="fas fa-save"></i> Simpan</button>
                     </div>
                 </div>
             </div>
         </div>
     </div>
-    <div id="toastGlobal"
-        class="fixed bottom-28 left-1/2 transform -translate-x-1/2 bg-gray-900 text-white px-5 py-2.5 rounded-full text-xs z-[1000] opacity-0 transition-all pointer-events-none shadow-xl flex items-center gap-2">
-    </div>
+    <div id="toastGlobal" class="fixed bottom-28 left-1/2 transform -translate-x-1/2 bg-gray-900 text-white px-5 py-2.5 rounded-full text-xs z-[1000] opacity-0 transition-all pointer-events-none shadow-xl flex items-center gap-2"></div>
 
     <script>
-        // ======================= STATE DATA =======================
         let seller = { balance: 4280000, wasteSold: 1420, carbon: 340 };
-        let products = [
+       let products = [
             { id: 1, name: "Tas Lipat Ecobrick", sold: 42, stock: 58, price: 89000, imageUrl: "images/produk/tas.jpg", icon: "fa-bag-shopping" },
             { id: 2, name: "Jaket Denim Upcycle", sold: 120, stock: 200, price: 300000, imageUrl: "images/produk/denim.jpg", icon: "fa-palette" }
         ];
@@ -673,10 +759,34 @@
             { id: 1, name: "Plastik PET", price: 4200, unit: "kg", imageUrl: "images/limbah/plastik.jpg" },
             { id: 2, name: "Kardus bekas", price: 1900, unit: "kg", imageUrl: "images/limbah/kardus.jpg" },
             { id: 3, name: "Minyak jelantah", price: 5500, unit: "liter", imageUrl: "images/limbah/minyak.jpg" },
-            { id: 4, name: "Logam Aluminium", price: 17000, unit: "kg", imageUrl: "images/limbah/alumunium.jpg" }
+            { id: 4, name: "Aluminium", price: 17000, unit: "kg", imageUrl: "images/limbah/alumunium.jpg" }
         ];
-        let orders = [{ id: 101, buyer: "Anisa", product: "Tas Anyam Plastik", qty: 2, total: 170000, rating: 5, review: "Bagus! sesuai ekspektasi" }, { id: 102, buyer: "Budi", product: "Pot Ecobrick", qty: 3, total: 96000, rating: 4, review: "Kreatif & unik" }, { id: 103, buyer: "Citra", product: "Tas Anyam Plastik", qty: 1, total: 85000, rating: 5, review: "Kualitas keren" }];
-        let modalContext = null; let selectedImageBase64 = null;
+        let orders = [{ id: 101, buyer: "Anisa", product: "Tas Anyam Plastik", qty: 2, total: 170000, rating: 5, review: "Bagus!" }, { id: 102, buyer: "Budi", product: "Pot Ecobrick", qty: 3, total: 96000, rating: 4, review: "Kreatif" }, { id: 103, buyer: "Citra", product: "Tas Anyam Plastik", qty: 1, total: 85000, rating: 5, review: "Keren" }];
+        
+        let blockchainTransactions = [];
+        
+        function generateBlockHash(data) { return "0x" + Array.from({length: 12}, () => Math.random().toString(16)[2]).join('') + Date.now().toString(16).slice(-6); }
+        
+        function addBlockchainRecord(wasteName, quantity, unit, action = "Penjualan Limbah") {
+            const blockNumber = blockchainTransactions.length + 1;
+            const tx = { txId: `0x${Date.now()}${Math.floor(Math.random()*10000)}`, timestamp: new Date().toISOString(), wasteName, quantity, unit, action, blockNumber, hash: generateBlockHash(wasteName + quantity + Date.now()), verifier: "Revivee Blockchain Network", previousHash: blockchainTransactions.length > 0 ? blockchainTransactions[0].hash : "0x0000000000000000" };
+            blockchainTransactions.unshift(tx);
+            renderBlockchainLog();
+            saveBlockchainData();
+            updateBlockchainPill();
+            showToast(`🔗 ${wasteName} ${quantity}${unit} tercatat di blockchain!`, "✅");
+        }
+        
+        function renderBlockchainLog() {
+            const container = document.getElementById('blockchainLog');
+            if (!container) return;
+            if (blockchainTransactions.length === 0) { container.innerHTML = '<div class="text-gray-400 text-center py-4 text-[10px]"><i class="fas fa-database"></i> Belum ada transaksi</div>'; return; }
+            container.innerHTML = blockchainTransactions.slice(0, 10).map(tx => `<div class="chain-transaction bg-gray-50 p-2 rounded-lg flex flex-col gap-0.5 border-b border-emerald-100"><div class="flex justify-between items-center"><div class="flex items-center gap-1"><i class="fas fa-cube text-emerald-600 text-[10px]"></i><span class="font-mono font-bold text-emerald-800 text-[9px]">Blok #${tx.blockNumber}</span><span class="text-[7px] bg-gray-200 px-1 rounded font-mono">${tx.hash.slice(0,6)}...</span></div><i class="fas fa-link text-emerald-500 text-[9px]"></i></div><div class="text-gray-700 text-[9px]"><i class="fas fa-trash-alt text-emerald-500 mr-0.5"></i> <span class="font-semibold">${tx.wasteName}</span> <span class="font-bold text-emerald-700">${tx.quantity} ${tx.unit}</span></div><div class="flex justify-between text-[7px] text-gray-400"><span><i class="far fa-clock"></i> ${new Date(tx.timestamp).toLocaleTimeString('id-ID')}</span><span><i class="fas fa-check-circle text-emerald-500"></i> ${tx.action}</span></div></div>`).join('');
+        }
+        
+        function updateBlockchainPill() { const span = document.getElementById('blockCount'); if (span) span.innerText = `${blockchainTransactions.length} transaksi`; }
+        function saveBlockchainData() { localStorage.setItem('revivee_seller_blockchain', JSON.stringify(blockchainTransactions)); }
+        function loadBlockchainData() { const saved = localStorage.getItem('revivee_seller_blockchain'); if (saved) { blockchainTransactions = JSON.parse(saved); renderBlockchainLog(); updateBlockchainPill(); } else { blockchainTransactions = []; addBlockchainRecord("Genesis Block - Sistem Traceability", 0, "", "Inisialisasi Ledger"); } }
 
         function showToast(msg, icon = "✅") { let t = document.getElementById('toastGlobal'); t.innerHTML = `<i class="fas fa-${icon === '✅' ? 'check-circle' : 'leaf'} text-emerald-300"></i> ${msg}`; t.classList.remove('opacity-0'); t.classList.add('opacity-100', 'toast-notif'); setTimeout(() => { t.classList.remove('opacity-100', 'toast-notif'); t.classList.add('opacity-0'); }, 2200); }
 
@@ -697,33 +807,34 @@
             document.getElementById('avgRatingDisplay') && (document.getElementById('avgRatingDisplay').innerText = avg.toFixed(1));
             document.getElementById('totalRatings') && (document.getElementById('totalRatings').innerText = orders.length);
             document.getElementById('profileRatingValue') && (document.getElementById('profileRatingValue').innerText = avg.toFixed(1));
-            let starsHtml = ''; for (let i = 0; i < Math.floor(avg); i++) starsHtml += '<i class="fas fa-star"></i>'; if (avg % 1 >= 0.5) starsHtml += '<i class="fas fa-star-half-alt"></i>'; for (let i = Math.ceil(avg); i < 5; i++) starsHtml += '<i class="far fa-star"></i>'; document.getElementById('profileStars') && (document.getElementById('profileStars').innerHTML = starsHtml);
+            let starsHtml = ''; for (let i = 0; i < Math.floor(avg); i++) starsHtml += '<i class="fas fa-star text-xs"></i>'; if (avg % 1 >= 0.5) starsHtml += '<i class="fas fa-star-half-alt text-xs"></i>'; for (let i = Math.ceil(avg); i < 5; i++) starsHtml += '<i class="far fa-star text-xs"></i>'; document.getElementById('profileStars') && (document.getElementById('profileStars').innerHTML = starsHtml);
             if (window.mainChart) window.mainChart.data.datasets[0].data = [280, 410, 535, seller.wasteSold % 1400]; window.mainChart?.update();
             if (window.barChart) { window.barChart.data.datasets[0].data = products.map(p => p.sold); window.barChart.update(); }
         }
 
-        function sellWaste(weight, price, name, unit) { let earn = weight * price; seller.balance += earn; seller.wasteSold += weight; let co2 = name.includes("Plastik") ? 0.8 : name.includes("Kardus") ? 0.5 : name.includes("Minyak") ? 1.2 : 2.0; seller.carbon += weight * co2; updateAllUI(); showToast(`Jual ${weight}${unit} ${name} +Rp ${earn.toLocaleString()}`, "💰"); }
+        function sellWaste(weight, price, name, unit) { let earn = weight * price; seller.balance += earn; seller.wasteSold += weight; let co2 = name.includes("Plastik") ? 0.8 : name.includes("Kardus") ? 0.5 : name.includes("Minyak") ? 1.2 : 2.0; seller.carbon += weight * co2; addBlockchainRecord(name, weight, unit, "Penjualan Limbah"); updateAllUI(); showToast(`Jual ${weight}${unit} ${name} +Rp ${earn.toLocaleString()}`, "💰"); }
 
         function renderWaste() {
-            let cont = document.getElementById('wasteListContainer'); if (!cont) return; cont.innerHTML = wasteItems.map(w => `<div class="bg-white rounded-xl p-2 border shadow-sm hover:shadow-md transition-all"><div class="flex gap-2 items-center"><div class="w-10 h-10 rounded-xl bg-emerald-100 flex items-center justify-center overflow-hidden shadow-inner">${w.imageUrl ? `<img src="${w.imageUrl}" class="w-full h-full object-cover waste-img-preview">` : `<i class="fas fa-trash-alt text-emerald-600 text-lg"></i>`}</div><div><p class="text-xs font-bold">${w.name}</p><p class="text-emerald-700 font-extrabold text-sm">Rp ${w.price.toLocaleString()}</p><p class="text-[9px]">/${w.unit}</p></div></div><button class="sell-waste-btn w-full text-[11px] bg-emerald-600 text-white mt-2 py-1.5 rounded-xl hover:bg-emerald-700 transition btn-3d" data-name="${w.name}" data-price="${w.price}" data-unit="${w.unit}"><i class="fas fa-hand-holding-usd"></i> Jual</button></div>`).join('');
+            let cont = document.getElementById('wasteListContainer'); if (!cont) return;
+            cont.innerHTML = wasteItems.map(w => `<div class="bg-white rounded-lg p-2 border shadow-sm"><div class="flex gap-2 items-center"><div class="w-10 h-10 rounded-lg bg-emerald-100 flex items-center justify-center overflow-hidden">${w.imageUrl ? `<img src="${w.imageUrl}" class="w-full h-full object-cover">` : `<i class="fas fa-trash-alt text-emerald-600 text-base"></i>`}</div><div><p class="text-[11px] font-bold">${w.name}</p><p class="text-emerald-700 font-bold text-sm">Rp ${w.price.toLocaleString()}</p><p class="text-[8px]">/${w.unit}</p></div></div><button class="sell-waste-btn w-full text-[10px] bg-emerald-600 text-white mt-1.5 py-1 rounded-lg hover:bg-emerald-700 transition" data-name="${w.name}" data-price="${w.price}" data-unit="${w.unit}"><i class="fas fa-hand-holding-usd"></i> Jual & Catat</button></div>`).join('');
             document.querySelectorAll('.sell-waste-btn').forEach(btn => { btn.addEventListener('click', () => { let nm = btn.dataset.name, pr = parseInt(btn.dataset.price), un = btn.dataset.unit; let qty = prompt(`Jumlah (${un}):`, "1"); if (qty > 0) sellWaste(parseFloat(qty), pr, nm, un); }); });
         }
 
         function renderProducts() {
-            let container = document.getElementById('productListSeller'); if (!container) return; container.innerHTML = products.map(p => `<div class="flex justify-between items-center bg-white rounded-xl p-3 border hover:shadow-md transition-all"><div class="flex gap-3 items-center">${p.imageUrl ? `<img src="${p.imageUrl}" class="product-img-preview w-12 h-12 rounded-xl object-cover">` : `<div class="w-12 h-12 bg-emerald-100 rounded-xl flex items-center justify-center"><i class="fas ${p.icon} text-emerald-700 text-xl"></i></div>`}<div><p class="text-sm font-bold">${p.name}</p><p class="text-[10px] text-gray-500">Stok ${p.stock} · Terjual ${p.sold}</p><p class="text-emerald-700 font-bold text-xs">Rp ${p.price.toLocaleString()}</p></div></div><div><button class="edit-prod text-emerald-600 text-[10px] bg-emerald-50 px-2 py-1 rounded-full" data-id="${p.id}"><i class="fas fa-edit"></i></button><button class="del-prod text-red-500 ml-1 text-[10px] bg-red-50 px-2 py-1 rounded-full" data-id="${p.id}"><i class="fas fa-trash"></i></button></div></div>`).join('');
-            attachProductEvents();
-        }
-        function attachProductEvents() {
-            document.querySelectorAll('.edit-prod').forEach(btn => { btn.addEventListener('click', () => { let id = parseInt(btn.dataset.id); let prod = products.find(p => p.id === id); if (prod) { let newName = prompt("Nama:", prod.name); if (newName) prod.name = newName; let newStock = prompt("Stok:", prod.stock); if (newStock) prod.stock = parseInt(newStock); let newPrice = prompt("Harga:", prod.price); if (newPrice) prod.price = parseInt(newPrice); if (confirm("Ganti gambar?")) { let inp = document.createElement('input'); inp.type = 'file'; inp.accept = 'image/*'; inp.onchange = ev => { let file = ev.target.files[0]; if (file) { let reader = new FileReader(); reader.onload = e => { prod.imageUrl = e.target.result; renderProducts(); showToast("Gambar diperbarui", "🖼️"); }; reader.readAsDataURL(file); } }; inp.click(); } renderProducts(); showToast("Produk diupdate", "✏️"); } }); });
+            let container = document.getElementById('productListSeller'); if (!container) return;
+            container.innerHTML = products.map(p => `<div class="flex justify-between items-center bg-white rounded-lg p-2 border"><div class="flex gap-2 items-center">${p.imageUrl ? `<img src="${p.imageUrl}" class="w-10 h-10 rounded-lg object-cover">` : `<div class="w-10 h-10 bg-emerald-100 rounded-lg flex items-center justify-center"><i class="fas ${p.icon} text-emerald-700 text-base"></i></div>`}<div><p class="text-xs font-bold">${p.name}</p><p class="text-[8px] text-gray-500">Stok ${p.stock} · Terjual ${p.sold}</p><p class="text-emerald-700 font-bold text-[11px]">Rp ${p.price.toLocaleString()}</p></div></div><div><button class="edit-prod text-emerald-600 text-[9px] bg-emerald-50 px-2 py-0.5 rounded-full" data-id="${p.id}"><i class="fas fa-edit"></i></button><button class="del-prod text-red-500 ml-1 text-[9px] bg-red-50 px-2 py-0.5 rounded-full" data-id="${p.id}"><i class="fas fa-trash"></i></button></div></div>`).join('');
+            document.querySelectorAll('.edit-prod').forEach(btn => { btn.addEventListener('click', () => { let id = parseInt(btn.dataset.id); let prod = products.find(p => p.id === id); if (prod) { let newName = prompt("Nama:", prod.name); if (newName) prod.name = newName; let newStock = prompt("Stok:", prod.stock); if (newStock) prod.stock = parseInt(newStock); let newPrice = prompt("Harga:", prod.price); if (newPrice) prod.price = parseInt(newPrice); renderProducts(); showToast("Produk diupdate", "✏️"); } }); });
             document.querySelectorAll('.del-prod').forEach(btn => { btn.addEventListener('click', () => { let id = parseInt(btn.dataset.id); products = products.filter(p => p.id !== id); renderProducts(); showToast("Produk dihapus", "🗑️"); }); });
         }
 
-        function renderOrders() { let container = document.getElementById('orderListWithRating'); if (!container) return; container.innerHTML = orders.map(o => `<div class="order-card bg-white p-3 rounded-xl border shadow-sm"><div class="flex justify-between"><div><p class="font-bold text-sm">${o.product}</p><p class="text-[10px] text-gray-500"><i class="fas fa-user"></i> ${o.buyer} · Qty ${o.qty}</p><p class="text-emerald-700 text-xs font-semibold">Rp ${o.total.toLocaleString()}</p></div><div class="text-right"><div class="text-amber-400 text-xs">${'★'.repeat(o.rating)}${'☆'.repeat(5 - o.rating)}</div><p class="text-[9px] text-gray-400 italic">"${o.review}"</p></div></div></div>`).join(''); }
+        function renderOrders() { let container = document.getElementById('orderListWithRating'); if (!container) return; container.innerHTML = orders.map(o => `<div class="order-card bg-white p-2 rounded-lg border shadow-sm"><div class="flex justify-between"><div><p class="font-bold text-[11px]">${o.product}</p><p class="text-[8px] text-gray-500"><i class="fas fa-user"></i> ${o.buyer} · Qty ${o.qty}</p><p class="text-emerald-700 text-[10px] font-semibold">Rp ${o.total.toLocaleString()}</p></div><div class="text-right"><div class="text-amber-400 text-[9px]">${'★'.repeat(o.rating)}${'☆'.repeat(5 - o.rating)}</div><p class="text-[7px] text-gray-400 italic">"${o.review}"</p></div></div></div>`).join(''); }
 
-        function openModal(type) { modalContext = type; document.getElementById('modalTitle').innerHTML = type === 'product' ? '✨ Tambah Produk Daur Ulang (Foto)' : '♻️ Tambah Item Limbah + Foto'; document.getElementById('modalItemName').value = ''; document.getElementById('modalPrice').value = ''; document.getElementById('modalStock').value = ''; document.getElementById('modalUnit').value = type === 'waste' ? 'kg' : 'pcs'; selectedImageBase64 = null; document.getElementById('imagePreview').innerHTML = ''; document.getElementById('globalModal').classList.add('active'); }
+        let modalContext = null, selectedImageBase64 = null;
+        function openModal(type) { modalContext = type; document.getElementById('modalTitle').innerHTML = type === 'product' ? '✨ Tambah Produk' : '♻️ Tambah Limbah'; document.getElementById('modalItemName').value = ''; document.getElementById('modalPrice').value = ''; document.getElementById('modalStock').value = ''; document.getElementById('modalUnit').value = type === 'waste' ? 'kg' : 'pcs'; selectedImageBase64 = null; document.getElementById('imagePreview').innerHTML = ''; document.getElementById('globalModal').classList.add('active'); }
         document.getElementById('openProductModalBtn').onclick = () => openModal('product');
         document.getElementById('openWasteModalBtn').onclick = () => openModal('waste');
         document.getElementById('closeModalBtn').onclick = () => document.getElementById('globalModal').classList.remove('active');
+        document.getElementById('refreshBlockchainBtn').onclick = () => { renderBlockchainLog(); showToast("Blockchain ledger direfresh!", "🔄"); };
         document.getElementById('modalConfirmBtn').onclick = () => { let name = document.getElementById('modalItemName').value.trim(); let price = parseInt(document.getElementById('modalPrice').value); let stock = parseInt(document.getElementById('modalStock').value); let unit = document.getElementById('modalUnit').value.trim() || 'kg'; if (!name || isNaN(price) || isNaN(stock)) { showToast("Lengkapi semua field!", "⚠️"); return; } if (modalContext === 'product') { products.push({ id: Date.now(), name, sold: 0, stock, price, imageUrl: selectedImageBase64, icon: "fa-recycle" }); renderProducts(); showToast(`Produk "${name}" ditambahkan!`, "✨"); } else if (modalContext === 'waste') { wasteItems.push({ id: Date.now(), name, price, unit, imageUrl: selectedImageBase64 }); renderWaste(); showToast(`Limbah "${name}" ditambahkan`, "♻️"); } document.getElementById('globalModal').classList.remove('active'); };
 
         const dropzone = document.getElementById('imageDropzone'), fileInput = document.getElementById('modalImageInput');
@@ -734,28 +845,25 @@
         fileInput.addEventListener('change', (e) => { if (e.target.files[0]) handleImageFile(e.target.files[0]); });
         function handleImageFile(file) { let reader = new FileReader(); reader.onload = (ev) => { selectedImageBase64 = ev.target.result; document.getElementById('imagePreview').innerHTML = `<img src="${selectedImageBase64}" class="preview-img shadow-md">`; }; reader.readAsDataURL(file); }
 
-        let ctxMain = document.getElementById('mainSalesChart')?.getContext('2d'); window.mainChart = new Chart(ctxMain, { type: 'line', data: { labels: ['M1', 'M2', 'M3', 'M4'], datasets: [{ label: 'Limbah (kg)', data: [280, 410, 535, 1420], borderColor: '#15803D', backgroundColor: 'rgba(34,197,94,0.1)', fill: true, tension: 0.3, pointRadius: 5 }] }, options: { responsive: true, maintainAspectRatio: true } });
-        let barCtx = document.getElementById('barChartWaste')?.getContext('2d'); window.barChart = new Chart(barCtx, { type: 'bar', data: { labels: products.map(p => p.name), datasets: [{ label: 'Terjual (pcs)', data: products.map(p => p.sold), backgroundColor: '#2b7e3a', borderRadius: 8 }] }, options: { responsive: true, maintainAspectRatio: true } });
+        let ctxMain = document.getElementById('mainSalesChart')?.getContext('2d'); window.mainChart = new Chart(ctxMain, { type: 'line', data: { labels: ['M1', 'M2', 'M3', 'M4'], datasets: [{ label: 'Limbah (kg)', data: [280, 410, 535, 1420], borderColor: '#15803D', backgroundColor: 'rgba(34,197,94,0.1)', fill: true, tension: 0.3, pointRadius: 4 }] }, options: { responsive: true, maintainAspectRatio: true } });
+        let barCtx = document.getElementById('barChartWaste')?.getContext('2d'); window.barChart = new Chart(barCtx, { type: 'bar', data: { labels: products.map(p => p.name), datasets: [{ label: 'Terjual (pcs)', data: products.map(p => p.sold), backgroundColor: '#2b7e3a', borderRadius: 6 }] }, options: { responsive: true, maintainAspectRatio: true } });
 
-        // LOGOUT: Mengarahkan ke index.html
-        document.getElementById('logoutBtnSeller').addEventListener('click', () => {
-            showToast("Logout berhasil, mengalihkan ke halaman utama...", "🚪");
-            setTimeout(() => {
-                window.location.href = "index.html";
-            }, 600);
-        });
-
-        document.getElementById('downloadEsgBtn')?.addEventListener('click', async () => { let el = document.getElementById('esgReportContainer'); if (!el) return; showToast("Menyusun laporan...", "📄"); try { let canvas = await html2canvas(el, { scale: 2, backgroundColor: '#F9F7F2' }); let a = document.createElement('a'); a.download = `esg_revivee.png`; a.href = canvas.toDataURL(); a.click(); showToast("Laporan ESG diunduh!", "✅"); } catch (e) { showToast("Gagal generate", "❌"); } });
+        document.getElementById('subscribeMonthlyBtn')?.addEventListener('click', () => { showToast("Berlangganan Rp500k/bulan - Fitur Premium diaktifkan!", "🎉"); });
+        document.getElementById('subscribeYearlyBtn')?.addEventListener('click', () => { showToast("Berlangganan Rp1jt/tahun - Hemat 83% + Bonus Sertifikat!", "🏆"); });
+        document.getElementById('logoutBtnSeller').addEventListener('click', () => { showToast("Logout berhasil", "🚪"); setTimeout(() => { window.location.href = "index.html"; }, 500); });
+        document.getElementById('downloadEsgBtn')?.addEventListener('click', async () => { let el = document.getElementById('esgReportContainer'); if (!el) return; showToast("Menyusun laporan ESG...", "📄"); try { let canvas = await html2canvas(el, { scale: 2, backgroundColor: '#F9F7F2' }); let a = document.createElement('a'); a.download = `esg_premium_revivee.png`; a.href = canvas.toDataURL(); a.click(); showToast("Laporan ESG berhasil diunduh!", "✅"); } catch (e) { showToast("Gagal generate", "❌"); } });
         document.getElementById('bulkPickupBtn')?.addEventListener('click', () => { let st = document.getElementById('pickupStatus'); st.classList.remove('hidden'); st.innerHTML = "🚛 Pickup massal dikonfirmasi, kurir akan tiba dalam 30 menit"; showToast("Request pickup berhasil", "🚚"); });
-        document.getElementById('processOrdersBtn')?.addEventListener('click', () => showToast("Semua pesanan telah diproses ke kurir!", "📦"));
+        document.getElementById('processOrdersBtn')?.addEventListener('click', () => showToast("Semua pesanan telah diproses!", "📦"));
         document.getElementById('editProfileBtn')?.addEventListener('click', () => showToast("Fitur edit profil segera hadir", "👤"));
-        ['statWaste', 'statCarbon', 'statTree'].forEach(id => { document.getElementById(id)?.addEventListener('click', () => showToast(`Total ${id === 'statWaste' ? 'limbah' : id === 'statCarbon' ? 'CO₂e' : 'pohon'}: ${id === 'statWaste' ? seller.wasteSold + ' kg' : id === 'statCarbon' ? Math.floor(seller.carbon) + ' kg' : Math.floor(seller.carbon / 20) + ' pohon'}`, "🌱")); });
 
-        function showPage(pageId) { document.querySelectorAll('.page-content').forEach(p => p.classList.add('hidden')); let map = { limbah: 'pageLimbah', daurulang: 'pageDaurUlang', pesanan: 'pagePesanan', laporan: 'pageLaporan', profil: 'pageProfil', esg: 'pageESG' }; document.getElementById(map[pageId])?.classList.remove('hidden'); document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active')); document.querySelector(`.nav-item[data-nav="${pageId}"]`).classList.add('active'); if (pageId === 'daurulang') renderProducts(); if (pageId === 'pesanan') renderOrders(); if (pageId === 'laporan') { updateAllUI(); window.barChart.data.datasets[0].data = products.map(p => p.sold); window.barChart.update(); } if (pageId === 'limbah') renderWaste(); if (pageId === 'esg') updateAllUI(); }
+        function showPage(pageId) { document.querySelectorAll('.page-content').forEach(p => p.classList.add('hidden')); let map = { limbah: 'pageLimbah', daurulang: 'pageDaurUlang', pesanan: 'pagePesanan', laporan: 'pageLaporan', profil: 'pageProfil', esg: 'pageESG' }; document.getElementById(map[pageId])?.classList.remove('hidden'); document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active')); document.querySelector(`.nav-item[data-nav="${pageId}"]`).classList.add('active'); if (pageId === 'daurulang') renderProducts(); if (pageId === 'pesanan') renderOrders(); if (pageId === 'laporan') { updateAllUI(); window.barChart.data.datasets[0].data = products.map(p => p.sold); window.barChart.update(); } if (pageId === 'limbah') { renderWaste(); renderBlockchainLog(); } if (pageId === 'esg') updateAllUI(); }
+        
         document.querySelectorAll('.nav-item').forEach(nav => { nav.addEventListener('click', () => { showPage(nav.getAttribute('data-nav')); }); });
         document.getElementById('globalModal').addEventListener('click', (e) => { if (e.target === document.getElementById('globalModal')) document.getElementById('globalModal').classList.remove('active'); });
+        
+        loadBlockchainData();
         renderWaste(); renderProducts(); renderOrders(); updateAllUI(); showPage('limbah');
-        gsap.from('.seller-card', { opacity: 0, y: 30, stagger: 0.08, duration: 0.6, ease: "power2.out" });
+        gsap.from('.seller-card', { opacity: 0, y: 20, stagger: 0.05, duration: 0.5, ease: "power2.out" });
     </script>
 </body>
 

@@ -4,7 +4,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, user-scalable=no">
-    <title>Revivee. · Ekonomi Sirkular Digital | Live Tracking</title>
+    <title>Revivee. · Ekonomi Sirkular Digital | Live Tracking + Blockchain Trace</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <link
         href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;400;500;600;700;800;900&display=swap"
@@ -489,6 +489,32 @@
             background: #15803D;
             transition: width 0.3s ease;
         }
+
+        /* Blockchain Styles */
+        .blockchain-badge {
+            background: linear-gradient(135deg, #1e293b, #0f172a);
+            color: #a5f3c3;
+            border-radius: 32px;
+            padding: 4px 12px;
+            font-size: 10px;
+            font-weight: 600;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            font-family: monospace;
+            border: 1px solid #2d4a2d;
+        }
+
+        .chain-transaction {
+            border-left: 3px solid #15803D;
+            transition: all 0.2s;
+            background: #fefce8;
+        }
+
+        .chain-transaction:hover {
+            background: #f1f9f0;
+            transform: translateX(4px);
+        }
     </style>
 </head>
 
@@ -500,7 +526,7 @@
                 <div class="flex items-center gap-2">
                     <div class="logo-icon-box floating"><i class="fas fa-recycle"></i></div>
                     <div><span class="logo-text">Revivee</span><span class="logo-dot">.</span>
-                        <p class="text-[9px] text-white/80"><i class="fas fa-globe-asia"></i> circular economy hub</p>
+                        <p class="text-[9px] text-white/80"><i class="fas fa-globe-asia"></i> circular economy hub | On-Chain Trace</p>
                     </div>
                 </div>
                 <div class="flex gap-5">
@@ -522,9 +548,7 @@
                     <div class="flex justify-between items-center mb-4">
                         <h2 class="font-extrabold text-gray-800 text-xl flex items-center gap-2"><i
                                 class="fas fa-recycle text-emerald-600 text-2xl"></i> ♻️ Limbah Bernilai</h2>
-                        <span
-                            class="text-[10px] bg-emerald-100 px-3 py-1.5 rounded-full font-bold text-emerald-800 shadow-sm"><i
-                                class="fas fa-chart-line mr-1"></i> harga real-time</span>
+                        <span class="blockchain-badge"><i class="fas fa-link"></i> Blockchain Traceability</span>
                     </div>
                     <div class="flex gap-2 overflow-x-auto pb-4 mb-4 no-scrollbar" id="wasteCategories">
                         <span class="category-chip active bg-emerald-600 text-white">🌿 Semua</span>
@@ -535,6 +559,16 @@
                         <span class="category-chip">🧵 Kain Bekas</span>
                     </div>
                     <div id="wasteList" class="grid grid-cols-1 gap-4"></div>
+                    
+                    <!-- Blockchain Ledger Section -->
+                    <div class="mt-6 bg-gradient-to-r from-gray-50 to-white rounded-2xl p-4 shadow-sm border border-emerald-100">
+                        <div class="flex items-center gap-2 mb-3">
+                            <i class="fas fa-cube text-emerald-700"></i>
+                            <span class="font-bold text-gray-800 text-sm">📜 Ledger Hijau (Blockchain Simulasi)</span>
+                            <span class="text-[9px] bg-emerald-100 px-2 py-0.5 rounded-full">immutable</span>
+                        </div>
+                        <div id="blockchainLog" class="space-y-2 max-h-60 overflow-y-auto text-xs"></div>
+                    </div>
                 </div>
 
                 <div id="tabProduct" class="tab-content hidden fade-in">
@@ -773,6 +807,78 @@
         let locationIntervals = {};
         let pendingRatingOrder = null;
 
+        // ========== FITUR BLOCKCHAIN TRANSPARENCY ==========
+        let blockchainTransactions = []; // array transaksi blockchain
+        
+        function generateBlockHash(data) {
+            return "0x" + Array.from({length: 16}, () => Math.random().toString(16)[2]).join('') + Date.now().toString(16);
+        }
+        
+        function addBlockchainRecord(wasteName, quantity, action = "Transaksi Limbah") {
+            const blockNumber = blockchainTransactions.length + 1;
+            const tx = {
+                txId: `0x${Date.now()}${Math.floor(Math.random()*10000)}`,
+                timestamp: new Date().toISOString(),
+                wasteName: wasteName,
+                quantity: quantity,
+                unit: "kg/liter",
+                action: action,
+                blockNumber: blockNumber,
+                hash: generateBlockHash(wasteName + quantity + Date.now()),
+                verifier: "Revivee Blockchain Network",
+                previousHash: blockchainTransactions.length > 0 ? blockchainTransactions[0].hash : "0x0000000000000000"
+            };
+            blockchainTransactions.unshift(tx);
+            renderBlockchainLog();
+            saveBlockchainData();
+            showNotification("🔗 Blockchain", `${wasteName} (${quantity} unit) tercatat di ledger hijau`, 'success');
+        }
+        
+        function renderBlockchainLog() {
+            const container = document.getElementById('blockchainLog');
+            if (!container) return;
+            if (blockchainTransactions.length === 0) {
+                container.innerHTML = '<div class="text-gray-400 text-center py-4"><i class="fas fa-database"></i> Belum ada transaksi on-chain. Mulai beli limbah!</div>';
+                return;
+            }
+            container.innerHTML = blockchainTransactions.map(tx => `
+                <div class="chain-transaction bg-gray-50 p-3 rounded-xl flex flex-col gap-1 border-b border-emerald-100 shadow-sm">
+                    <div class="flex justify-between items-center">
+                        <div class="flex items-center gap-2">
+                            <i class="fas fa-cube text-emerald-600 text-xs"></i>
+                            <span class="font-mono font-bold text-emerald-800">Blok #${tx.blockNumber}</span>
+                            <span class="text-[9px] bg-gray-200 px-1.5 py-0.5 rounded font-mono">${tx.hash.slice(0,10)}...</span>
+                        </div>
+                        <i class="fas fa-link text-emerald-500 text-xs opacity-70"></i>
+                    </div>
+                    <div class="text-gray-700 text-xs">
+                        <i class="fas fa-trash-alt text-emerald-500 mr-1"></i> ${tx.wasteName} 
+                        <span class="font-bold">${tx.quantity} ${tx.unit}</span>
+                    </div>
+                    <div class="flex justify-between text-[9px] text-gray-400">
+                        <span><i class="far fa-clock"></i> ${new Date(tx.timestamp).toLocaleTimeString('id-ID')}</span>
+                        <span><i class="fas fa-check-circle text-emerald-500"></i> ${tx.action}</span>
+                    </div>
+                </div>
+            `).join('');
+        }
+        
+        function saveBlockchainData() {
+            localStorage.setItem('revivee_blockchain', JSON.stringify(blockchainTransactions));
+        }
+        
+        function loadBlockchainData() {
+            const saved = localStorage.getItem('revivee_blockchain');
+            if (saved) {
+                blockchainTransactions = JSON.parse(saved);
+                renderBlockchainLog();
+            } else {
+                // Genesis block untuk inisiasi
+                blockchainTransactions = [];
+                addBlockchainRecord("Genesis Block - Sistem Traceability Aktif", 0, "Inisialisasi Ledger Hijau");
+            }
+        }
+
         function showNotification(title, message, type = 'success') {
             const notif = document.createElement('div');
             notif.className = 'notification-popup';
@@ -801,27 +907,39 @@
         function saveData() {
             localStorage.setItem('revivee_cart', JSON.stringify(cart));
             localStorage.setItem('revivee_orders', JSON.stringify(orders));
+            saveBlockchainData();
         }
 
         function loadData() {
             let savedCart = localStorage.getItem('revivee_cart');
             if (savedCart) cart = JSON.parse(savedCart);
-
             let savedOrders = localStorage.getItem('revivee_orders');
             if (savedOrders) {
                 orders = JSON.parse(savedOrders);
             } else {
                 orders = [];
             }
+            loadBlockchainData();
             updateCartUI();
+        }
+
+        function recordWasteToBlockchain(wasteItem, quantity) {
+            addBlockchainRecord(wasteItem.name, quantity, "✅ Limbah masuk sistem sirkular");
         }
 
         function addToCart(item, type, qty) {
             let existing = cart.find(i => i.id === item.id && i.type === type);
             if (existing) existing.quantity += qty;
             else cart.push({ ...item, type, quantity: qty, imageUrl: item.imageUrl, price: item.price, seller: item.seller, name: item.name, wasteSaved: item.wasteSaved || item.carbonOffset || 0.5, carbonSave: item.carbonSave || item.carbonOffset || 0.6 });
-            saveData(); updateCartUI(); showNotification('Berhasil!', `${item.name} (${qty}) ditambahkan ke keranjang`, 'success');
+            saveData(); 
+            updateCartUI(); 
+            showNotification('Berhasil!', `${item.name} (${qty}) ditambahkan ke keranjang`, 'success');
             renderCurrentTab();
+            
+            // RECORD KE BLOCKCHAIN jika yang dibeli adalah limbah
+            if (type === 'waste') {
+                recordWasteToBlockchain(item, qty);
+            }
         }
 
         function updateCartUI() {
@@ -899,18 +1017,14 @@
             }, 2000);
         }
 
-        // FUNGSI MODAL DETAIL YANG DIPERBAIKI DAN INTERAKTIF
         function showOrderDetail(order) {
             let content = document.getElementById('orderDetailContent');
-
-            // Hitung progress untuk tracker (0-100)
             let progressPercent = order.progress || 25;
-            let step = 1; // 1: Diproses, 2: Dikirim, 3: Selesai
+            let step = 1;
             if (progressPercent >= 100) step = 3;
             else if (progressPercent >= 45) step = 2;
             else step = 1;
 
-            // Daftar produk dalam bentuk grid
             let productsHtml = `<div class="space-y-3 max-h-60 overflow-y-auto">`;
             order.itemsList.forEach(item => {
                 productsHtml += `
@@ -930,7 +1044,6 @@
             });
             productsHtml += `</div>`;
 
-            // Tampilan rating jika sudah ada
             const ratingHtml = order.rated ? `
                 <div class="bg-purple-50 p-3 rounded-xl flex items-center gap-3">
                     <i class="fas fa-star text-yellow-500 text-lg"></i>
@@ -945,7 +1058,6 @@
                 </button>
             ` : '');
 
-            // Live Map
             let mapLeft = progressPercent >= 100 ? 90 : Math.min(20 + (progressPercent / 100) * 70, 90);
             const mapHtml = `
                 <div class="bg-gray-50 rounded-xl p-3">
@@ -965,68 +1077,31 @@
             `;
 
             content.innerHTML = `
-                <!-- Header Info Grid -->
                 <div class="grid grid-cols-2 gap-3 text-sm bg-emerald-50 p-4 rounded-xl">
                     <div><p class="text-[10px] text-gray-500">ORDER ID</p><p class="font-bold text-gray-800">#${order.id}</p></div>
                     <div><p class="text-[10px] text-gray-500">TANGGAL</p><p class="font-bold text-gray-800">${new Date(order.date).toLocaleDateString('id-ID')}</p></div>
                     <div><p class="text-[10px] text-gray-500">STATUS</p><span class="inline-block px-2 py-0.5 rounded-full text-xs ${order.status.includes('Selesai') ? 'bg-green-100 text-green-700' : 'bg-amber-100 text-amber-700'}">${order.status}</span></div>
                     <div><p class="text-[10px] text-gray-500">METODE BAYAR</p><p class="font-semibold text-gray-700 text-xs">${order.paymentMethod}</p></div>
                 </div>
-
-                <!-- Progress Tracker Interaktif -->
                 <div class="bg-white p-4 rounded-xl border">
                     <p class="font-bold text-sm mb-4">📋 Status Pengiriman</p>
                     <div class="progress-tracker relative">
                         <div class="progress-line"></div>
                         <div class="progress-line-fill" style="width: ${step === 3 ? '100' : step === 2 ? '50' : '0'}%"></div>
-                        
-                        <div class="progress-step ${step >= 1 ? 'completed' : ''}">
-                            <div class="step-icon"><i class="fas fa-receipt text-sm"></i></div>
-                            <span class="step-label">Diproses</span>
-                        </div>
-                        <div class="progress-step ${step >= 2 ? 'completed' : ''} ${step === 2 ? 'active' : ''}">
-                            <div class="step-icon"><i class="fas fa-truck text-sm"></i></div>
-                            <span class="step-label">Dikirim</span>
-                        </div>
-                        <div class="progress-step ${step >= 3 ? 'completed active' : ''}">
-                            <div class="step-icon"><i class="fas fa-check-circle text-sm"></i></div>
-                            <span class="step-label">Selesai</span>
-                        </div>
+                        <div class="progress-step ${step >= 1 ? 'completed' : ''}"><div class="step-icon"><i class="fas fa-receipt text-sm"></i></div><span class="step-label">Diproses</span></div>
+                        <div class="progress-step ${step >= 2 ? 'completed' : ''} ${step === 2 ? 'active' : ''}"><div class="step-icon"><i class="fas fa-truck text-sm"></i></div><span class="step-label">Dikirim</span></div>
+                        <div class="progress-step ${step >= 3 ? 'completed active' : ''}"><div class="step-icon"><i class="fas fa-check-circle text-sm"></i></div><span class="step-label">Selesai</span></div>
                     </div>
                 </div>
-
-                <!-- Daftar Produk -->
-                <div class="bg-white p-4 rounded-xl border">
-                    <p class="font-bold text-sm mb-3 flex items-center gap-2"><i class="fas fa-boxes text-emerald-600"></i> Produk Dipesan (${order.itemsList.length})</p>
-                    ${productsHtml}
-                </div>
-
-                <!-- Ringkasan Biaya & Dampak Lingkungan -->
+                <div class="bg-white p-4 rounded-xl border"><p class="font-bold text-sm mb-3 flex items-center gap-2"><i class="fas fa-boxes text-emerald-600"></i> Produk Dipesan (${order.itemsList.length})</p>${productsHtml}</div>
                 <div class="grid grid-cols-2 gap-3">
-                    <div class="bg-white p-4 rounded-xl border">
-                        <p class="font-bold text-sm mb-2">💰 Ringkasan Biaya</p>
-                        <div class="space-y-1 text-xs">
-                            <div class="flex justify-between"><span class="text-gray-500">Subtotal</span><span>Rp ${order.subtotal.toLocaleString()}</span></div>
-                            <div class="flex justify-between"><span class="text-gray-500">Ongkir</span><span>Rp ${(order.shipping || 12000).toLocaleString()}</span></div>
-                            <div class="flex justify-between font-bold border-t pt-1 mt-1"><span>Total</span><span class="text-emerald-700">Rp ${order.total.toLocaleString()}</span></div>
-                        </div>
-                    </div>
-                    <div class="bg-emerald-50 p-4 rounded-xl">
-                        <p class="font-bold text-sm mb-2">🌱 Dampak Lingkungan</p>
-                        <div class="space-y-1 text-xs">
-                            <div class="flex items-center gap-2"><i class="fas fa-trash-alt text-emerald-600 w-4"></i><span>Hemat ${order.wasteSaved.toFixed(1)} kg sampah</span></div>
-                            <div class="flex items-center gap-2"><i class="fas fa-cloud-sun text-emerald-600 w-4"></i><span>Kurangi ${order.carbonSaved.toFixed(1)} kg CO₂e</span></div>
-                        </div>
-                    </div>
+                    <div class="bg-white p-4 rounded-xl border"><p class="font-bold text-sm mb-2">💰 Ringkasan Biaya</p><div class="space-y-1 text-xs"><div class="flex justify-between"><span class="text-gray-500">Subtotal</span><span>Rp ${order.subtotal.toLocaleString()}</span></div><div class="flex justify-between"><span class="text-gray-500">Ongkir</span><span>Rp ${(order.shipping || 12000).toLocaleString()}</span></div><div class="flex justify-between font-bold border-t pt-1 mt-1"><span>Total</span><span class="text-emerald-700">Rp ${order.total.toLocaleString()}</span></div></div></div>
+                    <div class="bg-emerald-50 p-4 rounded-xl"><p class="font-bold text-sm mb-2">🌱 Dampak Lingkungan</p><div class="space-y-1 text-xs"><div class="flex items-center gap-2"><i class="fas fa-trash-alt text-emerald-600 w-4"></i><span>Hemat ${order.wasteSaved.toFixed(1)} kg sampah</span></div><div class="flex items-center gap-2"><i class="fas fa-cloud-sun text-emerald-600 w-4"></i><span>Kurangi ${order.carbonSaved.toFixed(1)} kg CO₂e</span></div></div></div>
                 </div>
-
                 ${mapHtml}
                 ${ratingHtml}
             `;
-
             document.getElementById('orderDetailModal').classList.add('active');
-
-            // Event listener untuk tombol rating dari modal
             const rateBtn = document.querySelector('.rate-from-modal-btn');
             if (rateBtn) {
                 rateBtn.addEventListener('click', () => {
@@ -1074,6 +1149,13 @@
                 showToast('Tidak ada item yang dipesan!');
                 return;
             }
+            
+            // Catat setiap limbah ke blockchain
+            pendingCheckoutItems.forEach(item => {
+                if (item.type === 'waste') {
+                    recordWasteToBlockchain({ name: item.name }, item.quantity);
+                }
+            });
 
             let total = pendingCheckoutItems.reduce((s, i) => s + (i.price * i.quantity), 0);
             let totalWithShipping = total + ONGKIR;
@@ -1082,45 +1164,25 @@
             let selectedMethod = paymentMethods.find(m => m.id === selectedPaymentId);
 
             const orderItems = pendingCheckoutItems.map(i => ({
-                id: i.id,
-                name: i.name,
-                quantity: i.quantity,
-                price: i.price,
-                imageUrl: i.imageUrl,
-                seller: i.seller,
-                type: i.type || 'product'
+                id: i.id, name: i.name, quantity: i.quantity, price: i.price, imageUrl: i.imageUrl, seller: i.seller, type: i.type
             }));
 
             let newOrder = {
-                id: Date.now(),
-                date: new Date().toISOString(),
-                itemsList: orderItems,
-                total: totalWithShipping,
-                subtotal: total,
-                shipping: ONGKIR,
-                wasteSaved: wasteSavedTotal,
-                carbonSaved: carbonTotal,
-                status: '🔄 Diproses',
-                progress: 25,
-                rated: false,
-                paymentMethod: selectedMethod?.name || 'QRIS'
+                id: Date.now(), date: new Date().toISOString(), itemsList: orderItems, total: totalWithShipping, subtotal: total,
+                shipping: ONGKIR, wasteSaved: wasteSavedTotal, carbonSaved: carbonTotal, status: '🔄 Diproses', progress: 25,
+                rated: false, paymentMethod: selectedMethod?.name || 'QRIS'
             };
-
             orders.unshift(newOrder);
-
             pendingCheckoutItems.forEach(pItem => {
                 let idx = cart.findIndex(c => c.id === pItem.id && c.type === pItem.type);
                 if (idx !== -1) cart.splice(idx, 1);
             });
-
             saveData();
             updateCartUI();
             updateProfileStats();
             closeCheckoutPage();
-
-            showNotification('🎉 Pesanan Berhasil!', `Pesanan #${newOrder.id} telah diproses. Lihat tracking untuk detail pengiriman.`, 'success');
+            showNotification('🎉 Pesanan Berhasil!', `Pesanan #${newOrder.id} telah diproses & tercatat di Blockchain.`, 'success');
             showConfetti();
-
             renderTracking();
             setActiveTab('tracking');
             startLiveTracking(newOrder.id);
@@ -1190,7 +1252,6 @@
                 let order = orders.find(o => o.id === id);
                 if (order) showOrderDetail(order);
             }));
-
             document.querySelectorAll('.rate-order-btn').forEach(btn => btn.addEventListener('click', () => {
                 let id = parseInt(btn.dataset.id);
                 let order = orders.find(o => o.id === id);
@@ -1245,7 +1306,7 @@
             document.querySelectorAll('.tab-content').forEach(el => el.classList.add('hidden'));
             document.getElementById(`tab${tab.charAt(0).toUpperCase() + tab.slice(1)}`).classList.remove('hidden');
             document.querySelectorAll('.navbar-item').forEach(el => { el.classList.remove('active'); if (el.dataset.tab === tab) el.classList.add('active'); });
-            if (tab === 'waste') renderWaste();
+            if (tab === 'waste') { renderWaste(); renderBlockchainLog(); }
             if (tab === 'product') renderProducts();
             if (tab === 'cart') updateCartUI();
             if (tab === 'tracking') renderTracking();
@@ -1253,7 +1314,7 @@
         }
 
         function renderCurrentTab() {
-            if (currentTab === 'waste') renderWaste();
+            if (currentTab === 'waste') { renderWaste(); renderBlockchainLog(); }
             if (currentTab === 'product') renderProducts();
             if (currentTab === 'cart') updateCartUI();
             if (currentTab === 'tracking') renderTracking();
