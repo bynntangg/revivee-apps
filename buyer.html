@@ -524,9 +524,12 @@
         <div class="sticky top-0 z-40 gradient-bg-header text-white px-5 pt-5 pb-3 shadow-lg rounded-b-3xl">
             <div class="flex justify-between items-center">
                 <div class="flex items-center gap-2">
-                    <div class="logo-icon-box floating"><i class="fas fa-recycle"></i></div>
+                    <div class="logo-icon-box floating">
+                        <img src="images/LOGO REVIVEE.png" alt="Revivee Logo" class="w-full h-full object-contain">
+                    </div>
                     <div><span class="logo-text">Revivee</span><span class="logo-dot">.</span>
-                        <p class="text-[9px] text-white/80"><i class="fas fa-globe-asia"></i> circular economy hub | On-Chain Trace</p>
+                        <p class="text-[9px] text-white/80"><i class="fas fa-globe-asia"></i> circular economy hub |
+                            On-Chain Trace</p>
                     </div>
                 </div>
                 <div class="flex gap-5">
@@ -559,9 +562,10 @@
                         <span class="category-chip">🧵 Kain Bekas</span>
                     </div>
                     <div id="wasteList" class="grid grid-cols-1 gap-4"></div>
-                    
+
                     <!-- Blockchain Ledger Section -->
-                    <div class="mt-6 bg-gradient-to-r from-gray-50 to-white rounded-2xl p-4 shadow-sm border border-emerald-100">
+                    <div
+                        class="mt-6 bg-gradient-to-r from-gray-50 to-white rounded-2xl p-4 shadow-sm border border-emerald-100">
                         <div class="flex items-center gap-2 mb-3">
                             <i class="fas fa-cube text-emerald-700"></i>
                             <span class="font-bold text-gray-800 text-sm">📜 Ledger Hijau (Blockchain Simulasi)</span>
@@ -809,15 +813,15 @@
 
         // ========== FITUR BLOCKCHAIN TRANSPARENCY ==========
         let blockchainTransactions = []; // array transaksi blockchain
-        
+
         function generateBlockHash(data) {
-            return "0x" + Array.from({length: 16}, () => Math.random().toString(16)[2]).join('') + Date.now().toString(16);
+            return "0x" + Array.from({ length: 16 }, () => Math.random().toString(16)[2]).join('') + Date.now().toString(16);
         }
-        
+
         function addBlockchainRecord(wasteName, quantity, action = "Transaksi Limbah") {
             const blockNumber = blockchainTransactions.length + 1;
             const tx = {
-                txId: `0x${Date.now()}${Math.floor(Math.random()*10000)}`,
+                txId: `0x${Date.now()}${Math.floor(Math.random() * 10000)}`,
                 timestamp: new Date().toISOString(),
                 wasteName: wasteName,
                 quantity: quantity,
@@ -833,7 +837,7 @@
             saveBlockchainData();
             showNotification("🔗 Blockchain", `${wasteName} (${quantity} unit) tercatat di ledger hijau`, 'success');
         }
-        
+
         function renderBlockchainLog() {
             const container = document.getElementById('blockchainLog');
             if (!container) return;
@@ -847,7 +851,7 @@
                         <div class="flex items-center gap-2">
                             <i class="fas fa-cube text-emerald-600 text-xs"></i>
                             <span class="font-mono font-bold text-emerald-800">Blok #${tx.blockNumber}</span>
-                            <span class="text-[9px] bg-gray-200 px-1.5 py-0.5 rounded font-mono">${tx.hash.slice(0,10)}...</span>
+                            <span class="text-[9px] bg-gray-200 px-1.5 py-0.5 rounded font-mono">${tx.hash.slice(0, 10)}...</span>
                         </div>
                         <i class="fas fa-link text-emerald-500 text-xs opacity-70"></i>
                     </div>
@@ -862,11 +866,11 @@
                 </div>
             `).join('');
         }
-        
+
         function saveBlockchainData() {
             localStorage.setItem('revivee_blockchain', JSON.stringify(blockchainTransactions));
         }
-        
+
         function loadBlockchainData() {
             const saved = localStorage.getItem('revivee_blockchain');
             if (saved) {
@@ -931,11 +935,11 @@
             let existing = cart.find(i => i.id === item.id && i.type === type);
             if (existing) existing.quantity += qty;
             else cart.push({ ...item, type, quantity: qty, imageUrl: item.imageUrl, price: item.price, seller: item.seller, name: item.name, wasteSaved: item.wasteSaved || item.carbonOffset || 0.5, carbonSave: item.carbonSave || item.carbonOffset || 0.6 });
-            saveData(); 
-            updateCartUI(); 
+            saveData();
+            updateCartUI();
             showNotification('Berhasil!', `${item.name} (${qty}) ditambahkan ke keranjang`, 'success');
             renderCurrentTab();
-            
+
             // RECORD KE BLOCKCHAIN jika yang dibeli adalah limbah
             if (type === 'waste') {
                 recordWasteToBlockchain(item, qty);
@@ -1149,7 +1153,7 @@
                 showToast('Tidak ada item yang dipesan!');
                 return;
             }
-            
+
             // Catat setiap limbah ke blockchain
             pendingCheckoutItems.forEach(item => {
                 if (item.type === 'waste') {
